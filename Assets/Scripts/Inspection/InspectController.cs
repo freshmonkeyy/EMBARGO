@@ -23,9 +23,19 @@ public class InspectController : MonoBehaviour
     public int pixelsPerUnit = 16;
     public ViewSwitcher viewSwitcher;
 
-    [Header("connection animation")]
+    [Header("animation")]
     public float connectionDuration = 0.45f;
     public float meetFlashDuration = 0.09f;
+    public float branchDuration = 0.18f;
+
+    [Header("dotted line")]
+    [Range(1, 4)] public int dotSize = 1;
+    [Range(1, 8)] public int dotGap = 2;
+    public Color dotColor = new Color32(212, 207, 191, 255);
+
+    [Header("result label")]
+    public float labelGap = 26f;
+    public float labelHeightOffset = 15f;
 
     public bool IsActive { get; private set; }
     public bool CanQuestion { get; private set; }
@@ -34,41 +44,54 @@ public class InspectController : MonoBehaviour
     private Camera worldCamera;
     private Camera uiCamera;
 
-    private Color normalButtonColor;
-    private float currentDim;
+    private RectTransform panelRect;
+    private RectTransform dimLayer;
+    private RectTransform connectionLayer;
 
     private InspectionField firstField;
     private InspectionField secondField;
 
-    private RectTransform dimLayer;
-    private RectTransform connectionLayer;
+    private Color normalButtonColor;
+    private float currentDim;
+    private float connectionProgress;
+    private float branchProgress;
+
+    private bool showConnection;
+    private bool showBranch;
+
+    private Coroutine sequenceRoutine;
+    private Coroutine blinkRoutine;
 
     private readonly List<Image> dimImages = new List<Image>();
 
-    // six pieces allow both sides to grow toward the center
-    private readonly Image[] outerLines = new Image[6];
-    private readonly Image[] innerLines = new Image[6];
+    private readonly Image[] mainDots = new Image[6];
+    private readonly Image[] branchDots = new Image[2];
 
     private Image meetFlash;
+    private Sprite dotSprite;
+    private Texture2D dotTexture;
 
-    private Coroutine connectionRoutine;
-    private Coroutine blinkRoutine;
+    private readonly Color yellow =
+        new Color32(235, 199, 95, 255);
 
-    private bool showConnection;
-    private float connectionProgress;
-    private Color connectionColor;
+    private readonly Color green =
+        new Color32(161, 194, 138, 255);
 
-    private readonly Color yellow = new Color32(235, 199, 95, 255);
-    private readonly Color green = new Color32(161, 194, 138, 255);
-    private readonly Color red = new Color32(216, 116, 103, 255);
-    private readonly Color gray = new Color32(184, 184, 184, 255);
-    private readonly Color dark = new Color32(40, 35, 29, 255);
+    private readonly Color red =
+        new Color32(216, 116, 103, 255);
+
+    private readonly Color gray =
+        new Color32(184, 184, 184, 255);
 
     void Awake()
     {
         if (Instance != null && Instance != this)
         {
-            Debug.LogError("only one inspect controller can be active");
+            Debug.LogError(
+                "only one inspect controller can be active",
+                this
+            );
+
             enabled = false;
             return;
         }
@@ -76,26 +99,34 @@ public class InspectController : MonoBehaviour
         Instance = this;
         worldCamera = Camera.main;
 
+        panelRect = resultPanel != null
+            ? resultPanel.GetComponent<RectTransform>()
+            : null;
+
         if (inspectionCanvas == null ||
             dimOverlay == null ||
             inspectButtonImage == null ||
-            resultPanel == null ||
+            panelRect == null ||
             resultText == null ||
             worldCamera == null)
         {
-            Debug.LogError("inspect controller has missing references", this);
+            Debug.LogError(
+                "inspect controller is missing inspector references",
+                this
+            );
+
             enabled = false;
             return;
         }
 
-        uiCamera = inspectionCanvas.renderMode == RenderMode.ScreenSpaceOverlay
+        uiCamera =
+            inspectionCanvas.renderMode == RenderMode.ScreenSpaceOverlay
             ? null
             : inspectionCanvas.worldCamera;
 
         normalButtonColor = inspectButtonImage.color;
-        connectionColor = yellow;
 
-        // keep the dim overlay behind the button and result
+        // keep the overlay behind the result and button
         dimOverlay.SetAsFirstSibling();
 
         dimOverlay.anchorMin = Vector2.zero;
@@ -112,24 +143,40 @@ public class InspectController : MonoBehaviour
             overlayImage.raycastTarget = false;
         }
 
+        panelRect.anchorMin = new Vector2(0.5f, 0.5f);
+        panelRect.anchorMax = new Vector2(0.5f, 0.5f);
+        panelRect.pivot = new Vector2(0.5f, 0.5f);
+
         // create the dim and connection layers
-        dimLayer = CreateLayer("dim pieces", dimOverlay);
-        connectionLayer = CreateLayer("connection lines", dimOverlay);
+        dimLayer = CreateLayer(
+            "dim pieces",
+            dimOverlay
+        );
 
-        for (int i = 0; i < 6; i++)
+        connectionLayer = CreateLayer(
+            "inspection connections",
+            dimOverlay
+        );
+
+        CreateDotSprite();
+
+        // create the main dotted connection
+        for (int i = 0; i < mainDots.Length; i++)
         {
-            outerLines[i] = CreateImage(
-                "outline " + i,
-                connectionLayer
-            );
-
-            innerLines[i] = CreateImage(
-                "line " + i,
-                connectionLayer
-            );
+            mainDots[i] = CreateDot("main dot " + i);
         }
 
-        meetFlash = CreateImage("meet flash", connectionLayer);
+        // create the branch that leads to the result
+        for (int i = 0; i < branchDots.Length; i++)
+        {
+            branchDots[i] = CreateDot("label branch " + i);
+        }
+
+        meetFlash = CreateImage(
+            "meet flash",
+            connectionLayer
+        );
+
         meetFlash.gameObject.SetActive(false);
 
         HideLines();
@@ -140,6 +187,12 @@ public class InspectController : MonoBehaviour
     {
         if (Instance == this)
             Instance = null;
+
+        if (dotSprite != null)
+            Destroy(dotSprite);
+
+        if (dotTexture != null)
+            Destroy(dotTexture);
     }
 
     public void ToggleMode()
@@ -164,14 +217,18 @@ public class InspectController : MonoBehaviour
         if (viewSwitcher != null && viewSwitcher.IsMoving)
             return;
 
-        if (field.role == FieldRole.Evidence && !field.evidenceFound)
+        if (sequenceRoutine != null)
             return;
 
-        // start a new comparison after the previous one
+        if (field.role == FieldRole.Evidence &&
+            !field.evidenceFound)
+            return;
+
+        // start another comparison after the previous one
         if (secondField != null)
             ClearSelection();
 
-        // highlight the first field without showing a line
+        // the first click only highlights the field
         if (firstField == null)
         {
             firstField = field;
@@ -182,74 +239,88 @@ public class InspectController : MonoBehaviour
         if (firstField == field)
             return;
 
-        // highlight the second field before connecting them
+        // highlight the second field before connecting
         secondField = field;
         secondField.SetHighlight(true);
 
-        connectionColor = yellow;
         connectionProgress = 0f;
-        showConnection = true;
+        branchProgress = 0f;
 
-        connectionRoutine = StartCoroutine(AnimateConnection());
+        showConnection = true;
+        showBranch = false;
+
+        sequenceRoutine = StartCoroutine(PlayComparison());
     }
 
-    private IEnumerator AnimateConnection()
+    private IEnumerator PlayComparison()
     {
         EvaluateFields(
             out string message,
-            out Color resultColor,
             out bool canQuestion,
             out bool canDetain
         );
 
-        // grow both lines until they meet in the middle
+        // grow both lines until they meet
         float elapsed = 0f;
-        float duration = Mathf.Max(0.01f, connectionDuration);
+
+        float duration = Mathf.Max(
+            0.01f,
+            connectionDuration
+        );
 
         while (elapsed < duration)
         {
             elapsed += Time.unscaledDeltaTime;
 
-            float t = Mathf.Clamp01(elapsed / duration);
-
-            connectionProgress = Mathf.SmoothStep(0f, 1f, t);
+            connectionProgress = Mathf.SmoothStep(
+                0f,
+                1f,
+                Mathf.Clamp01(elapsed / duration)
+            );
 
             yield return null;
         }
 
         connectionProgress = 1f;
 
-        // flash at the point where the lines meet
-        Vector2[] path = GetConnectionPath();
+        // find the point where both lines meet
+        Vector2[] path = GetMainPath();
 
         float totalLength = GetPathLength(path);
 
-        Vector2 meetPosition = PointAlongPath(
+        Vector2 meet = PointAlongPath(
             path,
             totalLength * 0.5f
         );
 
+        // show a short flash at the connection point
         RectTransform flashRect = meetFlash.rectTransform;
 
-        flashRect.anchoredPosition = meetPosition;
+        flashRect.anchoredPosition = meet;
         meetFlash.gameObject.SetActive(true);
 
         elapsed = 0f;
-        duration = Mathf.Max(0.01f, meetFlashDuration);
+
+        duration = Mathf.Max(
+            0.01f,
+            meetFlashDuration
+        );
 
         while (elapsed < duration)
         {
             elapsed += Time.unscaledDeltaTime;
 
-            float t = Mathf.Clamp01(elapsed / duration);
+            float t = Mathf.Clamp01(
+                elapsed / duration
+            );
 
             flashRect.sizeDelta = Vector2.one *
-                Mathf.Lerp(8f, 22f, t);
+                Mathf.Lerp(4f, 12f, t);
 
             meetFlash.color = new Color(
                 1f,
-                0.94f,
-                0.65f,
+                0.96f,
+                0.75f,
                 1f - t
             );
 
@@ -258,26 +329,48 @@ public class InspectController : MonoBehaviour
 
         meetFlash.gameObject.SetActive(false);
 
-        // only show the result after the connection is complete
-        connectionColor = resultColor;
+        // extend the dotted branch toward the result
+        showBranch = true;
+
+        elapsed = 0f;
+
+        duration = Mathf.Max(
+            0.01f,
+            branchDuration
+        );
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+
+            branchProgress = Mathf.SmoothStep(
+                0f,
+                1f,
+                Mathf.Clamp01(elapsed / duration)
+            );
+
+            yield return null;
+        }
+
+        branchProgress = 1f;
 
         CanQuestion |= canQuestion;
         CanDetain |= canDetain;
 
+        // show the result after the branch finishes
         resultText.text = message;
-        resultText.color = resultColor;
+        resultText.color = Color.white;
         resultText.enabled = true;
 
         resultPanel.SetActive(true);
 
         blinkRoutine = StartCoroutine(BlinkResult());
 
-        connectionRoutine = null;
+        sequenceRoutine = null;
     }
 
     private void EvaluateFields(
         out string message,
-        out Color color,
         out bool canQuestion,
         out bool canDetain
     )
@@ -294,39 +387,36 @@ public class InspectController : MonoBehaviour
             (firstField.role == FieldRole.Rule &&
              secondField.role == FieldRole.Rule))
         {
-            message = "NO CORRELATION";
-            color = gray;
+            message = "NO\nCORRELATION";
             return;
         }
 
         if (Clean(firstField.dataValue) ==
             Clean(secondField.dataValue))
         {
-            message = "MATCHING DATA";
-            color = green;
+            message = "MATCHING\nDATA";
             return;
         }
 
-        message = "DISCREPANCY DETECTED";
-        color = red;
+        message = "DISCREPANCY\nDETECTED";
         canQuestion = true;
 
-        // detention requires confirmed evidence and a matching rule
-        InspectionField rule = firstField.role == FieldRole.Rule
+        // detain needs evidence and a matching rule
+        InspectionField rule =
+            firstField.role == FieldRole.Rule
             ? firstField
             : secondField;
 
-        InspectionField evidence = firstField.role == FieldRole.Evidence
+        InspectionField evidence =
+            firstField.role == FieldRole.Evidence
             ? firstField
             : secondField;
 
-        if (rule.role == FieldRole.Rule &&
+        canDetain =
+            rule.role == FieldRole.Rule &&
             evidence.role == FieldRole.Evidence &&
             evidence.evidenceFound &&
-            rule.ruleAction == RuleAction.Detain)
-        {
-            canDetain = true;
-        }
+            rule.ruleAction == RuleAction.Detain;
     }
 
     private string Clean(string value)
@@ -336,13 +426,15 @@ public class InspectController : MonoBehaviour
 
     private IEnumerator BlinkResult()
     {
-        // blink three times after the lines connect
+        // blink three times then leave the text visible
         for (int i = 0; i < 3; i++)
         {
             resultText.enabled = false;
+
             yield return new WaitForSecondsRealtime(0.1f);
 
             resultText.enabled = true;
+
             yield return new WaitForSecondsRealtime(0.16f);
         }
 
@@ -354,8 +446,9 @@ public class InspectController : MonoBehaviour
     {
         float target = IsActive ? dimOpacity : 0f;
 
-        float speed = Mathf.Max(0.01f, dimOpacity) /
-                      Mathf.Max(0.01f, fadeDuration);
+        float speed =
+            Mathf.Max(0.01f, dimOpacity) /
+            Mathf.Max(0.01f, fadeDuration);
 
         currentDim = Mathf.MoveTowards(
             currentDim,
@@ -372,11 +465,22 @@ public class InspectController : MonoBehaviour
             firstField != null &&
             secondField != null)
         {
-            DrawGrowingConnection();
+            DrawMainConnection();
         }
         else
         {
-            HideLines();
+            HideMainLines();
+        }
+
+        if (showBranch &&
+            firstField != null &&
+            secondField != null)
+        {
+            DrawLabelBranch();
+        }
+        else
+        {
+            HideBranchLines();
         }
     }
 
@@ -385,37 +489,64 @@ public class InspectController : MonoBehaviour
         if (currentDim <= 0.001f)
         {
             foreach (Image image in dimImages)
+            {
                 image.gameObject.SetActive(false);
+            }
 
             return;
         }
 
-        // leave the selected fields bright
-        List<Rect> regions = new List<Rect> { dimOverlay.rect };
+        // keep the selected fields bright
+        List<Rect> regions = new List<Rect>
+        {
+            dimOverlay.rect
+        };
 
         if (IsActive && firstField != null)
-            regions = CutHole(regions, FieldRect(firstField));
+        {
+            regions = CutHole(
+                regions,
+                FieldRect(firstField)
+            );
+        }
 
         if (IsActive && secondField != null)
-            regions = CutHole(regions, FieldRect(secondField));
+        {
+            regions = CutHole(
+                regions,
+                FieldRect(secondField)
+            );
+        }
 
         for (int i = 0; i < regions.Count; i++)
         {
             Image piece = GetDimPiece(i);
 
             piece.gameObject.SetActive(true);
-            piece.color = new Color(0f, 0f, 0f, currentDim);
 
-            SetRectangle(piece.rectTransform, regions[i]);
+            piece.color = new Color(
+                0f,
+                0f,
+                0f,
+                currentDim
+            );
+
+            SetRectangle(
+                piece.rectTransform,
+                regions[i]
+            );
         }
 
         for (int i = regions.Count; i < dimImages.Count; i++)
+        {
             dimImages[i].gameObject.SetActive(false);
+        }
     }
 
     private Rect FieldRect(InspectionField field)
     {
-        Bounds bounds = field.GetComponent<Collider2D>().bounds;
+        Bounds bounds =
+            field.GetComponent<Collider2D>().bounds;
 
         Vector2 min = WorldToOverlay(bounds.min);
         Vector2 max = WorldToOverlay(bounds.max);
@@ -428,30 +559,49 @@ public class InspectController : MonoBehaviour
         );
     }
 
-    private Vector2 WorldToOverlay(Vector3 worldPosition)
+    private Vector2 WorldToOverlay(Vector3 position)
     {
-        Vector2 screen = worldCamera.WorldToScreenPoint(worldPosition);
+        Vector2 screen =
+            worldCamera.WorldToScreenPoint(position);
 
         RectTransformUtility.ScreenPointToLocalPointInRectangle(
             dimOverlay,
             screen,
             uiCamera,
-            out Vector2 localPosition
+            out Vector2 local
         );
 
-        return localPosition;
+        return local;
     }
 
-    private List<Rect> CutHole(List<Rect> regions, Rect hole)
+    private List<Rect> CutHole(
+        List<Rect> regions,
+        Rect hole
+    )
     {
         List<Rect> remaining = new List<Rect>();
 
         foreach (Rect region in regions)
         {
-            float x0 = Mathf.Max(region.xMin, hole.xMin);
-            float x1 = Mathf.Min(region.xMax, hole.xMax);
-            float y0 = Mathf.Max(region.yMin, hole.yMin);
-            float y1 = Mathf.Min(region.yMax, hole.yMax);
+            float x0 = Mathf.Max(
+                region.xMin,
+                hole.xMin
+            );
+
+            float x1 = Mathf.Min(
+                region.xMax,
+                hole.xMax
+            );
+
+            float y0 = Mathf.Max(
+                region.yMin,
+                hole.yMin
+            );
+
+            float y1 = Mathf.Min(
+                region.yMax,
+                hole.yMax
+            );
 
             if (x1 <= x0 || y1 <= y0)
             {
@@ -459,10 +609,37 @@ public class InspectController : MonoBehaviour
                 continue;
             }
 
-            AddRect(remaining, region.xMin, region.yMin, x0, region.yMax);
-            AddRect(remaining, x1, region.yMin, region.xMax, region.yMax);
-            AddRect(remaining, x0, region.yMin, x1, y0);
-            AddRect(remaining, x0, y1, x1, region.yMax);
+            AddRect(
+                remaining,
+                region.xMin,
+                region.yMin,
+                x0,
+                region.yMax
+            );
+
+            AddRect(
+                remaining,
+                x1,
+                region.yMin,
+                region.xMax,
+                region.yMax
+            );
+
+            AddRect(
+                remaining,
+                x0,
+                region.yMin,
+                x1,
+                y0
+            );
+
+            AddRect(
+                remaining,
+                x0,
+                y1,
+                x1,
+                region.yMax
+            );
         }
 
         return remaining;
@@ -477,7 +654,11 @@ public class InspectController : MonoBehaviour
     )
     {
         if (right > left && top > bottom)
-            regions.Add(Rect.MinMaxRect(left, bottom, right, top));
+        {
+            regions.Add(
+                Rect.MinMaxRect(left, bottom, right, top)
+            );
+        }
     }
 
     private Image GetDimPiece(int index)
@@ -485,7 +666,10 @@ public class InspectController : MonoBehaviour
         while (dimImages.Count <= index)
         {
             dimImages.Add(
-                CreateImage("dim " + dimImages.Count, dimLayer)
+                CreateImage(
+                    "dim " + dimImages.Count,
+                    dimLayer
+                )
             );
         }
 
@@ -502,9 +686,11 @@ public class InspectController : MonoBehaviour
             typeof(RectTransform)
         );
 
-        RectTransform rect = obj.GetComponent<RectTransform>();
+        RectTransform rect =
+            obj.GetComponent<RectTransform>();
 
         rect.SetParent(parent, false);
+
         rect.anchorMin = Vector2.zero;
         rect.anchorMax = Vector2.one;
         rect.offsetMin = Vector2.zero;
@@ -525,32 +711,105 @@ public class InspectController : MonoBehaviour
             typeof(Image)
         );
 
-        RectTransform rect = obj.GetComponent<RectTransform>();
+        RectTransform rect =
+            obj.GetComponent<RectTransform>();
 
         rect.SetParent(parent, false);
+
         rect.anchorMin = new Vector2(0.5f, 0.5f);
         rect.anchorMax = new Vector2(0.5f, 0.5f);
         rect.pivot = new Vector2(0.5f, 0.5f);
 
         Image image = obj.GetComponent<Image>();
+
         image.raycastTarget = false;
 
         return image;
     }
 
-    private void SetRectangle(RectTransform rect, Rect area)
+    private void SetRectangle(
+        RectTransform rect,
+        Rect area
+    )
     {
         rect.anchoredPosition = area.center;
         rect.sizeDelta = area.size;
         rect.localRotation = Quaternion.identity;
     }
 
-    private Vector2[] GetConnectionPath()
+    private void CreateDotSprite()
+    {
+        int width = Mathf.Max(1, dotSize);
+        int gap = Mathf.Max(1, dotGap);
+
+        int textureWidth = width + gap;
+
+        dotTexture = new Texture2D(
+            textureWidth,
+            width,
+            TextureFormat.RGBA32,
+            false
+        );
+
+        dotTexture.filterMode = FilterMode.Point;
+        dotTexture.wrapMode = TextureWrapMode.Repeat;
+
+        for (int y = 0; y < width; y++)
+        {
+            for (int x = 0; x < textureWidth; x++)
+            {
+                dotTexture.SetPixel(
+                    x,
+                    y,
+                    x < width
+                        ? Color.white
+                        : Color.clear
+                );
+            }
+        }
+
+        dotTexture.Apply();
+
+        dotSprite = Sprite.Create(
+            dotTexture,
+            new Rect(
+                0f,
+                0f,
+                textureWidth,
+                width
+            ),
+            new Vector2(0.5f, 0.5f),
+            Mathf.Max(
+                1f,
+                inspectionCanvas.referencePixelsPerUnit
+            ),
+            0,
+            SpriteMeshType.FullRect
+        );
+    }
+
+    private Image CreateDot(string objectName)
+    {
+        Image image = CreateImage(
+            objectName,
+            connectionLayer
+        );
+
+        image.sprite = dotSprite;
+        image.type = Image.Type.Tiled;
+        image.color = dotColor;
+
+        return image;
+    }
+
+    private Vector2[] GetMainPath()
     {
         Vector2 a = WorldToOverlay(firstField.Center);
         Vector2 b = WorldToOverlay(secondField.Center);
 
-        float middleX = Mathf.Round((a.x + b.x) * 0.5f);
+        float middleX = Mathf.Round(
+            (a.x + b.x) * 0.5f
+        );
 
         return new Vector2[]
         {
@@ -565,121 +824,281 @@ public class InspectController : MonoBehaviour
     {
         float length = 0f;
 
-        for (int i = 0; i < 3; i++)
-            length += Vector2.Distance(path[i], path[i + 1]);
+        for (int i = 0; i < path.Length - 1; i++)
+        {
+            length += Vector2.Distance(
+                path[i],
+                path[i + 1]
+            );
+        }
 
         return length;
     }
 
-    private Vector2 PointAlongPath(Vector2[] path, float distance)
+    private Vector2 PointAlongPath(
+        Vector2[] path,
+        float distance
+    )
     {
         float traveled = 0f;
 
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < path.Length - 1; i++)
         {
-            float segmentLength = Vector2.Distance(
+            float length = Vector2.Distance(
                 path[i],
                 path[i + 1]
             );
 
-            if (distance <= traveled + segmentLength &&
-                segmentLength > 0.001f)
+            if (distance <= traveled + length &&
+                length > 0.001f)
             {
-                float t = (distance - traveled) / segmentLength;
+                float t = Mathf.Clamp01(
+                    (distance - traveled) / length
+                );
 
                 return Vector2.Lerp(
                     path[i],
                     path[i + 1],
-                    Mathf.Clamp01(t)
+                    t
                 );
             }
 
-            traveled += segmentLength;
+            traveled += length;
         }
 
-        return path[3];
+        return path[path.Length - 1];
     }
 
-    private void DrawGrowingConnection()
+    private void DrawMainConnection()
     {
-        Vector2[] path = GetConnectionPath();
+        Vector2[] path = GetMainPath();
 
-        float totalLength = GetPathLength(path);
+        float total = GetPathLength(path);
 
-        float reach = totalLength * 0.5f * connectionProgress;
+        float reach =
+            total * 0.5f * connectionProgress;
 
         float traveled = 0f;
 
         for (int i = 0; i < 3; i++)
         {
-            float segmentLength = Vector2.Distance(
+            float len = Vector2.Distance(
                 path[i],
                 path[i + 1]
             );
 
-            float segmentStart = traveled;
-            float segmentEnd = traveled + segmentLength;
+            float from = traveled;
+            float to = traveled + len;
 
-            // grow the first line from the first field
-            DrawPartialSegment(
-                i,
+            // grow the connection from the first field
+            DrawPartial(
+                mainDots[i],
                 path[i],
                 path[i + 1],
-                segmentStart,
-                segmentLength,
-                segmentStart,
-                Mathf.Min(segmentEnd, reach)
+                from,
+                len,
+                from,
+                Mathf.Min(to, reach)
             );
 
-            // grow the second line from the second field
-            DrawPartialSegment(
-                i + 3,
+            // grow the connection from the second field
+            DrawPartial(
+                mainDots[i + 3],
                 path[i],
                 path[i + 1],
-                segmentStart,
-                segmentLength,
-                Mathf.Max(segmentStart, totalLength - reach),
-                segmentEnd
+                from,
+                len,
+                Mathf.Max(from, total - reach),
+                to
             );
 
-            traveled = segmentEnd;
+            traveled = to;
         }
     }
 
-    private void DrawPartialSegment(
-        int index,
+    private void DrawLabelBranch()
+    {
+        Vector2[] mainPath = GetMainPath();
+
+        Vector2 junction = PointAlongPath(
+            mainPath,
+            GetPathLength(mainPath) * 0.5f
+        );
+
+        PositionResultLabel(
+            junction,
+            out Vector2 labelCenter,
+            out float labelWidth,
+            out bool onRight
+        );
+
+        // keep the dotted line close to the text
+        float edgeX = labelCenter.x +
+            (onRight
+                ? -labelWidth * 0.5f - 1f
+                : labelWidth * 0.5f + 1f);
+
+        Vector2 corner = new Vector2(
+            junction.x,
+            labelCenter.y
+        );
+
+        Vector2 edge = new Vector2(
+            edgeX,
+            labelCenter.y
+        );
+
+        float firstLength = Vector2.Distance(
+            junction,
+            corner
+        );
+
+        float secondLength = Vector2.Distance(
+            corner,
+            edge
+        );
+
+        float reach =
+            (firstLength + secondLength) * branchProgress;
+
+        // branch from the junction toward the label height
+        DrawPartial(
+            branchDots[0],
+            junction,
+            corner,
+            0f,
+            firstLength,
+            0f,
+            Mathf.Min(firstLength, reach)
+        );
+
+        // continue horizontally toward the result text
+        DrawPartial(
+            branchDots[1],
+            corner,
+            edge,
+            firstLength,
+            secondLength,
+            firstLength,
+            Mathf.Min(
+                firstLength + secondLength,
+                reach
+            )
+        );
+    }
+
+    private void PositionResultLabel(
+        Vector2 junction,
+        out Vector2 center,
+        out float labelWidth,
+        out bool onRight
+    )
+    {
+        Rect area = dimOverlay.rect;
+
+        labelWidth = Mathf.Max(
+            1f,
+            panelRect.rect.width
+        );
+
+        float labelHeight = Mathf.Max(
+            1f,
+            panelRect.rect.height
+        );
+
+        float margin = 8f;
+
+        float rightRoom =
+            area.xMax - junction.x;
+
+        float leftRoom =
+            junction.x - area.xMin;
+
+        // choose the side with enough space for the label
+        onRight =
+            rightRoom >= labelWidth + labelGap + margin ||
+            rightRoom >= leftRoom;
+
+        float x = junction.x +
+            (onRight ? 1f : -1f) *
+            (labelGap + labelWidth * 0.5f);
+
+        x = Mathf.Clamp(
+            x,
+            area.xMin + labelWidth * 0.5f + margin,
+            area.xMax - labelWidth * 0.5f - margin
+        );
+
+        float y = Mathf.Clamp(
+            junction.y + labelHeightOffset,
+            area.yMin + labelHeight * 0.5f + margin,
+            area.yMax - labelHeight * 0.5f - margin
+        );
+
+        center = new Vector2(
+            Mathf.Round(x),
+            Mathf.Round(y)
+        );
+
+        // convert the label position into its parent coordinates
+        RectTransform parent =
+            panelRect.parent as RectTransform;
+
+        Vector3 world =
+            dimOverlay.TransformPoint(center);
+
+        Vector2 screen =
+            RectTransformUtility.WorldToScreenPoint(
+                uiCamera,
+                world
+            );
+
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            parent,
+            screen,
+            uiCamera,
+            out Vector2 local
+        );
+
+        panelRect.anchoredPosition = local;
+    }
+
+    private void DrawPartial(
+        Image image,
         Vector2 start,
         Vector2 end,
         float segmentStart,
-        float segmentLength,
+        float length,
         float fromDistance,
         float toDistance
     )
     {
-        if (segmentLength <= 0.001f ||
+        if (length <= 0.001f ||
             toDistance <= fromDistance + 0.001f)
         {
-            outerLines[index].gameObject.SetActive(false);
-            innerLines[index].gameObject.SetActive(false);
+            image.gameObject.SetActive(false);
             return;
         }
 
-        float fromT = (fromDistance - segmentStart) / segmentLength;
-        float toT = (toDistance - segmentStart) / segmentLength;
+        float t0 = Mathf.Clamp01(
+            (fromDistance - segmentStart) / length
+        );
 
-        Vector2 from = Vector2.Lerp(start, end, fromT);
-        Vector2 to = Vector2.Lerp(start, end, toT);
+        float t1 = Mathf.Clamp01(
+            (toDistance - segmentStart) / length
+        );
 
-        DrawSegment(outerLines[index], from, to, 4f, dark);
-        DrawSegment(innerLines[index], from, to, 2f, connectionColor);
+        DrawDotSegment(
+            image,
+            Vector2.Lerp(start, end, t0),
+            Vector2.Lerp(start, end, t1)
+        );
     }
 
-    private void DrawSegment(
+    private void DrawDotSegment(
         Image image,
         Vector2 from,
-        Vector2 to,
-        float thickness,
-        Color color
+        Vector2 to
     )
     {
         Vector2 delta = to - from;
@@ -695,33 +1114,54 @@ public class InspectController : MonoBehaviour
 
         RectTransform rect = image.rectTransform;
 
-        rect.anchoredPosition = (from + to) * 0.5f;
-        rect.sizeDelta = new Vector2(length, thickness);
+        rect.anchoredPosition =
+            (from + to) * 0.5f;
+
+        rect.sizeDelta = new Vector2(
+            length,
+            Mathf.Max(1, dotSize)
+        );
 
         rect.localRotation = Quaternion.Euler(
             0f,
             0f,
-            Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg
+            Mathf.Atan2(delta.y, delta.x) *
+            Mathf.Rad2Deg
         );
 
-        image.color = color;
+        image.color = dotColor;
+    }
+
+    private void HideMainLines()
+    {
+        foreach (Image image in mainDots)
+        {
+            if (image != null)
+                image.gameObject.SetActive(false);
+        }
+    }
+
+    private void HideBranchLines()
+    {
+        foreach (Image image in branchDots)
+        {
+            if (image != null)
+                image.gameObject.SetActive(false);
+        }
     }
 
     private void HideLines()
     {
-        for (int i = 0; i < 6; i++)
-        {
-            outerLines[i].gameObject.SetActive(false);
-            innerLines[i].gameObject.SetActive(false);
-        }
+        HideMainLines();
+        HideBranchLines();
     }
 
     private void ClearSelection()
     {
-        if (connectionRoutine != null)
+        if (sequenceRoutine != null)
         {
-            StopCoroutine(connectionRoutine);
-            connectionRoutine = null;
+            StopCoroutine(sequenceRoutine);
+            sequenceRoutine = null;
         }
 
         if (blinkRoutine != null)
@@ -740,7 +1180,10 @@ public class InspectController : MonoBehaviour
         secondField = null;
 
         showConnection = false;
+        showBranch = false;
+
         connectionProgress = 0f;
+        branchProgress = 0f;
 
         meetFlash.gameObject.SetActive(false);
 
