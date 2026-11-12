@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 7d07647e42f2435439b2466da5532976
+guid: ee2fde60054fde04ea6edbddb7414534
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5612183724373420296
-    second: black-cat-hd-transparent-png-images-11616004047ojriugmixy_0
+      213: 1162651471459843256
+    second: IntroAnimation-sheet4_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: black-cat-hd-transparent-png-images-11616004047ojriugmixy_0
+      name: IntroAnimation-sheet4_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 190
-        height: 275
+        width: 496
+        height: 372
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 809a189dc5b72ed40800000000000000
-      internalID: 5612183724373420296
+      spriteID: 8bcf2f17a51922010800000000000000
+      internalID: 1162651471459843256
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      black-cat-hd-transparent-png-images-11616004047ojriugmixy_0: 5612183724373420296
+      IntroAnimation-sheet4_0: 1162651471459843256
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

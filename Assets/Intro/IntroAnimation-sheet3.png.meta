@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 3b50cbe57dc3ade4e8cb16ab8e390f4b
+guid: 1f6808368edea764b8344a4ff52302cd
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7680366742847610834
-    second: golden_retriever_PNG15_0
+      213: 1522378947413090196
+    second: IntroAnimation-sheet3_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: golden_retriever_PNG15_0
+      name: IntroAnimation-sheet3_0
       rect:
         serializedVersion: 2
-        x: 20
-        y: 42
-        width: 796
-        height: 859
+        x: 0
+        y: 0
+        width: 496
+        height: 372
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e2028d3c32bd96590800000000000000
-      internalID: -7680366742847610834
+      spriteID: 49f17163693902510800000000000000
+      internalID: 1522378947413090196
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      golden_retriever_PNG15_0: -7680366742847610834
+      IntroAnimation-sheet3_0: 1522378947413090196
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
