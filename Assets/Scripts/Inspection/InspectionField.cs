@@ -20,12 +20,15 @@ public enum RuleAction
 [RequireComponent(typeof(SpriteRenderer))]
 public class InspectionField : MonoBehaviour, IPointerClickHandler
 {
-    [Header("information")]
+    [Header("Information")]
     public string dataKey;
     public string dataValue;
     public FieldRole role = FieldRole.Document;
 
-    [Header("rule and evidence")]
+    [Header("Document Source")]
+    public Transform documentRoot;
+
+    [Header("Rule and Evidence")]
     public bool evidenceFound;
     public RuleAction ruleAction = RuleAction.None;
 

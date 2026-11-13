@@ -4,131 +4,243 @@ using UnityEngine;
 
 public class ViewSwitcher : MonoBehaviour
 {
-    [Header("top view")]
-    public GameObject boothEnv;
-    public GameObject cargoEnv;
+    [Header("Top View")]
+    public Transform boothEnv;
+    public Transform standEnv;
 
-    [Header("inspection desk")]
+    [Header("Inspection Items")]
     public Transform boothItems;
     public Transform cargoItems;
+
+    [Header("Desk Brightness")]
     public SpriteRenderer inspectionBG;
 
-    [Header("transition settings")]
-    public int screenWidthPixels = 720;
+    public Color boothDeskColor =
+        new Color(0.65f, 0.65f, 0.65f, 1f);
+
+    public Color cargoDeskColor = Color.white;
+
+    [Header("Transition Settings")]
+    public int screenWidthPixels = 496;
     public int pixelsPerUnit = 16;
-    public float transitionDuration = 0.5f;
+    public float transitionDuration = 0.7f;
+    public bool snapToPixels = true;
 
     public bool IsMoving { get; private set; }
     public bool IsCargo { get; private set; }
 
-    private Vector3 boothHome;
-    private Vector3 cargoHome;
-    private Color normalDeskColor;
+    private Vector3 boothEnvHome;
+    private Vector3 standEnvHome;
+
+    private Vector3 boothItemsHome;
+    private Vector3 cargoItemsHome;
+
     private float slideDistance;
 
-    void Start()
+    void Awake()
     {
-        // save the original positions
-        boothHome = boothItems.localPosition;
-        cargoHome = cargoItems.localPosition;
-        normalDeskColor = inspectionBG.color;
+        if (boothEnv == null ||
+            standEnv == null ||
+            boothItems == null ||
+            cargoItems == null)
+        {
+            Debug.LogError(
+                "view switcher is missing references",
+                this
+            );
 
-        slideDistance = (float)screenWidthPixels / Mathf.Max(1, pixelsPerUnit);
+            enabled = false;
+            return;
+        }
+
+        // calculate the width of one view
+        slideDistance =
+            (float)screenWidthPixels /
+            Mathf.Max(1, pixelsPerUnit);
+
+        // remember the original positions
+        boothEnvHome = boothEnv.localPosition;
+        standEnvHome = standEnv.localPosition;
+
+        boothItemsHome = boothItems.localPosition;
+        cargoItemsHome = cargoItems.localPosition;
+
+        // keep both environments active for sliding
+        boothEnv.gameObject.SetActive(true);
+        standEnv.gameObject.SetActive(true);
+
+        IsMoving = false;
+        IsCargo = false;
 
         // start at the booth
-        boothItems.localPosition = boothHome;
-        cargoItems.localPosition = cargoHome + Vector3.left * slideDistance;
-        boothEnv.SetActive(true);
-        cargoEnv.SetActive(false);
-        IsCargo = false;
+        ApplyView(false);
     }
 
     public void GoToCargo()
     {
-        if (!IsCargo && !IsMoving)
-            StartCoroutine(ChangeView(true));
+        if (IsMoving || IsCargo)
+            return;
+
+        StartCoroutine(SlideToView(true));
     }
 
     public void GoToBooth()
     {
-        if (IsCargo && !IsMoving)
-            StartCoroutine(ChangeView(false));
+        if (IsMoving || !IsCargo)
+            return;
+
+        StartCoroutine(SlideToView(false));
     }
 
-    private IEnumerator ChangeView(bool toCargo)
+    private IEnumerator SlideToView(bool toCargo)
     {
         IsMoving = true;
 
-        Vector3 boothStart = boothItems.localPosition;
-        Vector3 cargoStart = cargoItems.localPosition;
+        // save the current positions
+        Vector3 boothStart = boothEnv.localPosition;
+        Vector3 standStart = standEnv.localPosition;
 
-        Vector3 boothEnd = boothHome +
-            (toCargo ? Vector3.right * slideDistance : Vector3.zero);
+        Vector3 boothItemsStart = boothItems.localPosition;
+        Vector3 cargoItemsStart = cargoItems.localPosition;
 
-        Vector3 cargoEnd = cargoHome +
-            (toCargo ? Vector3.zero : Vector3.left * slideDistance);
+        // booth is on the right and cargo is on the left
+        Vector3 boothTarget =
+            boothEnvHome +
+            Vector3.right * (toCargo ? slideDistance : 0f);
 
-        Color fromColor = inspectionBG.color;
+        Vector3 standTarget =
+            standEnvHome +
+            Vector3.left * (toCargo ? 0f : slideDistance);
 
-        Color toColor = toCargo
-            ? new Color(
-                normalDeskColor.r * 0.8f,
-                normalDeskColor.g * 0.8f,
-                normalDeskColor.b * 0.8f,
-                normalDeskColor.a)
-            : normalDeskColor;
+        // preserve the existing lower desk directions
+        Vector3 boothItemsTarget =
+            boothItemsHome +
+            Vector3.right * (toCargo ? slideDistance : 0f);
+
+        Vector3 cargoItemsTarget =
+            cargoItemsHome +
+            Vector3.left * (toCargo ? 0f : slideDistance);
+
+        Color startDeskColor = inspectionBG != null
+            ? inspectionBG.color
+            : Color.white;
+
+        Color targetDeskColor = toCargo
+            ? cargoDeskColor
+            : boothDeskColor;
 
         float elapsed = 0f;
-        float duration = Mathf.Max(0.01f, transitionDuration);
-        bool switchedTop = false;
+        float duration = Mathf.Max(
+            0.01f,
+            transitionDuration
+        );
 
+        // animate both environments and document groups
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
 
-            float t = Mathf.SmoothStep(
-                0f, 1f,
-                Mathf.Clamp01(elapsed / duration)
+            float t = Mathf.Clamp01(elapsed / duration);
+
+            // smooth movement
+            t = Mathf.SmoothStep(0f, 1f, t);
+
+            boothEnv.localPosition = SlidePosition(
+                boothStart,
+                boothTarget,
+                t
             );
 
-            boothItems.localPosition =
-                Snap(Vector3.Lerp(boothStart, boothEnd, t));
+            standEnv.localPosition = SlidePosition(
+                standStart,
+                standTarget,
+                t
+            );
 
-            cargoItems.localPosition =
-                Snap(Vector3.Lerp(cargoStart, cargoEnd, t));
+            boothItems.localPosition = SlidePosition(
+                boothItemsStart,
+                boothItemsTarget,
+                t
+            );
 
-            inspectionBG.color =
-                Color.Lerp(fromColor, toColor, t);
+            cargoItems.localPosition = SlidePosition(
+                cargoItemsStart,
+                cargoItemsTarget,
+                t
+            );
 
-            // swap the upper scene halfway through
-            if (!switchedTop && t >= 0.5f)
+            // booth is darker and cargo is brighter
+            if (inspectionBG != null)
             {
-                boothEnv.SetActive(!toCargo);
-                cargoEnv.SetActive(toCargo);
-                switchedTop = true;
+                inspectionBG.color = Color.Lerp(
+                    startDeskColor,
+                    targetDeskColor,
+                    t
+                );
             }
 
             yield return null;
         }
 
-        boothItems.localPosition = Snap(boothEnd);
-        cargoItems.localPosition = Snap(cargoEnd);
-        inspectionBG.color = toColor;
-
-        boothEnv.SetActive(!toCargo);
-        cargoEnv.SetActive(toCargo);
-
         IsCargo = toCargo;
+
+        // make sure everything stops at exact positions
+        ApplyView(IsCargo);
+
         IsMoving = false;
     }
 
-    private Vector3 Snap(Vector3 position)
+    private Vector3 SlidePosition(
+        Vector3 start,
+        Vector3 target,
+        float t)
     {
-        int ppu = Mathf.Max(1, pixelsPerUnit);
+        Vector3 position = Vector3.Lerp(
+            start,
+            target,
+            t
+        );
 
-        position.x = Mathf.Round(position.x * ppu) / ppu;
-        position.y = Mathf.Round(position.y * ppu) / ppu;
+        // prevent subpixel movement
+        if (snapToPixels && pixelsPerUnit > 0)
+        {
+            position.x =
+                Mathf.Round(position.x * pixelsPerUnit) /
+                pixelsPerUnit;
+        }
 
         return position;
+    }
+
+    private void ApplyView(bool cargo)
+    {
+        // upper view
+        // booth is on the right
+        // cargo is on the left
+
+        boothEnv.localPosition =
+            boothEnvHome +
+            Vector3.right * (cargo ? slideDistance : 0f);
+
+        standEnv.localPosition =
+            standEnvHome +
+            Vector3.left * (cargo ? 0f : slideDistance);
+
+        // lower inspection items
+        boothItems.localPosition =
+            boothItemsHome +
+            Vector3.right * (cargo ? slideDistance : 0f);
+
+        cargoItems.localPosition =
+            cargoItemsHome +
+            Vector3.left * (cargo ? 0f : slideDistance);
+
+        // apply desk brightness
+        if (inspectionBG != null)
+        {
+            inspectionBG.color = cargo
+                ? cargoDeskColor
+                : boothDeskColor;
+        }
     }
 }

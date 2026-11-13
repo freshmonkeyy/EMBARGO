@@ -1,0 +1,951 @@
+fileFormatVersion: 2
+guid: 14867ef3af481ca4aaa00c8f4ece012c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6209890318776264426
+    second: Minivan MARA booth CRY-sheet_0
+  - first:
+      213: 5793502067512918615
+    second: Minivan MARA booth CRY-sheet_1
+  - first:
+      213: -653145782897003370
+    second: Minivan MARA booth CRY-sheet_2
+  - first:
+      213: -2538854921432169599
+    second: Minivan MARA booth CRY-sheet_3
+  - first:
+      213: -8041446733515823602
+    second: Minivan MARA booth CRY-sheet_4
+  - first:
+      213: -444845257633800312
+    second: Minivan MARA booth CRY-sheet_5
+  - first:
+      213: -1561088545752536885
+    second: Minivan MARA booth CRY-sheet_6
+  - first:
+      213: -8582864972843389191
+    second: Minivan MARA booth CRY-sheet_7
+  - first:
+      213: -2271325226857343839
+    second: Minivan MARA booth CRY-sheet_8
+  - first:
+      213: 2902337919128390550
+    second: Minivan MARA booth CRY-sheet_9
+  - first:
+      213: -4135191280094593382
+    second: Minivan MARA booth CRY-sheet_10
+  - first:
+      213: 5916481147014387787
+    second: Minivan MARA booth CRY-sheet_11
+  - first:
+      213: 2452075077968876129
+    second: Minivan MARA booth CRY-sheet_12
+  - first:
+      213: 3422083403596038703
+    second: Minivan MARA booth CRY-sheet_13
+  - first:
+      213: 282966792373397375
+    second: Minivan MARA booth CRY-sheet_14
+  - first:
+      213: -1154070540773252439
+    second: Minivan MARA booth CRY-sheet_15
+  - first:
+      213: -1665001598132744029
+    second: Minivan MARA booth CRY-sheet_16
+  - first:
+      213: -4203230369770682668
+    second: Minivan MARA booth CRY-sheet_17
+  - first:
+      213: 216252224023406345
+    second: Minivan MARA booth CRY-sheet_18
+  - first:
+      213: -2348494105498994876
+    second: Minivan MARA booth CRY-sheet_19
+  - first:
+      213: 2140534306460227352
+    second: Minivan MARA booth CRY-sheet_20
+  - first:
+      213: -8743580495139046566
+    second: Minivan MARA booth CRY-sheet_21
+  - first:
+      213: -8194215509930343858
+    second: Minivan MARA booth CRY-sheet_22
+  - first:
+      213: 8379842737687196865
+    second: Minivan MARA booth CRY-sheet_23
+  - first:
+      213: -1272661318326454488
+    second: Minivan MARA booth CRY-sheet_24
+  - first:
+      213: -4869769672010068442
+    second: Minivan MARA booth CRY-sheet_25
+  - first:
+      213: 1510450602560663656
+    second: Minivan MARA booth CRY-sheet_26
+  - first:
+      213: -8290648576607978366
+    second: Minivan MARA booth CRY-sheet_27
+  - first:
+      213: -7857208660700832174
+    second: Minivan MARA booth CRY-sheet_28
+  - first:
+      213: -1474918988021134938
+    second: Minivan MARA booth CRY-sheet_29
+  - first:
+      213: -540640034818054828
+    second: Minivan MARA booth CRY-sheet_30
+  - first:
+      213: -2760844022125485161
+    second: Minivan MARA booth CRY-sheet_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 11
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5022
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae6ebc0f756fd2650800000000000000
+      internalID: 6209890318776264426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4860
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75249936f67a66050800000000000000
+      internalID: 5793502067512918615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4698
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69431e7fe5f8fe6f0800000000000000
+      internalID: -653145782897003370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4536
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18388cf76ec24ccd0800000000000000
+      internalID: -2538854921432169599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4374
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0660902dca076090800000000000000
+      internalID: -8041446733515823602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4212
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88f58b6589793d9f0800000000000000
+      internalID: -444845257633800312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4050
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc82d771d36e55ae0800000000000000
+      internalID: -1561088545752536885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3888
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fee68af7c983e880800000000000000
+      internalID: -8582864972843389191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3726
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a4d8cb7db1aa70e0800000000000000
+      internalID: -2271325226857343839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3564
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69b4bcfc5fc274820800000000000000
+      internalID: 2902337919128390550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3402
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9e3baf9079dc96c0800000000000000
+      internalID: -4135191280094593382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3240
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b489610a1409b1250800000000000000
+      internalID: 5916481147014387787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3078
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1625ce0ba45870220800000000000000
+      internalID: 2452075077968876129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2916
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f220a1f79bead7f20800000000000000
+      internalID: 3422083403596038703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2754
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f77e5a66ccc4de300800000000000000
+      internalID: 282966792373397375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2592
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a2a77b25faebffe0800000000000000
+      internalID: -1154070540773252439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2430
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a017d83ed9b4e8e0800000000000000
+      internalID: -1665001598132744029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2268
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d64fa49f302ba5c0800000000000000
+      internalID: -4203230369770682668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2106
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 907adc28048400300800000000000000
+      internalID: 216252224023406345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1944
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44732accd09786fd0800000000000000
+      internalID: -2348494105498994876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1782
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81759165c94b4bd10800000000000000
+      internalID: 2140534306460227352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1620
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5bf33a7ddf88a680800000000000000
+      internalID: -8743580495139046566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1458
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e420b95986c484e80800000000000000
+      internalID: -8194215509930343858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1296
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c47b75529e2b4470800000000000000
+      internalID: 8379842737687196865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1134
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82775c91649965ee0800000000000000
+      internalID: -1272661318326454488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 972
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62e8ed1d84a1b6cb0800000000000000
+      internalID: -4869769672010068442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 810
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 860376002d236f410800000000000000
+      internalID: 1510450602560663656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 648
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28cfea99b03b1fc80800000000000000
+      internalID: -8290648576607978366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 486
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25eddc43a5695f290800000000000000
+      internalID: -7857208660700832174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_29
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 324
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a9858eaef8088be0800000000000000
+      internalID: -1474918988021134938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 162
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 455a055b0c24f78f0800000000000000
+      internalID: -540640034818054828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth CRY-sheet_31
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79323fc4df28fa9d0800000000000000
+      internalID: -2760844022125485161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 94bcdea9bb4d1d34ba109b3f7dab363c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":32.0},"gridSpriteSize":{"x":992.0,"y":162.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Minivan MARA booth CRY-sheet_0: 6209890318776264426
+      Minivan MARA booth CRY-sheet_1: 5793502067512918615
+      Minivan MARA booth CRY-sheet_10: -4135191280094593382
+      Minivan MARA booth CRY-sheet_11: 5916481147014387787
+      Minivan MARA booth CRY-sheet_12: 2452075077968876129
+      Minivan MARA booth CRY-sheet_13: 3422083403596038703
+      Minivan MARA booth CRY-sheet_14: 282966792373397375
+      Minivan MARA booth CRY-sheet_15: -1154070540773252439
+      Minivan MARA booth CRY-sheet_16: -1665001598132744029
+      Minivan MARA booth CRY-sheet_17: -4203230369770682668
+      Minivan MARA booth CRY-sheet_18: 216252224023406345
+      Minivan MARA booth CRY-sheet_19: -2348494105498994876
+      Minivan MARA booth CRY-sheet_2: -653145782897003370
+      Minivan MARA booth CRY-sheet_20: 2140534306460227352
+      Minivan MARA booth CRY-sheet_21: -8743580495139046566
+      Minivan MARA booth CRY-sheet_22: -8194215509930343858
+      Minivan MARA booth CRY-sheet_23: 8379842737687196865
+      Minivan MARA booth CRY-sheet_24: -1272661318326454488
+      Minivan MARA booth CRY-sheet_25: -4869769672010068442
+      Minivan MARA booth CRY-sheet_26: 1510450602560663656
+      Minivan MARA booth CRY-sheet_27: -8290648576607978366
+      Minivan MARA booth CRY-sheet_28: -7857208660700832174
+      Minivan MARA booth CRY-sheet_29: -1474918988021134938
+      Minivan MARA booth CRY-sheet_3: -2538854921432169599
+      Minivan MARA booth CRY-sheet_30: -540640034818054828
+      Minivan MARA booth CRY-sheet_31: -2760844022125485161
+      Minivan MARA booth CRY-sheet_4: -8041446733515823602
+      Minivan MARA booth CRY-sheet_5: -444845257633800312
+      Minivan MARA booth CRY-sheet_6: -1561088545752536885
+      Minivan MARA booth CRY-sheet_7: -8582864972843389191
+      Minivan MARA booth CRY-sheet_8: -2271325226857343839
+      Minivan MARA booth CRY-sheet_9: 2902337919128390550
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

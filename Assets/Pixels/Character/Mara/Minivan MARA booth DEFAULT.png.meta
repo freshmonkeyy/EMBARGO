@@ -1,0 +1,951 @@
+fileFormatVersion: 2
+guid: caca1f20e2cad2e47a10f194a121b2e6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -59065307836682444
+    second: Minivan MARA booth DEFAULT_0
+  - first:
+      213: -8874099857946046233
+    second: Minivan MARA booth DEFAULT_1
+  - first:
+      213: -4218821516063595740
+    second: Minivan MARA booth DEFAULT_2
+  - first:
+      213: -344768285547704179
+    second: Minivan MARA booth DEFAULT_3
+  - first:
+      213: 6204856600535973232
+    second: Minivan MARA booth DEFAULT_4
+  - first:
+      213: -3196699564607076177
+    second: Minivan MARA booth DEFAULT_5
+  - first:
+      213: 3061075531765083763
+    second: Minivan MARA booth DEFAULT_6
+  - first:
+      213: -7817870041199410341
+    second: Minivan MARA booth DEFAULT_7
+  - first:
+      213: 847099972566772693
+    second: Minivan MARA booth DEFAULT_8
+  - first:
+      213: 780943769874654974
+    second: Minivan MARA booth DEFAULT_9
+  - first:
+      213: 7070567202816192165
+    second: Minivan MARA booth DEFAULT_10
+  - first:
+      213: -8346502962906137148
+    second: Minivan MARA booth DEFAULT_11
+  - first:
+      213: 2369002898748913997
+    second: Minivan MARA booth DEFAULT_12
+  - first:
+      213: 1801223193301451891
+    second: Minivan MARA booth DEFAULT_13
+  - first:
+      213: 4932680158733672377
+    second: Minivan MARA booth DEFAULT_14
+  - first:
+      213: -3741628214691981423
+    second: Minivan MARA booth DEFAULT_15
+  - first:
+      213: 1270692336837223249
+    second: Minivan MARA booth DEFAULT_16
+  - first:
+      213: 5081354676709113946
+    second: Minivan MARA booth DEFAULT_17
+  - first:
+      213: 4766049374107866638
+    second: Minivan MARA booth DEFAULT_18
+  - first:
+      213: -4774550387266862243
+    second: Minivan MARA booth DEFAULT_19
+  - first:
+      213: 5674185545499851786
+    second: Minivan MARA booth DEFAULT_20
+  - first:
+      213: 676439807982139172
+    second: Minivan MARA booth DEFAULT_21
+  - first:
+      213: -6000210663020305047
+    second: Minivan MARA booth DEFAULT_22
+  - first:
+      213: -662686663581291706
+    second: Minivan MARA booth DEFAULT_23
+  - first:
+      213: 4664331189690465951
+    second: Minivan MARA booth DEFAULT_24
+  - first:
+      213: -6551484742116976473
+    second: Minivan MARA booth DEFAULT_25
+  - first:
+      213: 8072197166932202488
+    second: Minivan MARA booth DEFAULT_26
+  - first:
+      213: -141283480037635028
+    second: Minivan MARA booth DEFAULT_27
+  - first:
+      213: 7539695391906084735
+    second: Minivan MARA booth DEFAULT_28
+  - first:
+      213: -3773716140299502265
+    second: Minivan MARA booth DEFAULT_29
+  - first:
+      213: -8233729668835985299
+    second: Minivan MARA booth DEFAULT_30
+  - first:
+      213: 8575800404485779507
+    second: Minivan MARA booth DEFAULT_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 11
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5022
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43f68db5a682e2ff0800000000000000
+      internalID: -59065307836682444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4860
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e018c9323dd8d480800000000000000
+      internalID: -8874099857946046233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4698
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4232144fe2cb375c0800000000000000
+      internalID: -4218821516063595740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4536
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d80db1a2213273bf0800000000000000
+      internalID: -344768285547704179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4374
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07d3f2514341c1650800000000000000
+      internalID: 6204856600535973232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4212
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa803fdceaa03a3d0800000000000000
+      internalID: -3196699564607076177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4050
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37e6f755aff1b7a20800000000000000
+      internalID: 3061075531765083763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3888
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b53042e4e98518390800000000000000
+      internalID: -7817870041199410341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3726
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dbe51adfe081cb00800000000000000
+      internalID: 847099972566772693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3564
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef6eee8983876da00800000000000000
+      internalID: 780943769874654974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3402
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aee264d863bf1260800000000000000
+      internalID: 7070567202816192165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3240
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cdfb33e6c34b2c80800000000000000
+      internalID: -8346502962906137148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3078
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d49bccbb59360e020800000000000000
+      internalID: 2369002898748913997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2916
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3748de573fa3ff810800000000000000
+      internalID: 1801223193301451891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2754
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bf10fb4876647440800000000000000
+      internalID: 4932680158733672377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2592
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19794b576f0131cc0800000000000000
+      internalID: -3741628214691981423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2430
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1536efba2f762a110800000000000000
+      internalID: 1270692336837223249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2268
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5044030829948640800000000000000
+      internalID: 5081354676709113946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2106
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e061ca577a8642240800000000000000
+      internalID: 4766049374107866638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1944
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5341cc28b36dbdb0800000000000000
+      internalID: -4774550387266862243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1782
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0cbc25c0b1cebe40800000000000000
+      internalID: 5674185545499851786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1620
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42775b2eb62336900800000000000000
+      internalID: 676439807982139172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1458
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 965e9254138fabca0800000000000000
+      internalID: -6000210663020305047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1296
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64b29d39df9adc6f0800000000000000
+      internalID: -662686663581291706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1134
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9e764c11880bb040800000000000000
+      internalID: 4664331189690465951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 972
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a8d9ba96537415a0800000000000000
+      internalID: -6551484742116976473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 810
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f398e31e84360070800000000000000
+      internalID: 8072197166932202488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 648
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2cc9b76c6f0a0ef0800000000000000
+      internalID: -141283480037635028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 486
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f77363d030162a860800000000000000
+      internalID: 7539695391906084735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_29
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 324
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74d3a461a2111abc0800000000000000
+      internalID: -3773716140299502265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 162
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d68bf688d7aebbd80800000000000000
+      internalID: -8233729668835985299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan MARA booth DEFAULT_31
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 330b606080d530770800000000000000
+      internalID: 8575800404485779507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0336da1ce3e972e4989293dc258dd75c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":32.0},"gridSpriteSize":{"x":992.0,"y":162.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Minivan MARA booth DEFAULT_0: -59065307836682444
+      Minivan MARA booth DEFAULT_1: -8874099857946046233
+      Minivan MARA booth DEFAULT_10: 7070567202816192165
+      Minivan MARA booth DEFAULT_11: -8346502962906137148
+      Minivan MARA booth DEFAULT_12: 2369002898748913997
+      Minivan MARA booth DEFAULT_13: 1801223193301451891
+      Minivan MARA booth DEFAULT_14: 4932680158733672377
+      Minivan MARA booth DEFAULT_15: -3741628214691981423
+      Minivan MARA booth DEFAULT_16: 1270692336837223249
+      Minivan MARA booth DEFAULT_17: 5081354676709113946
+      Minivan MARA booth DEFAULT_18: 4766049374107866638
+      Minivan MARA booth DEFAULT_19: -4774550387266862243
+      Minivan MARA booth DEFAULT_2: -4218821516063595740
+      Minivan MARA booth DEFAULT_20: 5674185545499851786
+      Minivan MARA booth DEFAULT_21: 676439807982139172
+      Minivan MARA booth DEFAULT_22: -6000210663020305047
+      Minivan MARA booth DEFAULT_23: -662686663581291706
+      Minivan MARA booth DEFAULT_24: 4664331189690465951
+      Minivan MARA booth DEFAULT_25: -6551484742116976473
+      Minivan MARA booth DEFAULT_26: 8072197166932202488
+      Minivan MARA booth DEFAULT_27: -141283480037635028
+      Minivan MARA booth DEFAULT_28: 7539695391906084735
+      Minivan MARA booth DEFAULT_29: -3773716140299502265
+      Minivan MARA booth DEFAULT_3: -344768285547704179
+      Minivan MARA booth DEFAULT_30: -8233729668835985299
+      Minivan MARA booth DEFAULT_31: 8575800404485779507
+      Minivan MARA booth DEFAULT_4: 6204856600535973232
+      Minivan MARA booth DEFAULT_5: -3196699564607076177
+      Minivan MARA booth DEFAULT_6: 3061075531765083763
+      Minivan MARA booth DEFAULT_7: -7817870041199410341
+      Minivan MARA booth DEFAULT_8: 847099972566772693
+      Minivan MARA booth DEFAULT_9: 780943769874654974
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

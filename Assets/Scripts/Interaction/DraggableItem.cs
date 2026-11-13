@@ -6,16 +6,19 @@ using UnityEngine.EventSystems;
 public class DraggableItem : MonoBehaviour,
     IBeginDragHandler, IDragHandler, IEndDragHandler
 {
-    [Header("drag settings")]
+    [Header("Drag Settings")]
     public int pixelsPerUnit = 16;
     public ViewSwitcher viewSwitcher;
 
-    [Header("screen boundaries")]
+    [Header("Screen Boundaries")]
     public BoxCollider2D dragBounds;
 
-    [Header("visible edges")]
+    [Header("Visible Edges")]
     public int visibleRightPixels = 30;
     public int visibleBottomPixels = 30;
+
+    [Header("Window Handover")]
+    public bool allowDragAboveTop = true;
 
     private Camera mainCamera;
     private SpriteRenderer spriteRenderer;
@@ -48,16 +51,17 @@ public class DraggableItem : MonoBehaviour,
         if (!isDragging || !CanDrag())
             return;
 
-        Vector3 next = MouseWorld(eventData.position) + dragOffset;
+        Vector3 next =
+            MouseWorld(eventData.position) + dragOffset;
 
-        // snap the position to the pixel grid
+        // snap movement to the pixel grid
         int ppu = Mathf.Max(1, pixelsPerUnit);
 
         next.x = Mathf.Round(next.x * ppu) / ppu;
         next.y = Mathf.Round(next.y * ppu) / ppu;
         next.z = transform.position.z;
 
-        // allow items to partially leave the right and bottom edges
+        // apply screen boundaries
         if (dragBounds != null)
             next = KeepItemReachable(next);
 
@@ -90,7 +94,7 @@ public class DraggableItem : MonoBehaviour,
 
         int ppu = Mathf.Max(1, pixelsPerUnit);
 
-        // account for sprites with different pivot positions
+        // account for different sprite pivots
         Vector3 centerOffset =
             item.center - transform.position;
 
@@ -106,29 +110,38 @@ public class DraggableItem : MonoBehaviour,
             Mathf.Max(1, visibleBottomPixels) / (float)ppu
         );
 
-        // keep the left edge fully inside the screen
+        // keep the document inside the left boundary
         float minX = screen.min.x + item.extents.x;
 
-        // allow the item to leave the right edge
-        float maxX = screen.max.x +
-                     item.extents.x - visibleRight;
+        // allow partial movement beyond the right edge
+        float maxX =
+            screen.max.x + item.extents.x - visibleRight;
 
-        // allow the item to leave the bottom edge
-        float minY = screen.min.y -
-                     item.extents.y + visibleBottom;
+        // allow partial movement beyond the bottom edge
+        float minY =
+            screen.min.y - item.extents.y + visibleBottom;
 
-        // keep the top edge fully inside the screen
+        // original top boundary
         float maxY = screen.max.y - item.extents.y;
 
+        // clamp horizontal movement
         if (minX <= maxX)
             center.x = Mathf.Clamp(center.x, minX, maxX);
         else
             center.x = screen.center.x;
 
-        if (minY <= maxY)
-            center.y = Mathf.Clamp(center.y, minY, maxY);
+        // allow documents to move freely above the desk
+        if (allowDragAboveTop)
+        {
+            center.y = Mathf.Max(center.y, minY);
+        }
         else
-            center.y = screen.center.y;
+        {
+            if (minY <= maxY)
+                center.y = Mathf.Clamp(center.y, minY, maxY);
+            else
+                center.y = screen.center.y;
+        }
 
         next.x = center.x - centerOffset.x;
         next.y = center.y - centerOffset.y;
@@ -139,7 +152,8 @@ public class DraggableItem : MonoBehaviour,
     private Vector3 MouseWorld(Vector2 screenPosition)
     {
         float depth =
-            transform.position.z - mainCamera.transform.position.z;
+            transform.position.z -
+            mainCamera.transform.position.z;
 
         return mainCamera.ScreenToWorldPoint(
             new Vector3(

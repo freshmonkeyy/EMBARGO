@@ -1,0 +1,951 @@
+fileFormatVersion: 2
+guid: 6eb30bdb111534148aa79a49b6948c06
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2548875445718674943
+    second: Truck FRANCO booth SCARED-sheet_0
+  - first:
+      213: 4764593634232018379
+    second: Truck FRANCO booth SCARED-sheet_1
+  - first:
+      213: -1458361025077599588
+    second: Truck FRANCO booth SCARED-sheet_2
+  - first:
+      213: -7544844993993012977
+    second: Truck FRANCO booth SCARED-sheet_3
+  - first:
+      213: -3280717963245640414
+    second: Truck FRANCO booth SCARED-sheet_4
+  - first:
+      213: 4582157973823816374
+    second: Truck FRANCO booth SCARED-sheet_5
+  - first:
+      213: -6654651572361423123
+    second: Truck FRANCO booth SCARED-sheet_6
+  - first:
+      213: 2866382619002059326
+    second: Truck FRANCO booth SCARED-sheet_7
+  - first:
+      213: 4614902867392627075
+    second: Truck FRANCO booth SCARED-sheet_8
+  - first:
+      213: -480873400692631767
+    second: Truck FRANCO booth SCARED-sheet_9
+  - first:
+      213: -3033127168879979099
+    second: Truck FRANCO booth SCARED-sheet_10
+  - first:
+      213: 7294758142106925142
+    second: Truck FRANCO booth SCARED-sheet_11
+  - first:
+      213: -676896650472312191
+    second: Truck FRANCO booth SCARED-sheet_12
+  - first:
+      213: 7550581708343353727
+    second: Truck FRANCO booth SCARED-sheet_13
+  - first:
+      213: 3177428792741221265
+    second: Truck FRANCO booth SCARED-sheet_14
+  - first:
+      213: 7239883247071676200
+    second: Truck FRANCO booth SCARED-sheet_15
+  - first:
+      213: -8612069879625667743
+    second: Truck FRANCO booth SCARED-sheet_16
+  - first:
+      213: 8588796330502444111
+    second: Truck FRANCO booth SCARED-sheet_17
+  - first:
+      213: -7159878118711835628
+    second: Truck FRANCO booth SCARED-sheet_18
+  - first:
+      213: -299056371177669895
+    second: Truck FRANCO booth SCARED-sheet_19
+  - first:
+      213: -7490882075544714316
+    second: Truck FRANCO booth SCARED-sheet_20
+  - first:
+      213: -8717516388103974091
+    second: Truck FRANCO booth SCARED-sheet_21
+  - first:
+      213: -5764772414914311881
+    second: Truck FRANCO booth SCARED-sheet_22
+  - first:
+      213: 6572084379743319378
+    second: Truck FRANCO booth SCARED-sheet_23
+  - first:
+      213: -6573724565780250354
+    second: Truck FRANCO booth SCARED-sheet_24
+  - first:
+      213: 473248715779802958
+    second: Truck FRANCO booth SCARED-sheet_25
+  - first:
+      213: 6890596608934327346
+    second: Truck FRANCO booth SCARED-sheet_26
+  - first:
+      213: 7701047271598503788
+    second: Truck FRANCO booth SCARED-sheet_27
+  - first:
+      213: -4221101904025295901
+    second: Truck FRANCO booth SCARED-sheet_28
+  - first:
+      213: -6924037699184823983
+    second: Truck FRANCO booth SCARED-sheet_29
+  - first:
+      213: -5764020836331076285
+    second: Truck FRANCO booth SCARED-sheet_30
+  - first:
+      213: 1803198557431938247
+    second: Truck FRANCO booth SCARED-sheet_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 11
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5022
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1021931694390acd0800000000000000
+      internalID: -2548875445718674943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4860
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc5ac7b9aac3f1240800000000000000
+      internalID: 4764593634232018379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4698
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c92a9f9df5cd2cbe0800000000000000
+      internalID: -1458361025077599588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4536
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0989a7c3735b4790800000000000000
+      internalID: -7544844993993012977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4374
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2252088f46c8872d0800000000000000
+      internalID: -3280717963245640414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4212
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b20e7e5668179f30800000000000000
+      internalID: 4582157973823816374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4050
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de6176d17ade5a3a0800000000000000
+      internalID: -6654651572361423123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3888
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3ab8f32ecf67c720800000000000000
+      internalID: 2866382619002059326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3726
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3818ed305bd6b0040800000000000000
+      internalID: 4614902867392627075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3564
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92718c990389359f0800000000000000
+      internalID: -480873400692631767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3402
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a5925cf8ea28e5d0800000000000000
+      internalID: -3033127168879979099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3240
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 658fba681ef2c3560800000000000000
+      internalID: 7294758142106925142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3078
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18232fe251e2b96f0800000000000000
+      internalID: -676896650472312191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2916
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f712e5d1f0e09c860800000000000000
+      internalID: 7550581708343353727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2754
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 193507af6ae781c20800000000000000
+      internalID: 3177428792741221265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2592
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8274205647b397460800000000000000
+      internalID: 7239883247071676200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2430
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16b221cb218cb7880800000000000000
+      internalID: -8612069879625667743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2268
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f44d6c7d1c8813770800000000000000
+      internalID: 8588796330502444111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2106
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 414c61329c003ac90800000000000000
+      internalID: -7159878118711835628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1944
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fa332c90d989dbf0800000000000000
+      internalID: -299056371177669895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1782
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b301d0d07a0b0890800000000000000
+      internalID: -7490882075544714316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1620
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5339a6b4809250780800000000000000
+      internalID: -8717516388103974091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1458
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 739cf0e180a6fffa0800000000000000
+      internalID: -5764772414914311881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1296
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2557e784cebb43b50800000000000000
+      internalID: 6572084379743319378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1134
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e01c865265075c4a0800000000000000
+      internalID: -6573724565780250354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 972
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e47077a1331519600800000000000000
+      internalID: 473248715779802958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 810
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 234ba0e9b1150af50800000000000000
+      internalID: 6890596608934327346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 648
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c67be1e01bd9fda60800000000000000
+      internalID: 7701047271598503788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 486
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e3e8d1ce22ab65c0800000000000000
+      internalID: -4221101904025295901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_29
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 324
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 151fca0d560e8ef90800000000000000
+      internalID: -6924037699184823983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 162
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3454984a6951200b0800000000000000
+      internalID: -5764020836331076285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Truck FRANCO booth SCARED-sheet_31
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cc3a33c88f360910800000000000000
+      internalID: 1803198557431938247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: cbc1560462c24654f9e55ad21e19c84c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":32.0},"gridSpriteSize":{"x":992.0,"y":162.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Truck FRANCO booth SCARED-sheet_0: -2548875445718674943
+      Truck FRANCO booth SCARED-sheet_1: 4764593634232018379
+      Truck FRANCO booth SCARED-sheet_10: -3033127168879979099
+      Truck FRANCO booth SCARED-sheet_11: 7294758142106925142
+      Truck FRANCO booth SCARED-sheet_12: -676896650472312191
+      Truck FRANCO booth SCARED-sheet_13: 7550581708343353727
+      Truck FRANCO booth SCARED-sheet_14: 3177428792741221265
+      Truck FRANCO booth SCARED-sheet_15: 7239883247071676200
+      Truck FRANCO booth SCARED-sheet_16: -8612069879625667743
+      Truck FRANCO booth SCARED-sheet_17: 8588796330502444111
+      Truck FRANCO booth SCARED-sheet_18: -7159878118711835628
+      Truck FRANCO booth SCARED-sheet_19: -299056371177669895
+      Truck FRANCO booth SCARED-sheet_2: -1458361025077599588
+      Truck FRANCO booth SCARED-sheet_20: -7490882075544714316
+      Truck FRANCO booth SCARED-sheet_21: -8717516388103974091
+      Truck FRANCO booth SCARED-sheet_22: -5764772414914311881
+      Truck FRANCO booth SCARED-sheet_23: 6572084379743319378
+      Truck FRANCO booth SCARED-sheet_24: -6573724565780250354
+      Truck FRANCO booth SCARED-sheet_25: 473248715779802958
+      Truck FRANCO booth SCARED-sheet_26: 6890596608934327346
+      Truck FRANCO booth SCARED-sheet_27: 7701047271598503788
+      Truck FRANCO booth SCARED-sheet_28: -4221101904025295901
+      Truck FRANCO booth SCARED-sheet_29: -6924037699184823983
+      Truck FRANCO booth SCARED-sheet_3: -7544844993993012977
+      Truck FRANCO booth SCARED-sheet_30: -5764020836331076285
+      Truck FRANCO booth SCARED-sheet_31: 1803198557431938247
+      Truck FRANCO booth SCARED-sheet_4: -3280717963245640414
+      Truck FRANCO booth SCARED-sheet_5: 4582157973823816374
+      Truck FRANCO booth SCARED-sheet_6: -6654651572361423123
+      Truck FRANCO booth SCARED-sheet_7: 2866382619002059326
+      Truck FRANCO booth SCARED-sheet_8: 4614902867392627075
+      Truck FRANCO booth SCARED-sheet_9: -480873400692631767
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

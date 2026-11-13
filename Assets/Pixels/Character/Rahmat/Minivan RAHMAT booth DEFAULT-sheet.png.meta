@@ -1,0 +1,951 @@
+fileFormatVersion: 2
+guid: cc1514e2ff8e42b448f36f6cfe1968ba
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -210542048247456455
+    second: Minivan RAHMAT booth DEFAULT-sheet_0
+  - first:
+      213: -6696205905754964290
+    second: Minivan RAHMAT booth DEFAULT-sheet_1
+  - first:
+      213: 8627579032379778080
+    second: Minivan RAHMAT booth DEFAULT-sheet_2
+  - first:
+      213: 4016226295187176388
+    second: Minivan RAHMAT booth DEFAULT-sheet_3
+  - first:
+      213: -2443356458807465626
+    second: Minivan RAHMAT booth DEFAULT-sheet_4
+  - first:
+      213: -4313485275584479144
+    second: Minivan RAHMAT booth DEFAULT-sheet_5
+  - first:
+      213: 6138865937821594860
+    second: Minivan RAHMAT booth DEFAULT-sheet_6
+  - first:
+      213: -5528045640289483391
+    second: Minivan RAHMAT booth DEFAULT-sheet_7
+  - first:
+      213: -7708608126846548629
+    second: Minivan RAHMAT booth DEFAULT-sheet_8
+  - first:
+      213: -2814752890119905383
+    second: Minivan RAHMAT booth DEFAULT-sheet_9
+  - first:
+      213: -2033289962669277499
+    second: Minivan RAHMAT booth DEFAULT-sheet_10
+  - first:
+      213: -1807636707599510788
+    second: Minivan RAHMAT booth DEFAULT-sheet_11
+  - first:
+      213: 4168670087634165180
+    second: Minivan RAHMAT booth DEFAULT-sheet_12
+  - first:
+      213: 6060248188282719374
+    second: Minivan RAHMAT booth DEFAULT-sheet_13
+  - first:
+      213: -8971007919593977959
+    second: Minivan RAHMAT booth DEFAULT-sheet_14
+  - first:
+      213: 753943867448478246
+    second: Minivan RAHMAT booth DEFAULT-sheet_15
+  - first:
+      213: 1918417431623167293
+    second: Minivan RAHMAT booth DEFAULT-sheet_16
+  - first:
+      213: -7420907870496498098
+    second: Minivan RAHMAT booth DEFAULT-sheet_17
+  - first:
+      213: 1897818453220610533
+    second: Minivan RAHMAT booth DEFAULT-sheet_18
+  - first:
+      213: 8419732672986246387
+    second: Minivan RAHMAT booth DEFAULT-sheet_19
+  - first:
+      213: -1520808317235257865
+    second: Minivan RAHMAT booth DEFAULT-sheet_20
+  - first:
+      213: -8521298517806921487
+    second: Minivan RAHMAT booth DEFAULT-sheet_21
+  - first:
+      213: -583413941288968773
+    second: Minivan RAHMAT booth DEFAULT-sheet_22
+  - first:
+      213: -2819545333181466208
+    second: Minivan RAHMAT booth DEFAULT-sheet_23
+  - first:
+      213: 442443998144868720
+    second: Minivan RAHMAT booth DEFAULT-sheet_24
+  - first:
+      213: 5162478209233335048
+    second: Minivan RAHMAT booth DEFAULT-sheet_25
+  - first:
+      213: -7707415213786063131
+    second: Minivan RAHMAT booth DEFAULT-sheet_26
+  - first:
+      213: -1471946416348793216
+    second: Minivan RAHMAT booth DEFAULT-sheet_27
+  - first:
+      213: -4259036420977085582
+    second: Minivan RAHMAT booth DEFAULT-sheet_28
+  - first:
+      213: -6751385882910593370
+    second: Minivan RAHMAT booth DEFAULT-sheet_29
+  - first:
+      213: -4903844540020565930
+    second: Minivan RAHMAT booth DEFAULT-sheet_30
+  - first:
+      213: -410702187199099224
+    second: Minivan RAHMAT booth DEFAULT-sheet_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 11
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5022
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93d5de36f11041df0800000000000000
+      internalID: -210542048247456455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4860
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebe3a9ce43c4213a0800000000000000
+      internalID: -6696205905754964290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4698
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 024ea984b615bb770800000000000000
+      internalID: 8627579032379778080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4536
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cbf63e59808cb730800000000000000
+      internalID: 4016226295187176388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4374
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 669ef150f34771ed0800000000000000
+      internalID: -2443356458807465626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4212
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 850c8e4eefb6324c0800000000000000
+      internalID: -4313485275584479144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4050
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce4f99b9b02a13550800000000000000
+      internalID: 6138865937821594860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3888
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 185066c67cf6843b0800000000000000
+      internalID: -5528045640289483391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3726
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b654f9620c5850590800000000000000
+      internalID: -7708608126846548629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3564
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99f16edd82dffe8d0800000000000000
+      internalID: -2814752890119905383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3402
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cefab14d8d48c3e0800000000000000
+      internalID: -2033289962669277499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3240
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf21390edfbf9e6e0800000000000000
+      internalID: -1807636707599510788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3078
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbd1b3fab571ad930800000000000000
+      internalID: 4168670087634165180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2916
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8ccb416e935a1450800000000000000
+      internalID: 6060248188282719374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2754
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 997826bd3d3908380800000000000000
+      internalID: -8971007919593977959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2592
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62ac9dfe3fb867a00800000000000000
+      internalID: 753943867448478246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2430
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3de0d66d769f9a10800000000000000
+      internalID: 1918417431623167293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2268
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4ed7240c93a30990800000000000000
+      internalID: -7420907870496498098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2106
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e1556004d7665a10800000000000000
+      internalID: 1897818453220610533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1944
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fc6815a146e8d470800000000000000
+      internalID: 8419732672986246387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1782
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fd9bbf94e005eae0800000000000000
+      internalID: -1520808317235257865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1620
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f84e0555244eb980800000000000000
+      internalID: -8521298517806921487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1458
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbdd5788c1c47e7f0800000000000000
+      internalID: -583413941288968773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1296
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a9bb934576fed8d0800000000000000
+      internalID: -2819545333181466208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1134
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 071bd6ed870e32600800000000000000
+      internalID: 442443998144868720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 972
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8033c0e449ec4a740800000000000000
+      internalID: 5162478209233335048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 810
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ee17ddd2b2c90590800000000000000
+      internalID: -7707415213786063131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 648
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 086fe157888929be0800000000000000
+      internalID: -1471946416348793216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 486
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 273b532c0fcd4e4c0800000000000000
+      internalID: -4259036420977085582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_29
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 324
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aee6835f424e42a0800000000000000
+      internalID: -6751385882910593370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 162
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 658d55e5f5b02fbb0800000000000000
+      internalID: -4903844540020565930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth DEFAULT-sheet_31
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ae85876984ec4af0800000000000000
+      internalID: -410702187199099224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d99e342da7dcbae4286a31c64749ad93
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":32.0},"gridSpriteSize":{"x":992.0,"y":162.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Minivan RAHMAT booth DEFAULT-sheet_0: -210542048247456455
+      Minivan RAHMAT booth DEFAULT-sheet_1: -6696205905754964290
+      Minivan RAHMAT booth DEFAULT-sheet_10: -2033289962669277499
+      Minivan RAHMAT booth DEFAULT-sheet_11: -1807636707599510788
+      Minivan RAHMAT booth DEFAULT-sheet_12: 4168670087634165180
+      Minivan RAHMAT booth DEFAULT-sheet_13: 6060248188282719374
+      Minivan RAHMAT booth DEFAULT-sheet_14: -8971007919593977959
+      Minivan RAHMAT booth DEFAULT-sheet_15: 753943867448478246
+      Minivan RAHMAT booth DEFAULT-sheet_16: 1918417431623167293
+      Minivan RAHMAT booth DEFAULT-sheet_17: -7420907870496498098
+      Minivan RAHMAT booth DEFAULT-sheet_18: 1897818453220610533
+      Minivan RAHMAT booth DEFAULT-sheet_19: 8419732672986246387
+      Minivan RAHMAT booth DEFAULT-sheet_2: 8627579032379778080
+      Minivan RAHMAT booth DEFAULT-sheet_20: -1520808317235257865
+      Minivan RAHMAT booth DEFAULT-sheet_21: -8521298517806921487
+      Minivan RAHMAT booth DEFAULT-sheet_22: -583413941288968773
+      Minivan RAHMAT booth DEFAULT-sheet_23: -2819545333181466208
+      Minivan RAHMAT booth DEFAULT-sheet_24: 442443998144868720
+      Minivan RAHMAT booth DEFAULT-sheet_25: 5162478209233335048
+      Minivan RAHMAT booth DEFAULT-sheet_26: -7707415213786063131
+      Minivan RAHMAT booth DEFAULT-sheet_27: -1471946416348793216
+      Minivan RAHMAT booth DEFAULT-sheet_28: -4259036420977085582
+      Minivan RAHMAT booth DEFAULT-sheet_29: -6751385882910593370
+      Minivan RAHMAT booth DEFAULT-sheet_3: 4016226295187176388
+      Minivan RAHMAT booth DEFAULT-sheet_30: -4903844540020565930
+      Minivan RAHMAT booth DEFAULT-sheet_31: -410702187199099224
+      Minivan RAHMAT booth DEFAULT-sheet_4: -2443356458807465626
+      Minivan RAHMAT booth DEFAULT-sheet_5: -4313485275584479144
+      Minivan RAHMAT booth DEFAULT-sheet_6: 6138865937821594860
+      Minivan RAHMAT booth DEFAULT-sheet_7: -5528045640289483391
+      Minivan RAHMAT booth DEFAULT-sheet_8: -7708608126846548629
+      Minivan RAHMAT booth DEFAULT-sheet_9: -2814752890119905383
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

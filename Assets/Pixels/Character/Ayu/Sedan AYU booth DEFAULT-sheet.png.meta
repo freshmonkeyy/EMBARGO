@@ -1,0 +1,951 @@
+fileFormatVersion: 2
+guid: bd4f965d06929824099499e87038510e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -700153123510818614
+    second: Sedan AYU booth DEFAULT-sheet_0
+  - first:
+      213: -1200591047427650647
+    second: Sedan AYU booth DEFAULT-sheet_1
+  - first:
+      213: 5404367025803274446
+    second: Sedan AYU booth DEFAULT-sheet_2
+  - first:
+      213: -7365436032829425956
+    second: Sedan AYU booth DEFAULT-sheet_3
+  - first:
+      213: 3994206495023775539
+    second: Sedan AYU booth DEFAULT-sheet_4
+  - first:
+      213: -414172528629513899
+    second: Sedan AYU booth DEFAULT-sheet_5
+  - first:
+      213: -5150988575392931882
+    second: Sedan AYU booth DEFAULT-sheet_6
+  - first:
+      213: 2460526274916387719
+    second: Sedan AYU booth DEFAULT-sheet_7
+  - first:
+      213: -1697110203351989234
+    second: Sedan AYU booth DEFAULT-sheet_8
+  - first:
+      213: 9145448480857635290
+    second: Sedan AYU booth DEFAULT-sheet_9
+  - first:
+      213: -2729707486669531803
+    second: Sedan AYU booth DEFAULT-sheet_10
+  - first:
+      213: -9066497401489616443
+    second: Sedan AYU booth DEFAULT-sheet_11
+  - first:
+      213: 3047961091326246378
+    second: Sedan AYU booth DEFAULT-sheet_12
+  - first:
+      213: 1384572093503637781
+    second: Sedan AYU booth DEFAULT-sheet_13
+  - first:
+      213: 5713746779575434478
+    second: Sedan AYU booth DEFAULT-sheet_14
+  - first:
+      213: -3984644337145221357
+    second: Sedan AYU booth DEFAULT-sheet_15
+  - first:
+      213: -4012560185847124500
+    second: Sedan AYU booth DEFAULT-sheet_16
+  - first:
+      213: -8454285222025063356
+    second: Sedan AYU booth DEFAULT-sheet_17
+  - first:
+      213: 718298342177206438
+    second: Sedan AYU booth DEFAULT-sheet_18
+  - first:
+      213: -3941080114463122909
+    second: Sedan AYU booth DEFAULT-sheet_19
+  - first:
+      213: -6729059917354761265
+    second: Sedan AYU booth DEFAULT-sheet_20
+  - first:
+      213: 5407416678679002950
+    second: Sedan AYU booth DEFAULT-sheet_21
+  - first:
+      213: 4528874910645170867
+    second: Sedan AYU booth DEFAULT-sheet_22
+  - first:
+      213: -7787445899000864271
+    second: Sedan AYU booth DEFAULT-sheet_23
+  - first:
+      213: 4465783933439718322
+    second: Sedan AYU booth DEFAULT-sheet_24
+  - first:
+      213: -2904612974969134801
+    second: Sedan AYU booth DEFAULT-sheet_25
+  - first:
+      213: -2405896511422666205
+    second: Sedan AYU booth DEFAULT-sheet_26
+  - first:
+      213: -2924399936432317016
+    second: Sedan AYU booth DEFAULT-sheet_27
+  - first:
+      213: -5819683498571022876
+    second: Sedan AYU booth DEFAULT-sheet_28
+  - first:
+      213: -2111372771051466502
+    second: Sedan AYU booth DEFAULT-sheet_29
+  - first:
+      213: -7437440022176613495
+    second: Sedan AYU booth DEFAULT-sheet_30
+  - first:
+      213: -6067631518264714058
+    second: Sedan AYU booth DEFAULT-sheet_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 11
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5022
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac8e1c8917e8846f0800000000000000
+      internalID: -700153123510818614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4860
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ab8f89adc4a65fe0800000000000000
+      internalID: -1200591047427650647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4698
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec8a6d82d2b200b40800000000000000
+      internalID: 5404367025803274446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4536
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd6f65fa3f6b8c990800000000000000
+      internalID: -7365436032829425956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4374
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33f337f15a54e6730800000000000000
+      internalID: 3994206495023775539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4212
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55100539740904af0800000000000000
+      internalID: -414172528629513899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4050
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dfdb998e230488b0800000000000000
+      internalID: -5150988575392931882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3888
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78b08e05c9b852220800000000000000
+      internalID: 2460526274916387719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3726
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0483800347a278e0800000000000000
+      internalID: -1697110203351989234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3564
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad9b72d40f82bee70800000000000000
+      internalID: 9145448480857635290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3402
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5659654e0812e1ad0800000000000000
+      internalID: -2729707486669531803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3240
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c1953356a45d2280800000000000000
+      internalID: -9066497401489616443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3078
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aed76b9b6788c4a20800000000000000
+      internalID: 3047961091326246378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2916
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5190437bbfcf63310800000000000000
+      internalID: 1384572093503637781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2754
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eec302d5c6e4b4f40800000000000000
+      internalID: 5713746779575434478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2592
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31fef204613b3b8c0800000000000000
+      internalID: -3984644337145221357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2430
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cede4ba35c58058c0800000000000000
+      internalID: -4012560185847124500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2268
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4449c5f12685caa80800000000000000
+      internalID: -8454285222025063356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2106
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a079385988e7f900800000000000000
+      internalID: 718298342177206438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1944
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32ad11244887e49c0800000000000000
+      internalID: -3941080114463122909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1782
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc300c148a39d92a0800000000000000
+      internalID: -6729059917354761265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1620
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64f3f2dc1d00b0b40800000000000000
+      internalID: 5407416678679002950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1458
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b23f297cbbc9de30800000000000000
+      internalID: 4528874910645170867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1296
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f12b7ae63f6de390800000000000000
+      internalID: -7787445899000864271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1134
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b33254a3d6a9fd30800000000000000
+      internalID: 4465783933439718322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 972
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2169f873edb0b7d0800000000000000
+      internalID: -2904612974969134801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 810
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32aec4eaed98c9ed0800000000000000
+      internalID: -2405896511422666205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 648
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8add6cf70c17a67d0800000000000000
+      internalID: -2924399936432317016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 486
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4edb87a21b45c3fa0800000000000000
+      internalID: -5819683498571022876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_29
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 324
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af09b09b6a5e2b2e0800000000000000
+      internalID: -2111372771051466502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 162
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98bb3ef74b7e8c890800000000000000
+      internalID: -7437440022176613495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sedan AYU booth DEFAULT-sheet_31
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bc1ed528417bcba0800000000000000
+      internalID: -6067631518264714058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 04f1d55bec375304faf6e74cfe6bce1e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":32.0},"gridSpriteSize":{"x":992.0,"y":162.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Sedan AYU booth DEFAULT-sheet_0: -700153123510818614
+      Sedan AYU booth DEFAULT-sheet_1: -1200591047427650647
+      Sedan AYU booth DEFAULT-sheet_10: -2729707486669531803
+      Sedan AYU booth DEFAULT-sheet_11: -9066497401489616443
+      Sedan AYU booth DEFAULT-sheet_12: 3047961091326246378
+      Sedan AYU booth DEFAULT-sheet_13: 1384572093503637781
+      Sedan AYU booth DEFAULT-sheet_14: 5713746779575434478
+      Sedan AYU booth DEFAULT-sheet_15: -3984644337145221357
+      Sedan AYU booth DEFAULT-sheet_16: -4012560185847124500
+      Sedan AYU booth DEFAULT-sheet_17: -8454285222025063356
+      Sedan AYU booth DEFAULT-sheet_18: 718298342177206438
+      Sedan AYU booth DEFAULT-sheet_19: -3941080114463122909
+      Sedan AYU booth DEFAULT-sheet_2: 5404367025803274446
+      Sedan AYU booth DEFAULT-sheet_20: -6729059917354761265
+      Sedan AYU booth DEFAULT-sheet_21: 5407416678679002950
+      Sedan AYU booth DEFAULT-sheet_22: 4528874910645170867
+      Sedan AYU booth DEFAULT-sheet_23: -7787445899000864271
+      Sedan AYU booth DEFAULT-sheet_24: 4465783933439718322
+      Sedan AYU booth DEFAULT-sheet_25: -2904612974969134801
+      Sedan AYU booth DEFAULT-sheet_26: -2405896511422666205
+      Sedan AYU booth DEFAULT-sheet_27: -2924399936432317016
+      Sedan AYU booth DEFAULT-sheet_28: -5819683498571022876
+      Sedan AYU booth DEFAULT-sheet_29: -2111372771051466502
+      Sedan AYU booth DEFAULT-sheet_3: -7365436032829425956
+      Sedan AYU booth DEFAULT-sheet_30: -7437440022176613495
+      Sedan AYU booth DEFAULT-sheet_31: -6067631518264714058
+      Sedan AYU booth DEFAULT-sheet_4: 3994206495023775539
+      Sedan AYU booth DEFAULT-sheet_5: -414172528629513899
+      Sedan AYU booth DEFAULT-sheet_6: -5150988575392931882
+      Sedan AYU booth DEFAULT-sheet_7: 2460526274916387719
+      Sedan AYU booth DEFAULT-sheet_8: -1697110203351989234
+      Sedan AYU booth DEFAULT-sheet_9: 9145448480857635290
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

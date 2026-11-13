@@ -1,0 +1,951 @@
+fileFormatVersion: 2
+guid: 990081a3b56f9344b91c10570061b4cc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3318127325423985523
+    second: Minivan RAHMAT booth SAD-sheet_0
+  - first:
+      213: 1941895020673554397
+    second: Minivan RAHMAT booth SAD-sheet_1
+  - first:
+      213: 3595597033704252880
+    second: Minivan RAHMAT booth SAD-sheet_2
+  - first:
+      213: -2513440843688661958
+    second: Minivan RAHMAT booth SAD-sheet_3
+  - first:
+      213: 5021836080405089910
+    second: Minivan RAHMAT booth SAD-sheet_4
+  - first:
+      213: -3591591285926915463
+    second: Minivan RAHMAT booth SAD-sheet_5
+  - first:
+      213: -4345194665620309149
+    second: Minivan RAHMAT booth SAD-sheet_6
+  - first:
+      213: 8458912183598484772
+    second: Minivan RAHMAT booth SAD-sheet_7
+  - first:
+      213: -2383424331898676105
+    second: Minivan RAHMAT booth SAD-sheet_8
+  - first:
+      213: -8429821445720696809
+    second: Minivan RAHMAT booth SAD-sheet_9
+  - first:
+      213: 3244400397928856914
+    second: Minivan RAHMAT booth SAD-sheet_10
+  - first:
+      213: 3677154389957508365
+    second: Minivan RAHMAT booth SAD-sheet_11
+  - first:
+      213: 2420959572423051680
+    second: Minivan RAHMAT booth SAD-sheet_12
+  - first:
+      213: -4269948293322433731
+    second: Minivan RAHMAT booth SAD-sheet_13
+  - first:
+      213: -8241858166391750911
+    second: Minivan RAHMAT booth SAD-sheet_14
+  - first:
+      213: 6987246736169624801
+    second: Minivan RAHMAT booth SAD-sheet_15
+  - first:
+      213: 3164728359749824876
+    second: Minivan RAHMAT booth SAD-sheet_16
+  - first:
+      213: 3314997500610351608
+    second: Minivan RAHMAT booth SAD-sheet_17
+  - first:
+      213: 5250425966592287406
+    second: Minivan RAHMAT booth SAD-sheet_18
+  - first:
+      213: -6088677639561273908
+    second: Minivan RAHMAT booth SAD-sheet_19
+  - first:
+      213: 5070331371473841197
+    second: Minivan RAHMAT booth SAD-sheet_20
+  - first:
+      213: -4763912080709422666
+    second: Minivan RAHMAT booth SAD-sheet_21
+  - first:
+      213: -6448435313942790874
+    second: Minivan RAHMAT booth SAD-sheet_22
+  - first:
+      213: -7828950766419410036
+    second: Minivan RAHMAT booth SAD-sheet_23
+  - first:
+      213: -6775358459551371119
+    second: Minivan RAHMAT booth SAD-sheet_24
+  - first:
+      213: 4796872991645427080
+    second: Minivan RAHMAT booth SAD-sheet_25
+  - first:
+      213: -1957559814224716812
+    second: Minivan RAHMAT booth SAD-sheet_26
+  - first:
+      213: 1650211689771362050
+    second: Minivan RAHMAT booth SAD-sheet_27
+  - first:
+      213: 7372243485093967170
+    second: Minivan RAHMAT booth SAD-sheet_28
+  - first:
+      213: 5986374111292178070
+    second: Minivan RAHMAT booth SAD-sheet_29
+  - first:
+      213: -8885263370472856319
+    second: Minivan RAHMAT booth SAD-sheet_30
+  - first:
+      213: -2509160459657808797
+    second: Minivan RAHMAT booth SAD-sheet_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 11
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5022
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 373e967e83b5c0e20800000000000000
+      internalID: 3318127325423985523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4860
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd7d8529b3ff2fa10800000000000000
+      internalID: 1941895020673554397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4698
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d5e36da37026e130800000000000000
+      internalID: 3595597033704252880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4536
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3caaf39ed67e1dd0800000000000000
+      internalID: -2513440843688661958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4374
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67e09ccee4521b540800000000000000
+      internalID: 5021836080405089910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4212
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97210f721ca182ec0800000000000000
+      internalID: -3591591285926915463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4050
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36b77c33974c2b3c0800000000000000
+      internalID: -4345194665620309149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3888
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42d8c9150d7146570800000000000000
+      internalID: 8458912183598484772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3726
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77c1824b2306ceed0800000000000000
+      internalID: -2383424331898676105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3564
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71819d7ee02430b80800000000000000
+      internalID: -8429821445720696809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3402
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25d7fabe8fc660d20800000000000000
+      internalID: 3244400397928856914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3240
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0d7fad6f60e70330800000000000000
+      internalID: 3677154389957508365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3078
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a98bd187e9f89120800000000000000
+      internalID: 2420959572423051680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2916
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3b1b3f76a81eb4c0800000000000000
+      internalID: -4269948293322433731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2754
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10f31173aa90f9d80800000000000000
+      internalID: -8241858166391750911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2592
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e4e563f2efa7f060800000000000000
+      internalID: 6987246736169624801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2430
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c613e7dfcaf5beb20800000000000000
+      internalID: 3164728359749824876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2268
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f11037c9ac310e20800000000000000
+      internalID: 3314997500610351608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2106
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea2683249924dd840800000000000000
+      internalID: 5250425966592287406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1944
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccd161e22fba08ba0800000000000000
+      internalID: -6088677639561273908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1782
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2ca732c48f6d5640800000000000000
+      internalID: 5070331371473841197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1620
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b17f10f33f23edb0800000000000000
+      internalID: -4763912080709422666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1458
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62dfa5b4f3e8286a0800000000000000
+      internalID: -6448435313942790874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1296
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c838c8be1caf95390800000000000000
+      internalID: -7828950766419410036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1134
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 190b080e06719f1a0800000000000000
+      internalID: -6775358459551371119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 972
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 885e0bb229ae19240800000000000000
+      internalID: 4796872991645427080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 810
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fb5e8678b955d4e0800000000000000
+      internalID: -1957559814224716812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 648
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 207e405e9cab6e610800000000000000
+      internalID: 1650211689771362050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 486
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 245b6bec3687f4660800000000000000
+      internalID: 7372243485093967170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_29
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 324
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69e3a2c798fd31350800000000000000
+      internalID: 5986374111292178070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 162
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 105ec2b6a0431b480800000000000000
+      internalID: -8885263370472856319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Minivan RAHMAT booth SAD-sheet_31
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 992
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 364f3a52bdbad2dd0800000000000000
+      internalID: -2509160459657808797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d1195f3063e00b242a0916ddb9beb42b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":32.0},"gridSpriteSize":{"x":992.0,"y":162.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Minivan RAHMAT booth SAD-sheet_0: 3318127325423985523
+      Minivan RAHMAT booth SAD-sheet_1: 1941895020673554397
+      Minivan RAHMAT booth SAD-sheet_10: 3244400397928856914
+      Minivan RAHMAT booth SAD-sheet_11: 3677154389957508365
+      Minivan RAHMAT booth SAD-sheet_12: 2420959572423051680
+      Minivan RAHMAT booth SAD-sheet_13: -4269948293322433731
+      Minivan RAHMAT booth SAD-sheet_14: -8241858166391750911
+      Minivan RAHMAT booth SAD-sheet_15: 6987246736169624801
+      Minivan RAHMAT booth SAD-sheet_16: 3164728359749824876
+      Minivan RAHMAT booth SAD-sheet_17: 3314997500610351608
+      Minivan RAHMAT booth SAD-sheet_18: 5250425966592287406
+      Minivan RAHMAT booth SAD-sheet_19: -6088677639561273908
+      Minivan RAHMAT booth SAD-sheet_2: 3595597033704252880
+      Minivan RAHMAT booth SAD-sheet_20: 5070331371473841197
+      Minivan RAHMAT booth SAD-sheet_21: -4763912080709422666
+      Minivan RAHMAT booth SAD-sheet_22: -6448435313942790874
+      Minivan RAHMAT booth SAD-sheet_23: -7828950766419410036
+      Minivan RAHMAT booth SAD-sheet_24: -6775358459551371119
+      Minivan RAHMAT booth SAD-sheet_25: 4796872991645427080
+      Minivan RAHMAT booth SAD-sheet_26: -1957559814224716812
+      Minivan RAHMAT booth SAD-sheet_27: 1650211689771362050
+      Minivan RAHMAT booth SAD-sheet_28: 7372243485093967170
+      Minivan RAHMAT booth SAD-sheet_29: 5986374111292178070
+      Minivan RAHMAT booth SAD-sheet_3: -2513440843688661958
+      Minivan RAHMAT booth SAD-sheet_30: -8885263370472856319
+      Minivan RAHMAT booth SAD-sheet_31: -2509160459657808797
+      Minivan RAHMAT booth SAD-sheet_4: 5021836080405089910
+      Minivan RAHMAT booth SAD-sheet_5: -3591591285926915463
+      Minivan RAHMAT booth SAD-sheet_6: -4345194665620309149
+      Minivan RAHMAT booth SAD-sheet_7: 8458912183598484772
+      Minivan RAHMAT booth SAD-sheet_8: -2383424331898676105
+      Minivan RAHMAT booth SAD-sheet_9: -8429821445720696809
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

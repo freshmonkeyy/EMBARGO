@@ -9,31 +9,34 @@ public class InspectController : MonoBehaviour
 {
     public static InspectController Instance { get; private set; }
 
-    [Header("ui")]
+    [Header("UI")]
     public Canvas inspectionCanvas;
     public RectTransform dimOverlay;
     public Image inspectButtonImage;
     public GameObject resultPanel;
     public TMP_Text resultText;
 
-    [Header("inspection settings")]
+    [Header("Inspection Settings")]
     [Range(0f, 0.9f)] public float dimOpacity = 0.6f;
     public float fadeDuration = 0.25f;
     public float highlightPadding = 3f;
     public int pixelsPerUnit = 16;
     public ViewSwitcher viewSwitcher;
 
-    [Header("animation")]
+    [Header("Area Limit")]
+    public float inspectionBoundaryY = 0f;
+
+    [Header("Animation")]
     public float connectionDuration = 0.45f;
     public float meetFlashDuration = 0.09f;
     public float branchDuration = 0.18f;
 
-    [Header("dotted line")]
+    [Header("Lines")]
     [Range(1, 4)] public int dotSize = 1;
     [Range(1, 8)] public int dotGap = 2;
     public Color dotColor = new Color32(212, 207, 191, 255);
 
-    [Header("result label")]
+    [Header("Result")]
     public float labelGap = 26f;
     public float labelHeightOffset = 15f;
 
@@ -71,8 +74,7 @@ public class InspectController : MonoBehaviour
     private Sprite dotSprite;
     private Texture2D dotTexture;
 
-    private readonly Color yellow =
-        new Color32(235, 199, 95, 255);
+    private readonly Color yellow = Color.white;
 
     private readonly Color green =
         new Color32(161, 194, 138, 255);
@@ -124,7 +126,8 @@ public class InspectController : MonoBehaviour
             ? null
             : inspectionCanvas.worldCamera;
 
-        normalButtonColor = inspectButtonImage.color;
+        normalButtonColor = Color.white;
+        inspectButtonImage.color = Color.white;
 
         // keep the overlay behind the result and button
         dimOverlay.SetAsFirstSibling();
@@ -209,26 +212,42 @@ public class InspectController : MonoBehaviour
             : normalButtonColor;
     }
 
+
     public void SelectField(InspectionField field)
     {
         if (!IsActive || field == null)
             return;
 
+        // prevent inspection in the upper booth view
+        if (field.Center.y >= inspectionBoundaryY)
+            return;
+
+        // prevent inspection during view transitions
         if (viewSwitcher != null && viewSwitcher.IsMoving)
             return;
 
         if (sequenceRoutine != null)
             return;
 
+        // unrevealed evidence cannot be inspected
         if (field.role == FieldRole.Evidence &&
             !field.evidenceFound)
             return;
 
-        // start another comparison after the previous one
+        // every field must belong to a document
+        if (field.documentRoot == null)
+        {
+            Debug.LogWarning(
+                "document root is missing on " + field.name
+            );
+            return;
+        }
+
+        // clear the previous completed comparison
         if (secondField != null)
             ClearSelection();
 
-        // the first click only highlights the field
+        // select the first field
         if (firstField == null)
         {
             firstField = field;
@@ -236,10 +255,20 @@ public class InspectController : MonoBehaviour
             return;
         }
 
+        // prevent selecting the exact same field
         if (firstField == field)
             return;
 
-        // highlight the second field before connecting
+        // prevent comparing fields from the same document
+        if (firstField.documentRoot == field.documentRoot)
+        {
+            Debug.Log(
+                "cannot compare fields from the same document"
+            );
+            return;
+        }
+
+        // select a field from another document
         secondField = field;
         secondField.SetHighlight(true);
 
@@ -249,6 +278,7 @@ public class InspectController : MonoBehaviour
         showConnection = true;
         showBranch = false;
 
+        // play the existing comparison animation
         sequenceRoutine = StartCoroutine(PlayComparison());
     }
 

@@ -1,0 +1,951 @@
+fileFormatVersion: 2
+guid: b256ead3b4856e24f9400a16cd4d5d73
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3058924150319791878
+    second: ANDRES FRIEND DEFAULT-sheet_0
+  - first:
+      213: -8297912813687744411
+    second: ANDRES FRIEND DEFAULT-sheet_1
+  - first:
+      213: 2416607880230670123
+    second: ANDRES FRIEND DEFAULT-sheet_2
+  - first:
+      213: -345991946144919283
+    second: ANDRES FRIEND DEFAULT-sheet_3
+  - first:
+      213: -3891878449384566817
+    second: ANDRES FRIEND DEFAULT-sheet_4
+  - first:
+      213: 4251314376619898571
+    second: ANDRES FRIEND DEFAULT-sheet_5
+  - first:
+      213: 2682632380443615977
+    second: ANDRES FRIEND DEFAULT-sheet_6
+  - first:
+      213: -150704516820000762
+    second: ANDRES FRIEND DEFAULT-sheet_7
+  - first:
+      213: 6647179877436206508
+    second: ANDRES FRIEND DEFAULT-sheet_8
+  - first:
+      213: -6624710512499639784
+    second: ANDRES FRIEND DEFAULT-sheet_9
+  - first:
+      213: 872317915075601777
+    second: ANDRES FRIEND DEFAULT-sheet_10
+  - first:
+      213: -1212281816872314660
+    second: ANDRES FRIEND DEFAULT-sheet_11
+  - first:
+      213: 6760284323317143737
+    second: ANDRES FRIEND DEFAULT-sheet_12
+  - first:
+      213: -3813401226695509479
+    second: ANDRES FRIEND DEFAULT-sheet_13
+  - first:
+      213: 3129357621119319955
+    second: ANDRES FRIEND DEFAULT-sheet_14
+  - first:
+      213: -6394688764160192511
+    second: ANDRES FRIEND DEFAULT-sheet_15
+  - first:
+      213: 680717352411144640
+    second: ANDRES FRIEND DEFAULT-sheet_16
+  - first:
+      213: -1584712985570085311
+    second: ANDRES FRIEND DEFAULT-sheet_17
+  - first:
+      213: 771664281949747208
+    second: ANDRES FRIEND DEFAULT-sheet_18
+  - first:
+      213: -7663565810830450467
+    second: ANDRES FRIEND DEFAULT-sheet_19
+  - first:
+      213: -8904861322252350927
+    second: ANDRES FRIEND DEFAULT-sheet_20
+  - first:
+      213: 2736336809184355941
+    second: ANDRES FRIEND DEFAULT-sheet_21
+  - first:
+      213: 6725014180078188502
+    second: ANDRES FRIEND DEFAULT-sheet_22
+  - first:
+      213: 1026278299493754653
+    second: ANDRES FRIEND DEFAULT-sheet_23
+  - first:
+      213: -3638462941446597785
+    second: ANDRES FRIEND DEFAULT-sheet_24
+  - first:
+      213: -4176586959690452264
+    second: ANDRES FRIEND DEFAULT-sheet_25
+  - first:
+      213: -2273433662569165354
+    second: ANDRES FRIEND DEFAULT-sheet_26
+  - first:
+      213: 7851343880856994823
+    second: ANDRES FRIEND DEFAULT-sheet_27
+  - first:
+      213: -3877783341679229849
+    second: ANDRES FRIEND DEFAULT-sheet_28
+  - first:
+      213: -2459019482116755666
+    second: ANDRES FRIEND DEFAULT-sheet_29
+  - first:
+      213: 8340641790359745269
+    second: ANDRES FRIEND DEFAULT-sheet_30
+  - first:
+      213: 7103886553752614167
+    second: ANDRES FRIEND DEFAULT-sheet_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 11
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5766
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af0435131b48c85d0800000000000000
+      internalID: -3058924150319791878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5580
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 568dafa9244e7dc80800000000000000
+      internalID: -8297912813687744411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5394
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2f0f863014898120800000000000000
+      internalID: 2416607880230670123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5208
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d01d2ea782ac23bf0800000000000000
+      internalID: -345991946144919283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5022
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdf4f6b9b254df9c0800000000000000
+      internalID: -3891878449384566817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4836
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc6b0fea6e3bffa30800000000000000
+      internalID: 4251314376619898571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4650
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e26d43dfef9a3520800000000000000
+      internalID: 2682632380443615977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4464
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 600a5e85a0798edf0800000000000000
+      internalID: -150704516820000762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4278
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cada5b851e68f3c50800000000000000
+      internalID: 6647179877436206508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4092
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81ab9aa53ec4014a0800000000000000
+      internalID: -6624710512499639784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3906
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1756a43a5881b1c00800000000000000
+      internalID: 872317915075601777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3720
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd819a94c1c1d2fe0800000000000000
+      internalID: -1212281816872314660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3534
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b8d5f746ca51dd50800000000000000
+      internalID: 6760284323317143737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3348
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91a76c0e9c3141bc0800000000000000
+      internalID: -3813401226695509479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3162
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39f7af52d26bd6b20800000000000000
+      internalID: 3129357621119319955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2976
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 100dc0313708147a0800000000000000
+      internalID: -6394688764160192511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2790
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c129ee43d4627900800000000000000
+      internalID: 680717352411144640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2604
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14675209fe7f10ae0800000000000000
+      internalID: -1584712985570085311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2418
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 808b873739085ba00800000000000000
+      internalID: 771664281949747208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2232
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd06f949f7b85a590800000000000000
+      internalID: -7663565810830450467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2046
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13a8801bec39b6480800000000000000
+      internalID: -8904861322252350927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1860
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 566624984db69f520800000000000000
+      internalID: 2736336809184355941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1674
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d7760124cc045d50800000000000000
+      internalID: 6725014180078188502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1488
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d17640a0da21e3e00800000000000000
+      internalID: 1026278299493754653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1302
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76317ae6b35918dc0800000000000000
+      internalID: -3638462941446597785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1116
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d23f16e948c906c0800000000000000
+      internalID: -4176586959690452264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 930
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dd462a01242370e0800000000000000
+      internalID: -2273433662569165354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 744
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7040be359a395fc60800000000000000
+      internalID: 7851343880856994823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 558
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 764484b98985f2ac0800000000000000
+      internalID: -3877783341679229849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_29
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 372
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2f6aa83fcecfddd0800000000000000
+      internalID: -2459019482116755666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 186
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f2bb298489efb370800000000000000
+      internalID: 8340641790359745269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ANDRES FRIEND DEFAULT-sheet_31
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 496
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7153911ce23169260800000000000000
+      internalID: 7103886553752614167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3ef4ca32595ce6e4aa4c28f2463d1fa6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":32.0},"gridSpriteSize":{"x":496.0,"y":186.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      ANDRES FRIEND DEFAULT-sheet_0: -3058924150319791878
+      ANDRES FRIEND DEFAULT-sheet_1: -8297912813687744411
+      ANDRES FRIEND DEFAULT-sheet_10: 872317915075601777
+      ANDRES FRIEND DEFAULT-sheet_11: -1212281816872314660
+      ANDRES FRIEND DEFAULT-sheet_12: 6760284323317143737
+      ANDRES FRIEND DEFAULT-sheet_13: -3813401226695509479
+      ANDRES FRIEND DEFAULT-sheet_14: 3129357621119319955
+      ANDRES FRIEND DEFAULT-sheet_15: -6394688764160192511
+      ANDRES FRIEND DEFAULT-sheet_16: 680717352411144640
+      ANDRES FRIEND DEFAULT-sheet_17: -1584712985570085311
+      ANDRES FRIEND DEFAULT-sheet_18: 771664281949747208
+      ANDRES FRIEND DEFAULT-sheet_19: -7663565810830450467
+      ANDRES FRIEND DEFAULT-sheet_2: 2416607880230670123
+      ANDRES FRIEND DEFAULT-sheet_20: -8904861322252350927
+      ANDRES FRIEND DEFAULT-sheet_21: 2736336809184355941
+      ANDRES FRIEND DEFAULT-sheet_22: 6725014180078188502
+      ANDRES FRIEND DEFAULT-sheet_23: 1026278299493754653
+      ANDRES FRIEND DEFAULT-sheet_24: -3638462941446597785
+      ANDRES FRIEND DEFAULT-sheet_25: -4176586959690452264
+      ANDRES FRIEND DEFAULT-sheet_26: -2273433662569165354
+      ANDRES FRIEND DEFAULT-sheet_27: 7851343880856994823
+      ANDRES FRIEND DEFAULT-sheet_28: -3877783341679229849
+      ANDRES FRIEND DEFAULT-sheet_29: -2459019482116755666
+      ANDRES FRIEND DEFAULT-sheet_3: -345991946144919283
+      ANDRES FRIEND DEFAULT-sheet_30: 8340641790359745269
+      ANDRES FRIEND DEFAULT-sheet_31: 7103886553752614167
+      ANDRES FRIEND DEFAULT-sheet_4: -3891878449384566817
+      ANDRES FRIEND DEFAULT-sheet_5: 4251314376619898571
+      ANDRES FRIEND DEFAULT-sheet_6: 2682632380443615977
+      ANDRES FRIEND DEFAULT-sheet_7: -150704516820000762
+      ANDRES FRIEND DEFAULT-sheet_8: 6647179877436206508
+      ANDRES FRIEND DEFAULT-sheet_9: -6624710512499639784
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,766 @@
+fileFormatVersion: 2
+guid: 34aeadd4cd3c34f40a5bc0e7808b8109
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4875565308280094790
+    second: Colonel Daveys JEEP Booth-sheet_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 11
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4374
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 640c047e0dc79a340800000000000000
+      internalID: 4875565308280094790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4212
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b51963b76fc939a43a90f8cf4469abd9
+      internalID: -1808202438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4050
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64c589cf96ff33a4fb86b52cf7c03089
+      internalID: 722177483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3888
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50370ec6edeb51143ae1650b6ccd0fc5
+      internalID: -565339594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3726
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cfec45dbc6f59c408942c7e9b80dbb6
+      internalID: -1554468427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3564
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 590ccb2f1bd744d4f92434ce7151c918
+      internalID: -1909799644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3402
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 639f426b8a6f65b43be2008df8ec4a22
+      internalID: 994100422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3240
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08dfecf4bafe9ae40ae9d5c5454d8801
+      internalID: 649709335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3078
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78638d04eef26cb48ad10e21faab8ef9
+      internalID: -1108329110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2916
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fcd31570d8604f48a777696e4d06c4f
+      internalID: -1432977112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2754
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fbcd00c1459592428c3ff94bf15768a
+      internalID: -2130972846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2592
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4494c7fe94922149bd48c682b2bf2da
+      internalID: -2080790347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2430
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9925b2f613f27a41b0a3d3c804723b5
+      internalID: 1187673656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2268
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16728b614a63a0342b99c57e6d93e799
+      internalID: -1222606835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2106
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eccd186d5d3288f4bac8851fd4b8f778
+      internalID: -706337743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1944
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31072478932bdb943b166ec291d3d0df
+      internalID: -853422056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1782
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a96d86d6abb2ef94cb50fdbb0e45e111
+      internalID: 1776462724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1620
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38eab69c020801d4aa2bd214dcacbbe5
+      internalID: 1662008048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1458
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cf50aa3764645b49b3895220a985529
+      internalID: -2031045668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1296
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c4c9c9d3ba115e4e8105c7aa311760d
+      internalID: 1001841010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1134
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 520dead7e3ed68345816e5fa47c76107
+      internalID: 862905002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 972
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fcaf986f3233b5438f5996412cd1fa6
+      internalID: 433630315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 810
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a841cb59ffa77e49b6512d43805a1f5
+      internalID: 197989573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 648
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a73b5a38c00db3b468fcf92ee67c8c91
+      internalID: 593121358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 486
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dbd4406b51569c44b13250504141093
+      internalID: -13771521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 324
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70ecf349bba2c4549ad5cd54680901fa
+      internalID: 1331753139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 162
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dddc06be53b04574b90070f3e9257aaf
+      internalID: 974846149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colonel Daveys JEEP Booth-sheet_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 496
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0beeeeda08e90454e84c58062e3d2d85
+      internalID: 1346404036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 86dc9a56cffa1cd4db3953045d028fd5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":29.0},"gridSpriteSize":{"x":496.0,"y":162.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Colonel Daveys JEEP Booth-sheet_0: 4875565308280094790
+      Colonel Daveys JEEP Booth-sheet_1: -1808202438
+      Colonel Daveys JEEP Booth-sheet_10: -2130972846
+      Colonel Daveys JEEP Booth-sheet_11: -2080790347
+      Colonel Daveys JEEP Booth-sheet_12: 1187673656
+      Colonel Daveys JEEP Booth-sheet_13: -1222606835
+      Colonel Daveys JEEP Booth-sheet_14: -706337743
+      Colonel Daveys JEEP Booth-sheet_15: -853422056
+      Colonel Daveys JEEP Booth-sheet_16: 1776462724
+      Colonel Daveys JEEP Booth-sheet_17: 1662008048
+      Colonel Daveys JEEP Booth-sheet_18: -2031045668
+      Colonel Daveys JEEP Booth-sheet_19: 1001841010
+      Colonel Daveys JEEP Booth-sheet_2: 722177483
+      Colonel Daveys JEEP Booth-sheet_20: 862905002
+      Colonel Daveys JEEP Booth-sheet_21: 433630315
+      Colonel Daveys JEEP Booth-sheet_22: 197989573
+      Colonel Daveys JEEP Booth-sheet_23: 593121358
+      Colonel Daveys JEEP Booth-sheet_24: -13771521
+      Colonel Daveys JEEP Booth-sheet_25: 1331753139
+      Colonel Daveys JEEP Booth-sheet_26: 974846149
+      Colonel Daveys JEEP Booth-sheet_27: 1346404036
+      Colonel Daveys JEEP Booth-sheet_3: -565339594
+      Colonel Daveys JEEP Booth-sheet_4: -1554468427
+      Colonel Daveys JEEP Booth-sheet_5: -1909799644
+      Colonel Daveys JEEP Booth-sheet_6: 994100422
+      Colonel Daveys JEEP Booth-sheet_7: 649709335
+      Colonel Daveys JEEP Booth-sheet_8: -1108329110
+      Colonel Daveys JEEP Booth-sheet_9: -1432977112
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
