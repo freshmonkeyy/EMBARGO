@@ -399,6 +399,8 @@ public class InspectController : MonoBehaviour
         sequenceRoutine = null;
     }
 
+
+
     private void EvaluateFields(
         out string message,
         out bool canQuestion,
@@ -408,12 +410,8 @@ public class InspectController : MonoBehaviour
         canQuestion = false;
         canDetain = false;
 
-        string keyA = Clean(firstField.dataKey);
-        string keyB = Clean(secondField.dataKey);
-
-        if (keyA == "" ||
-            keyB == "" ||
-            keyA != keyB ||
+        // Different data keys cannot be compared
+        if (firstField.dataKey != secondField.dataKey ||
             (firstField.role == FieldRole.Rule &&
              secondField.role == FieldRole.Rule))
         {
@@ -421,17 +419,19 @@ public class InspectController : MonoBehaviour
             return;
         }
 
-        if (Clean(firstField.dataValue) ==
-            Clean(secondField.dataValue))
+        // Both values must be valid to match
+        if (firstField.dataValue == DataValue.Valid &&
+            secondField.dataValue == DataValue.Valid)
         {
             message = "MATCHING\nDATA";
             return;
         }
 
+        // One or both values are invalid
         message = "DISCREPANCY\nDETECTED";
         canQuestion = true;
 
-        // detain needs evidence and a matching rule
+        // Detain requires evidence and a matching rule
         InspectionField rule =
             firstField.role == FieldRole.Rule
             ? firstField

@@ -14,11 +14,8 @@ public class DraggableItem : MonoBehaviour,
     public BoxCollider2D dragBounds;
 
     [Header("Visible Edges")]
-    public int visibleRightPixels = 30;
+    public int visibleTopPixels = 30;
     public int visibleBottomPixels = 30;
-
-    [Header("Window Handover")]
-    public bool allowDragAboveTop = true;
 
     private Camera mainCamera;
     private SpriteRenderer spriteRenderer;
@@ -54,16 +51,15 @@ public class DraggableItem : MonoBehaviour,
         Vector3 next =
             MouseWorld(eventData.position) + dragOffset;
 
-        // snap movement to the pixel grid
+        // Snap movement to the pixel grid
         int ppu = Mathf.Max(1, pixelsPerUnit);
 
         next.x = Mathf.Round(next.x * ppu) / ppu;
         next.y = Mathf.Round(next.y * ppu) / ppu;
         next.z = transform.position.z;
 
-        // apply screen boundaries
-        if (dragBounds != null)
-            next = KeepItemReachable(next);
+        // Limit movement without blocking the Booth Window
+        next = KeepItemReachable(next);
 
         transform.position = next;
     }
@@ -75,12 +71,12 @@ public class DraggableItem : MonoBehaviour,
 
     private bool CanDrag()
     {
-        // disable dragging during inspection mode
+        // Disable dragging during Inspection Mode
         if (InspectController.Instance != null &&
             InspectController.Instance.IsActive)
             return false;
 
-        // disable dragging during view transitions
+        // Disable dragging during view transitions
         if (viewSwitcher != null && viewSwitcher.IsMoving)
             return false;
 
@@ -89,59 +85,65 @@ public class DraggableItem : MonoBehaviour,
 
     private Vector3 KeepItemReachable(Vector3 next)
     {
-        Bounds screen = dragBounds.bounds;
+        if (mainCamera == null)
+            return next;
+
+        float cameraHeight = mainCamera.orthographicSize;
+
+        float cameraWidth =
+            cameraHeight * mainCamera.aspect;
+
+        Vector3 cameraPosition =
+            mainCamera.transform.position;
+
+        // Use the camera as the full-screen boundary
+        float left = cameraPosition.x - cameraWidth;
+        float right = cameraPosition.x + cameraWidth;
+        float top = cameraPosition.y + cameraHeight;
+        float bottom = cameraPosition.y - cameraHeight;
+
         Bounds item = spriteRenderer.bounds;
 
         int ppu = Mathf.Max(1, pixelsPerUnit);
 
-        // account for different sprite pivots
+        // Account for different sprite pivots
         Vector3 centerOffset =
             item.center - transform.position;
 
         Vector3 center = next + centerOffset;
-
-        float visibleRight = Mathf.Min(
-            item.size.x,
-            Mathf.Max(1, visibleRightPixels) / (float)ppu
-        );
 
         float visibleBottom = Mathf.Min(
             item.size.y,
             Mathf.Max(1, visibleBottomPixels) / (float)ppu
         );
 
-        // keep the document inside the left boundary
-        float minX = screen.min.x + item.extents.x;
+        // Keep the document inside the left and right edges
+        float minX = left + item.extents.x;
+        float maxX = right - item.extents.x;
 
-        // allow partial movement beyond the right edge
-        float maxX =
-            screen.max.x + item.extents.x - visibleRight;
-
-        // allow partial movement beyond the bottom edge
+        // Allow partial movement below the screen
         float minY =
-            screen.min.y - item.extents.y + visibleBottom;
+            bottom - item.extents.y + visibleBottom;
 
-        // original top boundary
-        float maxY = screen.max.y - item.extents.y;
+        // Allow movement through the entire Booth Window
+        // Stop only at the very top edge of the camera
+        // Keep part of the document visible at the top edge
+        float visibleTop = Mathf.Min(
+            item.size.y,
+            Mathf.Max(1, visibleTopPixels) / (float)ppu
+        );
 
-        // clamp horizontal movement
+        float maxY = top + item.extents.y - visibleTop;
+
         if (minX <= maxX)
             center.x = Mathf.Clamp(center.x, minX, maxX);
         else
-            center.x = screen.center.x;
+            center.x = cameraPosition.x;
 
-        // allow documents to move freely above the desk
-        if (allowDragAboveTop)
-        {
-            center.y = Mathf.Max(center.y, minY);
-        }
+        if (minY <= maxY)
+            center.y = Mathf.Clamp(center.y, minY, maxY);
         else
-        {
-            if (minY <= maxY)
-                center.y = Mathf.Clamp(center.y, minY, maxY);
-            else
-                center.y = screen.center.y;
-        }
+            center.y = maxY;
 
         next.x = center.x - centerOffset.x;
         next.y = center.y - centerOffset.y;

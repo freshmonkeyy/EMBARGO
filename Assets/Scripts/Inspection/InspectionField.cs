@@ -16,13 +16,36 @@ public enum RuleAction
     Detain
 }
 
+public enum DataKey
+{
+    Name,
+    Gender,
+    Age,
+    Nationality,
+    PassportNumber,
+    ExpiryDate,
+    VisaStatus,
+    Purpose,
+    Destination,
+    Duration,
+    EntryMode,
+    CargoDescription,
+    CargoWeight
+}
+
+public enum DataValue
+{
+    Valid,
+    NotValid
+}
+
 [RequireComponent(typeof(BoxCollider2D))]
 [RequireComponent(typeof(SpriteRenderer))]
 public class InspectionField : MonoBehaviour, IPointerClickHandler
 {
     [Header("Information")]
-    public string dataKey;
-    public string dataValue;
+    public DataKey dataKey = DataKey.Name;
+    public DataValue dataValue = DataValue.Valid;
     public FieldRole role = FieldRole.Document;
 
     [Header("Document Source")]
@@ -48,16 +71,17 @@ public class InspectionField : MonoBehaviour, IPointerClickHandler
 
     void Start()
     {
-        // unrevealed evidence cannot be selected
+        // Unrevealed evidence cannot be selected
         if (role == FieldRole.Evidence)
             hitbox.enabled = evidenceFound;
     }
 
     public void SetHighlight(bool selected)
     {
+        // Use a white highlight
         highlight.color = selected
-            ? new Color(0.95f, 0.78f, 0.28f, 0.35f)
-            : new Color(0.95f, 0.78f, 0.28f, 0f);
+            ? new Color(1f, 1f, 1f, 0.35f)
+            : new Color(1f, 1f, 1f, 0f);
     }
 
     public void RevealEvidence()
