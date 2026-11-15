@@ -1,35 +1,61 @@
 
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
 public class TravelerEntry
 {
-    [Header("traveler")]
+    [Header("Traveler")]
     public string travelerName;
 
-    [Header("booth")]
+    [Header("Booth")]
     public GameObject boothCharacter;
 
-    [Header("documents")]
+    [Header("Documents")]
     public GameObject documentSet;
 
-    [Header("cargo")]
+    [Header("Cargo")]
     public GameObject cargoVehicle;
     public GameObject cargoSet;
+
+    [Header("Arrival")]
+    public EncounterArrival encounterArrival;
+
+    // =====================================
+    // NEW - ENCOUNTER DECISION REFERENCES
+    // =====================================
+
+    [Header("Encounter Decision")]
+    public EncounterOutcome encounterOutcome;
+
+    public DocumentReturnController documentReturnController;
+
+    public EncounterEndingSequence endingSequence;
+
+    [Header("Passport Stamp Target")]
+    public StampTarget passportStampTarget;
 }
 
+[DefaultExecutionOrder(300)]
 public class EncounterManager : MonoBehaviour
 {
-    [Header("travelers")]
+    [Header("Travelers")]
     public TravelerEntry[] travelers;
 
-    [Header("systems")]
+    [Header("Existing Systems")]
     public ViewSwitcher viewSwitcher;
     public InspectController inspectController;
 
-    [Header("settings")]
+    // =====================================
+    // NEW - SHARED DECISION CONTROLLER
+    // =====================================
+
+    [Header("Decision System")]
+    public EncounterDecisionController decisionController;
+
+    [Header("Settings")]
     public int startingIndex = 0;
 
     public int CurrentIndex { get; private set; } = -1;
@@ -37,23 +63,47 @@ public class EncounterManager : MonoBehaviour
     private Dictionary<Transform, Vector3> savedPositions =
         new Dictionary<Transform, Vector3>();
 
-    void Awake()
+    private Coroutine pendingArrival;
+    private bool preparingArrival;
+
+    // =====================================
+    // AWAKE
+    // =====================================
+
+    private void Awake()
     {
-        // save the starting positions of each document
+        if (travelers == null)
+            return;
+
         foreach (TravelerEntry traveler in travelers)
         {
             if (traveler == null)
                 continue;
 
+            // Save original positions.
             SavePositions(traveler.documentSet);
             SavePositions(traveler.cargoSet);
+
+            // EncounterManager controls arrivals.
+            if (traveler.encounterArrival != null)
+            {
+                traveler.encounterArrival.playOnStart = false;
+            }
         }
     }
 
-    void Start()
+    // =====================================
+    // START
+    // =====================================
+
+    private void Start()
     {
         LoadTraveler(startingIndex);
     }
+
+    // =====================================
+    // LOAD TRAVELER
+    // =====================================
 
     public void LoadTraveler(int index)
     {
@@ -61,56 +111,261 @@ public class EncounterManager : MonoBehaviour
             index < 0 ||
             index >= travelers.Length)
         {
-            Debug.LogWarning("invalid traveler index");
+            Debug.LogWarning(
+                "EncounterManager: Invalid traveler index."
+            );
+
             return;
-        }
-
-        if (travelers[index] == null)
-            return;
-
-        // only switch travelers while at the booth
-        if (viewSwitcher != null &&
-            (viewSwitcher.IsMoving || viewSwitcher.IsCargo))
-        {
-            Debug.LogWarning("return to the booth first");
-            return;
-        }
-
-        // clear the previous inspection
-        if (inspectController != null)
-            inspectController.ResetEncounter();
-
-        // hide all travelers and their objects
-        foreach (TravelerEntry traveler in travelers)
-        {
-            if (traveler != null)
-                SetTravelerActive(traveler, false);
         }
 
         TravelerEntry current = travelers[index];
 
-        // restore document and cargo positions
+        if (current == null)
+        {
+            Debug.LogWarning(
+                "EncounterManager: Traveler entry is null."
+            );
+
+            return;
+        }
+
+        // Only switch travelers in Booth.
+        if (viewSwitcher != null &&
+            (viewSwitcher.IsMoving ||
+             viewSwitcher.IsCargo))
+        {
+            Debug.LogWarning(
+                "EncounterManager: Return to Booth first."
+            );
+
+            return;
+        }
+
+        // Cancel pending arrival.
+        if (pendingArrival != null)
+        {
+            StopCoroutine(pendingArrival);
+            pendingArrival = null;
+        }
+
+        preparingArrival = false;
+
+        // Reset inspection.
+        if (inspectController != null)
+        {
+            inspectController.ResetEncounter();
+        }
+
+        // =================================
+        // HIDE ALL TRAVELERS
+        // =================================
+
+        foreach (TravelerEntry traveler in travelers)
+        {
+            if (traveler == null)
+                continue;
+
+            SetTravelerActive(traveler, false);
+        }
+
+        // =================================
+        // RESTORE SELECTED TRAVELER
+        // =================================
+
         RestorePositions(current.documentSet);
         RestorePositions(current.cargoSet);
 
-        // show the selected traveler
         SetTravelerActive(current, true);
 
         CurrentIndex = index;
 
-        Debug.Log("current traveler: " + current.travelerName);
+        Debug.Log(
+            "EncounterManager: Current traveler is " +
+            current.travelerName
+        );
+
+        // =================================
+        // NEW - CONFIGURE DECISION SYSTEM
+        // =================================
+
+        ConfigureTravelerDecision(current);
+
+        // =================================
+        // BEGIN ARRIVAL
+        // =================================
+
+        if (current.encounterArrival != null)
+        {
+            preparingArrival = true;
+
+            pendingArrival = StartCoroutine(
+                BeginTravelerArrival(current)
+            );
+        }
+        else
+        {
+            Debug.LogWarning(
+                "EncounterManager: No EncounterArrival " +
+                "assigned for " +
+                current.travelerName
+            );
+        }
     }
 
-    public void NextTraveler()
+    // =====================================
+    // NEW - CONFIGURE TRAVELER DECISION
+    // =====================================
+
+    private void ConfigureTravelerDecision(
+        TravelerEntry traveler)
     {
-        if (CurrentIndex + 1 >= travelers.Length)
+        if (decisionController == null)
         {
-            Debug.Log("no more travelers");
+            Debug.LogError(
+                "EncounterManager: " +
+                "Decision Controller is not assigned!",
+                this
+            );
+
             return;
         }
 
-        LoadTraveler(CurrentIndex + 1);
+        if (traveler.encounterOutcome == null ||
+            traveler.documentReturnController == null ||
+            traveler.endingSequence == null)
+        {
+            Debug.LogError(
+                "EncounterManager: Missing decision " +
+                "references for " +
+                traveler.travelerName +
+                ". Check EncounterOutcome, " +
+                "DocumentReturnController and " +
+                "EncounterEndingSequence.",
+                this
+            );
+        }
+
+        // Configure even if a reference is missing.
+        // This prevents accidentally reusing
+        // the previous traveler's ending.
+
+        decisionController.ConfigureEncounter(
+            traveler.encounterOutcome,
+            traveler.documentReturnController,
+            traveler.endingSequence,
+            traveler.passportStampTarget
+        );
+
+        Debug.Log(
+            "EncounterManager: Decision configured for " +
+            traveler.travelerName,
+            this
+        );
     }
+
+    // =====================================
+    // BEGIN TRAVELER ARRIVAL
+    // =====================================
+
+    private IEnumerator BeginTravelerArrival(
+        TravelerEntry traveler)
+    {
+        // Allow EncounterArrival.Start() to run.
+        yield return null;
+
+        if (traveler == null ||
+            traveler.encounterArrival == null ||
+            CurrentIndex < 0 ||
+            CurrentIndex >= travelers.Length ||
+            travelers[CurrentIndex] != traveler)
+        {
+            preparingArrival = false;
+            pendingArrival = null;
+
+            yield break;
+        }
+
+        EncounterArrival arrival =
+            traveler.encounterArrival;
+
+        if (arrival.isActiveAndEnabled)
+        {
+            arrival.BeginArrival();
+
+            Debug.Log(
+                "EncounterManager: Starting arrival for " +
+                traveler.travelerName
+            );
+        }
+        else
+        {
+            Debug.LogWarning(
+                "EncounterManager: Arrival inactive for " +
+                traveler.travelerName
+            );
+        }
+
+        preparingArrival = false;
+        pendingArrival = null;
+    }
+
+    // =====================================
+    // NEXT TRAVELER
+    // =====================================
+
+    public void NextTraveler()
+    {
+        if (travelers == null ||
+            travelers.Length == 0)
+        {
+            return;
+        }
+
+        if (preparingArrival)
+        {
+            Debug.LogWarning(
+                "EncounterManager: Preparing arrival."
+            );
+
+            return;
+        }
+
+        if (CurrentIndex >= 0 &&
+            CurrentIndex < travelers.Length)
+        {
+            TravelerEntry current =
+                travelers[CurrentIndex];
+
+            if (current != null &&
+                current.encounterArrival != null &&
+                current.encounterArrival.IsRunning)
+            {
+                Debug.LogWarning(
+                    "EncounterManager: Wait until " +
+                    "arrival is finished."
+                );
+
+                return;
+            }
+        }
+
+        int nextIndex = CurrentIndex + 1;
+
+        if (nextIndex >= travelers.Length)
+        {
+            Debug.Log(
+                "EncounterManager: No more travelers."
+            );
+
+            return;
+        }
+
+        LoadTraveler(nextIndex);
+    }
+
+    // =====================================
+    // ACTIVE / INACTIVE TRAVELER
+    // =====================================
 
     private void SetTravelerActive(
         TravelerEntry traveler,
@@ -120,13 +375,29 @@ public class EncounterManager : MonoBehaviour
         SetActive(traveler.documentSet, active);
         SetActive(traveler.cargoVehicle, active);
         SetActive(traveler.cargoSet, active);
+
+        if (traveler.encounterArrival != null)
+        {
+            SetActive(
+                traveler.encounterArrival.gameObject,
+                active
+            );
+        }
     }
 
-    private void SetActive(GameObject obj, bool active)
+    private void SetActive(
+        GameObject obj,
+        bool active)
     {
         if (obj != null)
+        {
             obj.SetActive(active);
+        }
     }
+
+    // =====================================
+    // SAVE POSITIONS
+    // =====================================
 
     private void SavePositions(GameObject group)
     {
@@ -135,9 +406,14 @@ public class EncounterManager : MonoBehaviour
 
         foreach (Transform item in group.transform)
         {
-            savedPositions[item] = item.localPosition;
+            savedPositions[item] =
+                item.localPosition;
         }
     }
+
+    // =====================================
+    // RESTORE POSITIONS
+    // =====================================
 
     private void RestorePositions(GameObject group)
     {

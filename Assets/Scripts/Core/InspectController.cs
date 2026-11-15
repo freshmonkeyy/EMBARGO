@@ -44,6 +44,11 @@ public class InspectController : MonoBehaviour
     public bool CanQuestion { get; private set; }
     public bool CanDetain { get; private set; }
 
+    public void CancelSelectionForPageChange()
+    {
+        ClearSelection();
+    }
+
     private Camera worldCamera;
     private Camera uiCamera;
 
@@ -84,6 +89,7 @@ public class InspectController : MonoBehaviour
 
     private readonly Color gray =
         new Color32(184, 184, 184, 255);
+
 
     void Awake()
     {
@@ -129,7 +135,7 @@ public class InspectController : MonoBehaviour
         normalButtonColor = Color.white;
         inspectButtonImage.color = Color.white;
 
-        // keep the overlay behind the result and button
+        // Keep the overlay behind the result and button
         dimOverlay.SetAsFirstSibling();
 
         dimOverlay.anchorMin = Vector2.zero;
@@ -150,7 +156,7 @@ public class InspectController : MonoBehaviour
         panelRect.anchorMax = new Vector2(0.5f, 0.5f);
         panelRect.pivot = new Vector2(0.5f, 0.5f);
 
-        // create the dim and connection layers
+        // Create dim and connection layers
         dimLayer = CreateLayer(
             "dim pieces",
             dimOverlay
@@ -163,13 +169,11 @@ public class InspectController : MonoBehaviour
 
         CreateDotSprite();
 
-        // create the main dotted connection
         for (int i = 0; i < mainDots.Length; i++)
         {
             mainDots[i] = CreateDot("main dot " + i);
         }
 
-        // create the branch that leads to the result
         for (int i = 0; i < branchDots.Length; i++)
         {
             branchDots[i] = CreateDot("label branch " + i);
@@ -212,42 +216,45 @@ public class InspectController : MonoBehaviour
             : normalButtonColor;
     }
 
-
     public void SelectField(InspectionField field)
     {
         if (!IsActive || field == null)
             return;
 
-        // prevent inspection in the upper booth view
-        if (field.Center.y >= inspectionBoundaryY)
+        // Block upper-view inspection unless explicitly allowed
+        if (field.Center.y >= inspectionBoundaryY &&
+            !field.allowTopViewInspection)
+        {
             return;
+        }
 
-        // prevent inspection during view transitions
+        // Prevent inspection during view transitions
         if (viewSwitcher != null && viewSwitcher.IsMoving)
             return;
 
         if (sequenceRoutine != null)
             return;
 
-        // unrevealed evidence cannot be inspected
+        // Unrevealed evidence cannot be inspected
         if (field.role == FieldRole.Evidence &&
             !field.evidenceFound)
             return;
 
-        // every field must belong to a document
+        // Every field must belong to a document
         if (field.documentRoot == null)
         {
             Debug.LogWarning(
-                "document root is missing on " + field.name
+                "document root is missing on " +
+                field.gameObject.name
             );
             return;
         }
 
-        // clear the previous completed comparison
+        // Clear previous completed comparison
         if (secondField != null)
             ClearSelection();
 
-        // select the first field
+        // Select first field
         if (firstField == null)
         {
             firstField = field;
@@ -255,11 +262,11 @@ public class InspectController : MonoBehaviour
             return;
         }
 
-        // prevent selecting the exact same field
+        // Prevent selecting the exact same field
         if (firstField == field)
             return;
 
-        // prevent comparing fields from the same document
+        // Prevent comparing fields from the same document
         if (firstField.documentRoot == field.documentRoot)
         {
             Debug.Log(
@@ -268,7 +275,6 @@ public class InspectController : MonoBehaviour
             return;
         }
 
-        // select a field from another document
         secondField = field;
         secondField.SetHighlight(true);
 
@@ -278,7 +284,6 @@ public class InspectController : MonoBehaviour
         showConnection = true;
         showBranch = false;
 
-        // play the existing comparison animation
         sequenceRoutine = StartCoroutine(PlayComparison());
     }
 
@@ -290,7 +295,7 @@ public class InspectController : MonoBehaviour
             out bool canDetain
         );
 
-        // grow both lines until they meet
+        // Grow both lines until they meet
         float elapsed = 0f;
 
         float duration = Mathf.Max(
@@ -313,7 +318,6 @@ public class InspectController : MonoBehaviour
 
         connectionProgress = 1f;
 
-        // find the point where both lines meet
         Vector2[] path = GetMainPath();
 
         float totalLength = GetPathLength(path);
@@ -323,7 +327,7 @@ public class InspectController : MonoBehaviour
             totalLength * 0.5f
         );
 
-        // show a short flash at the connection point
+        // Flash at connection point
         RectTransform flashRect = meetFlash.rectTransform;
 
         flashRect.anchoredPosition = meet;
@@ -359,7 +363,7 @@ public class InspectController : MonoBehaviour
 
         meetFlash.gameObject.SetActive(false);
 
-        // extend the dotted branch toward the result
+        // Extend branch toward result label
         showBranch = true;
 
         elapsed = 0f;
@@ -387,7 +391,25 @@ public class InspectController : MonoBehaviour
         CanQuestion |= canQuestion;
         CanDetain |= canDetain;
 
-        // show the result after the branch finishes
+        // Unlock questioning only when a discrepancy is found.
+        if (canQuestion)
+        {
+            EncounterInteraction target =
+                FindQuestionTarget(firstField, secondField);
+
+            if (target != null)
+            {
+                target.UnlockDiscrepancyDialogue();
+            }
+            else
+            {
+                Debug.LogWarning(
+                    "Discrepancy detected, but no character " +
+                    "was assigned as the question target."
+                );
+            }
+        }
+
         resultText.text = message;
         resultText.color = Color.white;
         resultText.enabled = true;
@@ -399,8 +421,6 @@ public class InspectController : MonoBehaviour
         sequenceRoutine = null;
     }
 
-
-
     private void EvaluateFields(
         out string message,
         out bool canQuestion,
@@ -410,8 +430,9 @@ public class InspectController : MonoBehaviour
         canQuestion = false;
         canDetain = false;
 
-        // Different data keys cannot be compared
-        if (firstField.dataKey != secondField.dataKey ||
+        // MULTIPLE DATA KEY SUPPORT
+        // At least one checked key must be shared
+        if (!firstField.HasSharedDataKey(secondField) ||
             (firstField.role == FieldRole.Rule &&
              secondField.role == FieldRole.Rule))
         {
@@ -419,19 +440,18 @@ public class InspectController : MonoBehaviour
             return;
         }
 
-        // Both values must be valid to match
-        if (firstField.dataValue == DataValue.Valid &&
-            secondField.dataValue == DataValue.Valid)
+        // Both values valid
+        if (!firstField.HasInvalidSharedDataKey(secondField))
         {
             message = "MATCHING\nDATA";
             return;
         }
 
-        // One or both values are invalid
+        // One or both invalid
         message = "DISCREPANCY\nDETECTED";
         canQuestion = true;
 
-        // Detain requires evidence and a matching rule
+        // Detain requires evidence and matching rule
         InspectionField rule =
             firstField.role == FieldRole.Rule
             ? firstField
@@ -456,7 +476,6 @@ public class InspectController : MonoBehaviour
 
     private IEnumerator BlinkResult()
     {
-        // blink three times then leave the text visible
         for (int i = 0; i < 3; i++)
         {
             resultText.enabled = false;
@@ -526,7 +545,6 @@ public class InspectController : MonoBehaviour
             return;
         }
 
-        // keep the selected fields bright
         List<Rect> regions = new List<Rect>
         {
             dimOverlay.rect
@@ -920,7 +938,7 @@ public class InspectController : MonoBehaviour
             float from = traveled;
             float to = traveled + len;
 
-            // grow the connection from the first field
+            // Grow connection from first field
             DrawPartial(
                 mainDots[i],
                 path[i],
@@ -931,7 +949,7 @@ public class InspectController : MonoBehaviour
                 Mathf.Min(to, reach)
             );
 
-            // grow the connection from the second field
+            // Grow connection from second field
             DrawPartial(
                 mainDots[i + 3],
                 path[i],
@@ -962,7 +980,6 @@ public class InspectController : MonoBehaviour
             out bool onRight
         );
 
-        // keep the dotted line close to the text
         float edgeX = labelCenter.x +
             (onRight
                 ? -labelWidth * 0.5f - 1f
@@ -991,7 +1008,6 @@ public class InspectController : MonoBehaviour
         float reach =
             (firstLength + secondLength) * branchProgress;
 
-        // branch from the junction toward the label height
         DrawPartial(
             branchDots[0],
             junction,
@@ -1002,7 +1018,6 @@ public class InspectController : MonoBehaviour
             Mathf.Min(firstLength, reach)
         );
 
-        // continue horizontally toward the result text
         DrawPartial(
             branchDots[1],
             corner,
@@ -1044,7 +1059,6 @@ public class InspectController : MonoBehaviour
         float leftRoom =
             junction.x - area.xMin;
 
-        // choose the side with enough space for the label
         onRight =
             rightRoom >= labelWidth + labelGap + margin ||
             rightRoom >= leftRoom;
@@ -1070,7 +1084,7 @@ public class InspectController : MonoBehaviour
             Mathf.Round(y)
         );
 
-        // convert the label position into its parent coordinates
+        // Convert to result panel parent coordinates
         RectTransform parent =
             panelRect.parent as RectTransform;
 
@@ -1223,6 +1237,32 @@ public class InspectController : MonoBehaviour
         resultPanel.SetActive(false);
     }
 
+    private EncounterInteraction FindQuestionTarget(
+    InspectionField a,
+    InspectionField b)
+    {
+        InspectionField[] fields = { a, b };
+
+        foreach (InspectionField field in fields)
+        {
+            if (field == null || field.role == FieldRole.Rule)
+                continue;
+
+            // Explicit target assigned in Inspector
+            if (field.questionTarget != null)
+                return field.questionTarget;
+
+            // Automatically find the character for fields
+            // located inside a character's hierarchy
+            EncounterInteraction character =
+                field.GetComponentInParent<EncounterInteraction>();
+
+            if (character != null)
+                return character;
+        }
+
+        return null;
+    }
     public void ResetEncounter()
     {
         ClearSelection();

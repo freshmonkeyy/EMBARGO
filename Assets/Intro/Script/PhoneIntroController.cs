@@ -6,44 +6,44 @@ using UnityEngine.SceneManagement;
 
 public class PhoneIntroController : MonoBehaviour
 {
-    [Header("opening quote")]
+    [Header("Opening Quote")]
     public CanvasGroup quoteScreen;
     public float quoteFadeDuration = 7f;
 
-    [Header("phone animation")]
+    [Header("Phone Animation")]
     public Image phoneScreen;
     public Sprite[] introFrames;
     public Sprite finalFrame;
 
-    [Header("message timing")]
+    [Header("Message Timing")]
     public float messageDuration = 2.5f;
     public int sentMessageFrameIndex = 1;
     public bool playReceivedOnFinalFrame = true;
 
-    [Header("choices")]
+    [Header("Choices")]
     public GameObject choicePanel;
 
-    [Header("title")]
+    [Header("Title")]
     public GameObject titleScreen;
     public float titleDuration = 5f;
     public bool waitForFullTitleSound = false;
 
-    [Header("fade overlay")]
+    [Header("Fade Overlay")]
     public CanvasGroup fadeOverlay;
 
-    [Header("audio sources")]
+    [Header("Audio Sources")]
     public AudioSource quoteAudioSource;
     public AudioSource sfxAudioSource;
     public AudioSource roomAudioSource;
 
-    [Header("audio clips")]
+    [Header("Audio Clips")]
     public AudioClip quoteClip;
     public AudioClip receivedClip;
     public AudioClip sendClip;
     public AudioClip titleCardClip;
     public AudioClip roomAmbienceClip;
 
-    [Header("audio volume")]
+    [Header("Audio Volume")]
     [Range(0f, 1f)]
     public float quoteMaxVolume = 0.8f;
 

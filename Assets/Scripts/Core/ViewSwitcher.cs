@@ -4,6 +4,14 @@ using UnityEngine;
 
 public class ViewSwitcher : MonoBehaviour
 {
+    [Header("Dialogue & Animation Locks")]
+    [SerializeField] private GameObject dialoguePanel;
+
+    // Kept for existing Inspector compatibility.
+    [SerializeField] private EncounterArrival arrivalSequence;
+
+    [SerializeField] private EncounterEndingSequence endingSequence;
+
     [Header("Top View")]
     public Transform boothEnv;
     public Transform standEnv;
@@ -37,7 +45,7 @@ public class ViewSwitcher : MonoBehaviour
 
     private float slideDistance;
 
-    void Awake()
+    private void Awake()
     {
         if (boothEnv == null ||
             standEnv == null ||
@@ -45,7 +53,7 @@ public class ViewSwitcher : MonoBehaviour
             cargoItems == null)
         {
             Debug.LogError(
-                "view switcher is missing references",
+                "ViewSwitcher is missing references.",
                 this
             );
 
@@ -53,31 +61,38 @@ public class ViewSwitcher : MonoBehaviour
             return;
         }
 
-        // calculate the width of one view
+        // Calculate the width of one view.
         slideDistance =
             (float)screenWidthPixels /
             Mathf.Max(1, pixelsPerUnit);
 
-        // remember the original positions
+        // Remember original positions.
         boothEnvHome = boothEnv.localPosition;
         standEnvHome = standEnv.localPosition;
 
         boothItemsHome = boothItems.localPosition;
         cargoItemsHome = cargoItems.localPosition;
 
-        // keep both environments active for sliding
+        // Keep both environments active for sliding.
         boothEnv.gameObject.SetActive(true);
         standEnv.gameObject.SetActive(true);
 
         IsMoving = false;
         IsCargo = false;
 
-        // start at the booth
+        // Start at the booth.
         ApplyView(false);
     }
 
+    // =====================================
+    // VIEW CONTROLS
+    // =====================================
+
     public void GoToCargo()
     {
+        if (IsViewSwitchLocked())
+            return;
+
         if (IsMoving || IsCargo)
             return;
 
@@ -86,24 +101,31 @@ public class ViewSwitcher : MonoBehaviour
 
     public void GoToBooth()
     {
+        if (IsViewSwitchLocked())
+            return;
+
         if (IsMoving || !IsCargo)
             return;
 
         StartCoroutine(SlideToView(false));
     }
 
+    // =====================================
+    // VIEW TRANSITION
+    // =====================================
+
     private IEnumerator SlideToView(bool toCargo)
     {
         IsMoving = true;
 
-        // save the current positions
+        // Save current positions.
         Vector3 boothStart = boothEnv.localPosition;
         Vector3 standStart = standEnv.localPosition;
 
         Vector3 boothItemsStart = boothItems.localPosition;
         Vector3 cargoItemsStart = cargoItems.localPosition;
 
-        // booth is on the right and cargo is on the left
+        // Booth on the right, cargo on the left.
         Vector3 boothTarget =
             boothEnvHome +
             Vector3.right * (toCargo ? slideDistance : 0f);
@@ -112,7 +134,7 @@ public class ViewSwitcher : MonoBehaviour
             standEnvHome +
             Vector3.left * (toCargo ? 0f : slideDistance);
 
-        // preserve the existing lower desk directions
+        // Lower inspection items.
         Vector3 boothItemsTarget =
             boothItemsHome +
             Vector3.right * (toCargo ? slideDistance : 0f);
@@ -130,19 +152,19 @@ public class ViewSwitcher : MonoBehaviour
             : boothDeskColor;
 
         float elapsed = 0f;
+
         float duration = Mathf.Max(
             0.01f,
             transitionDuration
         );
 
-        // animate both environments and document groups
+        // Animate both environments and document groups.
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
 
             float t = Mathf.Clamp01(elapsed / duration);
 
-            // smooth movement
             t = Mathf.SmoothStep(0f, 1f, t);
 
             boothEnv.localPosition = SlidePosition(
@@ -169,7 +191,7 @@ public class ViewSwitcher : MonoBehaviour
                 t
             );
 
-            // booth is darker and cargo is brighter
+            // Booth darker, cargo brighter.
             if (inspectionBG != null)
             {
                 inspectionBG.color = Color.Lerp(
@@ -184,11 +206,15 @@ public class ViewSwitcher : MonoBehaviour
 
         IsCargo = toCargo;
 
-        // make sure everything stops at exact positions
+        // Snap everything to exact positions.
         ApplyView(IsCargo);
 
         IsMoving = false;
     }
+
+    // =====================================
+    // PIXEL-PERFECT MOVEMENT
+    // =====================================
 
     private Vector3 SlidePosition(
         Vector3 start,
@@ -201,7 +227,6 @@ public class ViewSwitcher : MonoBehaviour
             t
         );
 
-        // prevent subpixel movement
         if (snapToPixels && pixelsPerUnit > 0)
         {
             position.x =
@@ -212,12 +237,13 @@ public class ViewSwitcher : MonoBehaviour
         return position;
     }
 
+    // =====================================
+    // APPLY VIEW
+    // =====================================
+
     private void ApplyView(bool cargo)
     {
-        // upper view
-        // booth is on the right
-        // cargo is on the left
-
+        // Upper view.
         boothEnv.localPosition =
             boothEnvHome +
             Vector3.right * (cargo ? slideDistance : 0f);
@@ -226,7 +252,7 @@ public class ViewSwitcher : MonoBehaviour
             standEnvHome +
             Vector3.left * (cargo ? 0f : slideDistance);
 
-        // lower inspection items
+        // Lower inspection items.
         boothItems.localPosition =
             boothItemsHome +
             Vector3.right * (cargo ? slideDistance : 0f);
@@ -235,12 +261,65 @@ public class ViewSwitcher : MonoBehaviour
             cargoItemsHome +
             Vector3.left * (cargo ? 0f : slideDistance);
 
-        // apply desk brightness
+        // Desk brightness.
         if (inspectionBG != null)
         {
             inspectionBG.color = cargo
                 ? cargoDeskColor
                 : boothDeskColor;
         }
+    }
+
+    // =====================================
+    // VIEW SWITCH LOCKS
+    // =====================================
+
+    private bool IsViewSwitchLocked()
+    {
+        // Lock during ANY active traveler arrival,
+        // including movement, dialogue and handover.
+        if (IsAnyArrivalRunning())
+            return true;
+
+        // Lock while dialogue panel is active.
+        if (dialoguePanel != null &&
+            dialoguePanel.activeInHierarchy)
+            return true;
+
+        // Lock during departure and ending sequences.
+        if (endingSequence != null &&
+            endingSequence.IsRunning)
+            return true;
+
+        return false;
+    }
+
+    // =====================================
+    // CHECK ALL ENCOUNTER ARRIVALS
+    // =====================================
+
+    private bool IsAnyArrivalRunning()
+    {
+        EncounterArrival[] arrivals =
+    FindObjectsByType<EncounterArrival>(
+        FindObjectsInactive.Include,
+        FindObjectsSortMode.None
+    );
+
+        foreach (EncounterArrival arrival in arrivals)
+        {
+            if (arrival == null)
+                continue;
+
+            // Ignore disabled arrival components.
+            if (!arrival.isActiveAndEnabled)
+                continue;
+
+            // Lock if any active arrival is running.
+            if (arrival.IsRunning)
+                return true;
+        }
+
+        return false;
     }
 }
