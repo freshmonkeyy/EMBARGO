@@ -23,8 +23,11 @@ public class TravelerEntry
     [Header("Arrival")]
     public EncounterArrival encounterArrival;
 
+    [Header("Special Arrival Without Documents (Davey)")]
+    public DaveyArrival daveyArrival;
+
     // =====================================
-    // NEW - ENCOUNTER DECISION REFERENCES
+    // ENCOUNTER DECISION REFERENCES
     // =====================================
 
     [Header("Encounter Decision")]
@@ -49,7 +52,7 @@ public class EncounterManager : MonoBehaviour
     public InspectController inspectController;
 
     // =====================================
-    // NEW - SHARED DECISION CONTROLLER
+    // SHARED DECISION CONTROLLER
     // =====================================
 
     [Header("Decision System")]
@@ -80,11 +83,9 @@ public class EncounterManager : MonoBehaviour
             if (traveler == null)
                 continue;
 
-            // Save original positions.
             SavePositions(traveler.documentSet);
             SavePositions(traveler.cargoSet);
 
-            // EncounterManager controls arrivals.
             if (traveler.encounterArrival != null)
             {
                 traveler.encounterArrival.playOnStart = false;
@@ -114,7 +115,6 @@ public class EncounterManager : MonoBehaviour
             Debug.LogWarning(
                 "EncounterManager: Invalid traveler index."
             );
-
             return;
         }
 
@@ -125,11 +125,9 @@ public class EncounterManager : MonoBehaviour
             Debug.LogWarning(
                 "EncounterManager: Traveler entry is null."
             );
-
             return;
         }
 
-        // Only switch travelers in Booth.
         if (viewSwitcher != null &&
             (viewSwitcher.IsMoving ||
              viewSwitcher.IsCargo))
@@ -137,7 +135,6 @@ public class EncounterManager : MonoBehaviour
             Debug.LogWarning(
                 "EncounterManager: Return to Booth first."
             );
-
             return;
         }
 
@@ -185,7 +182,7 @@ public class EncounterManager : MonoBehaviour
         );
 
         // =================================
-        // NEW - CONFIGURE DECISION SYSTEM
+        // CONFIGURE DECISION SYSTEM
         // =================================
 
         ConfigureTravelerDecision(current);
@@ -194,7 +191,16 @@ public class EncounterManager : MonoBehaviour
         // BEGIN ARRIVAL
         // =================================
 
-        if (current.encounterArrival != null)
+        if (current.daveyArrival != null)
+        {
+            current.daveyArrival.BeginArrival();
+
+            Debug.Log(
+                "EncounterManager: Starting Davey arrival.",
+                this
+            );
+        }
+        else if (current.encounterArrival != null)
         {
             preparingArrival = true;
 
@@ -213,12 +219,29 @@ public class EncounterManager : MonoBehaviour
     }
 
     // =====================================
-    // NEW - CONFIGURE TRAVELER DECISION
+    // CONFIGURE TRAVELER DECISION
     // =====================================
 
     private void ConfigureTravelerDecision(
         TravelerEntry traveler)
     {
+        // Davey has no passport, stamps,
+        // document return, or standard decision ending.
+        if (traveler.daveyArrival != null)
+        {
+            if (decisionController != null)
+            {
+                decisionController.ConfigureEncounter(
+                    null,
+                    null,
+                    null,
+                    null
+                );
+            }
+
+            return;
+        }
+
         if (decisionController == null)
         {
             Debug.LogError(
@@ -226,7 +249,6 @@ public class EncounterManager : MonoBehaviour
                 "Decision Controller is not assigned!",
                 this
             );
-
             return;
         }
 
@@ -245,10 +267,6 @@ public class EncounterManager : MonoBehaviour
             );
         }
 
-        // Configure even if a reference is missing.
-        // This prevents accidentally reusing
-        // the previous traveler's ending.
-
         decisionController.ConfigureEncounter(
             traveler.encounterOutcome,
             traveler.documentReturnController,
@@ -264,7 +282,7 @@ public class EncounterManager : MonoBehaviour
     }
 
     // =====================================
-    // BEGIN TRAVELER ARRIVAL
+    // BEGIN NORMAL TRAVELER ARRIVAL
     // =====================================
 
     private IEnumerator BeginTravelerArrival(
@@ -326,7 +344,6 @@ public class EncounterManager : MonoBehaviour
             Debug.LogWarning(
                 "EncounterManager: Preparing arrival."
             );
-
             return;
         }
 
@@ -336,6 +353,19 @@ public class EncounterManager : MonoBehaviour
             TravelerEntry current =
                 travelers[CurrentIndex];
 
+            // Wait until Davey has finished arriving.
+            if (current != null &&
+                current.daveyArrival != null &&
+                current.daveyArrival.IsRunning)
+            {
+                Debug.LogWarning(
+                    "EncounterManager: Wait until Davey arrival is finished.",
+                    this
+                );
+                return;
+            }
+
+            // Wait until normal arrival has finished.
             if (current != null &&
                 current.encounterArrival != null &&
                 current.encounterArrival.IsRunning)
@@ -344,7 +374,6 @@ public class EncounterManager : MonoBehaviour
                     "EncounterManager: Wait until " +
                     "arrival is finished."
                 );
-
                 return;
             }
         }
@@ -356,7 +385,6 @@ public class EncounterManager : MonoBehaviour
             Debug.Log(
                 "EncounterManager: No more travelers."
             );
-
             return;
         }
 
@@ -380,6 +408,14 @@ public class EncounterManager : MonoBehaviour
         {
             SetActive(
                 traveler.encounterArrival.gameObject,
+                active
+            );
+        }
+
+        if (traveler.daveyArrival != null)
+        {
+            SetActive(
+                traveler.daveyArrival.gameObject,
                 active
             );
         }

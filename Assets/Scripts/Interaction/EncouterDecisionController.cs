@@ -28,6 +28,29 @@ public class EncounterDecisionController : MonoBehaviour
 
     public void ResolveDecision()
     {
+        Debug.Log(
+            "[RESOLVE CHECK] " +
+            "Controller=" + gameObject.name +
+            " | IsResolved=" + IsResolved +
+            " | Documents=" +
+            (documentReturnController != null
+                ? documentReturnController.name
+                : "NULL") +
+            " | IsComplete=" +
+            (documentReturnController != null
+                ? documentReturnController.IsComplete.ToString()
+                : "NULL") +
+            " | PassportStamp=" +
+            (currentPassportStamp != null
+                ? currentPassportStamp.Decision.ToString()
+                : "NULL") +
+            " | Ending=" +
+            (endingSequence != null
+                ? endingSequence.name
+                : "NULL"),
+            this
+        );
+
         if (IsResolved)
             return;
 

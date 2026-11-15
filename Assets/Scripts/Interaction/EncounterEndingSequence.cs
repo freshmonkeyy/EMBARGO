@@ -36,6 +36,9 @@ public class EncounterEndingSequence : MonoBehaviour
     [Header("Character")]
     public Transform character;
 
+    [Header("Optional Universal Detain Visuals")]
+    public EncounterDetainVisualSequence detainVisualSequence;
+
     [Header("Optional Vehicle")]
     public Transform vehicleToMove;
 
@@ -135,7 +138,9 @@ public class EncounterEndingSequence : MonoBehaviour
         }
 
         if (branch.moveToExit &&
-            branch.exitPoint == null)
+            branch.exitPoint == null &&
+            !(result == EncounterResult.Detained &&
+              detainVisualSequence != null))
         {
             Debug.LogError(
                 result + " ExitPoint is missing!",
@@ -202,6 +207,13 @@ public class EncounterEndingSequence : MonoBehaviour
         // Optional animation before dialogue.
         branch.onBeforeDialogue?.Invoke();
 
+        // The detained branch can use a reusable blackout/animation sequence.
+        if (result == EncounterResult.Detained &&
+            detainVisualSequence != null)
+        {
+            detainVisualSequence.BeginDetainAnimations();
+        }
+
         // =================================
         // 1. CHARACTER DIALOGUE
         // =================================
@@ -221,7 +233,15 @@ public class EncounterEndingSequence : MonoBehaviour
         // 3. MOVE CHARACTER + VEHICLE
         // =================================
 
-        if (branch.moveToExit)
+        if (result == EncounterResult.Detained &&
+            detainVisualSequence != null)
+        {
+            // Finish BLACKOUT before onEncounterFinished/NextTraveler.
+            yield return StartCoroutine(
+                detainVisualSequence.FadeOutHideAndRestore()
+            );
+        }
+        else if (branch.moveToExit)
         {
             yield return StartCoroutine(
                 MoveToExit(branch.exitPoint)
@@ -237,7 +257,9 @@ public class EncounterEndingSequence : MonoBehaviour
 
         // Hide character automatically.
         if (branch.moveToExit &&
-            hideCharacterAtEnd)
+            hideCharacterAtEnd &&
+            !(result == EncounterResult.Detained &&
+              detainVisualSequence != null))
         {
             character.gameObject.SetActive(false);
         }
@@ -585,6 +607,9 @@ public class EncounterEndingSequence : MonoBehaviour
         StopAllCoroutines();
 
         RestoreCharacterColors();
+
+        if (detainVisualSequence != null)
+            detainVisualSequence.ResetVisuals();
 
         if (characterInteraction != null &&
             interactionStateSaved)

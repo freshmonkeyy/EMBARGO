@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
+using UnityEngine.Events;
 
 public enum EncounterAnimationParameterType
 {
@@ -74,8 +75,15 @@ public class EncounterInteraction : MonoBehaviour,
     public Sprite exclamationMarkSprite;
     public DialogueLine[] discrepancyDialogue;
 
+    [Header("Discrepancy Completion Event")]
+    public UnityEvent onDiscrepancyDialogueFinished = new UnityEvent();
+
     [Header("Interaction Lock")]
     public bool startLocked = false;
+
+    [Header("Dialogue Lock After Decision")]
+    public StampTarget passportStampTarget;
+    public bool lockDialogueAfterStamp = true;
 
     [Header("Click Conversations - One Entry Per Click")]
     public EncounterInteractionStep[] conversationSteps;
@@ -247,6 +255,15 @@ public class EncounterInteraction : MonoBehaviour,
             return false;
         }
 
+        // Prevent accidental dialogue when returning
+        // documents after the passport is stamped.
+        if (lockDialogueAfterStamp &&
+            passportStampTarget != null &&
+            passportStampTarget.Decision != StampDecision.None)
+        {
+            return false;
+        }
+
         if (!discrepancyReady &&
             (conversationSteps == null ||
              ClickCount >= conversationSteps.Length))
@@ -370,6 +387,9 @@ public class EncounterInteraction : MonoBehaviour,
             activeSpeaker = null;
 
         RefreshHover();
+
+        // This fires only after the ! dialogue is finished.
+        onDiscrepancyDialogueFinished?.Invoke();
     }
 
     // =====================================
