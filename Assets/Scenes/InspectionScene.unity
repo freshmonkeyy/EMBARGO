@@ -835,6 +835,7 @@ GameObject:
   - component: {fileID: 50735986}
   - component: {fileID: 50735988}
   - component: {fileID: 50735987}
+  - component: {fileID: 50735989}
   m_Layer: 0
   m_Name: Guard
   m_TagString: Untagged
@@ -1004,6 +1005,22 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.7077937, y: 3.4200292}
   m_EdgeRadius: 0
+--- !u!114 &50735989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 50735983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba82176c0b4a55b459b354f1933a2fce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GuardHover
+  pointerCanvas: {fileID: 821528658}
+  commandIndicator: {fileID: 1456241053}
+  pointerOffset: {x: 20, y: 20}
+  decisionController: {fileID: 0}
 --- !u!1 &56103311
 GameObject:
   m_ObjectHideFlags: 0
@@ -5659,9 +5676,9 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.125
+    x: 0
     y: 0
-    width: 0.75000006
+    width: 1
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
@@ -8927,6 +8944,7 @@ RectTransform:
   - {fileID: 56103312}
   - {fileID: 1049973978}
   - {fileID: 544588244}
+  - {fileID: 1456241053}
   - {fileID: 1885220074}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -12120,7 +12138,7 @@ MonoBehaviour:
   landRoverStartPoint: {fileID: 0}
   dialogueManager: {fileID: 2115788050}
   openingDialogue: []
-  arrivalDuration: 2
+  arrivalDuration: 5
   pixelsPerUnit: 16
   revealFromDark: 1
   initialBrightness: 0.25
@@ -13182,31 +13200,18 @@ MonoBehaviour:
   - dialogue:
     - speaker: 
       text: You can have it.
+    playAnimationOnStart: 0
+    handOverObject: 1
+    animationParameterOverride: 
+    animationParameterType: 0
+    animationBoolValue: 0
+    afterHandoverDialogue:
     - speaker: 
       text: Wear it, or keep it on your desk. Makes no difference to me.
     - speaker: 
       text: After all, it's not the pin that matters.
     - speaker: 
       text: It's what you decide it means.
-    playAnimationOnStart: 0
-    handOverObject: 1
-    animationParameterOverride: 
-    animationParameterType: 0
-    animationBoolValue: 0
-    afterHandoverDialogue: []
-  - dialogue:
-    - speaker: 
-      text: Just remember something, son.
-    - speaker: 
-      text: And starts deciding what you stand for.
-    - speaker: 
-      text: It's what you decide it means.
-    playAnimationOnStart: 0
-    handOverObject: 1
-    animationParameterOverride: 
-    animationParameterType: 0
-    animationBoolValue: 0
-    afterHandoverDialogue: []
   - dialogue:
     - speaker: 
       text: Well, I reckon I've overstayed me welcome.
@@ -13225,8 +13230,8 @@ MonoBehaviour:
   handoverObject: {fileID: 371176366}
   handoverStartPoint: {fileID: 1335628093}
   handoverLandingPoint: {fileID: 371176367}
-  throwDuration: 0.6
-  throwArcHeight: 0.5
+  throwDuration: 0.3
+  throwArcHeight: 8
   pixelsPerUnit: 16
   throwSortingOrder: 31
 --- !u!95 &1344341453
@@ -13798,6 +13803,81 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1456241052
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1456241053}
+  - component: {fileID: 1456241055}
+  - component: {fileID: 1456241054}
+  m_Layer: 5
+  m_Name: Detain
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1456241053
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1456241052}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 821528659}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 20, y: 20}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1456241054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1456241052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 6413394631552233019, guid: a246ea0755c49d945bf6b27ab4228d79, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1456241055
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1456241052}
+  m_CullTransparentMesh: 1
 --- !u!1 &1478659556
 GameObject:
   m_ObjectHideFlags: 0
