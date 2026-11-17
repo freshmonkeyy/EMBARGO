@@ -30,6 +30,9 @@ public class AyuDeleteDeparture : MonoBehaviour
     public DialogueManager dialogueManager;
     public DialogueLine[] radioDialogue;
 
+    // NEW - Warning Finished Event
+    public UnityEvent onWarningFinished = new UnityEvent();
+
     [Header("After Departure")]
     public UnityEvent onDepartureFinished;
 
@@ -160,6 +163,9 @@ public class AyuDeleteDeparture : MonoBehaviour
                 )
             );
         }
+
+        // NEW - Add warning AFTER radio dialogue finishes.
+        onWarningFinished?.Invoke();
 
         IsRunning = false;
         documentsHidden = false;
