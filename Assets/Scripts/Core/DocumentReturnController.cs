@@ -21,6 +21,16 @@ public class DocumentReturnController : MonoBehaviour
     public Vector2 minimumOverlap =
         new Vector2(0.3f, 0.2f);
 
+    // =====================================
+    // NEW - REQUIRED OVERLAP PERCENTAGE
+    // =====================================
+
+    [Header("Required Document Overlap")]
+    [Range(0f, 1f)]
+    public float requiredDocumentOverlap = 0.45f;
+
+    public bool logOverlapPercentage = true;
+
     [Header("Return Animation")]
     public Transform returnPoint;
     public float returnDuration = 0.45f;
@@ -58,7 +68,6 @@ public class DocumentReturnController : MonoBehaviour
             if (document == null)
                 continue;
 
-            // Prevent duplicate subscriptions
             document.DragReleased -= OnDocumentReleased;
             document.DragReleased += OnDocumentReleased;
         }
@@ -124,11 +133,10 @@ public class DocumentReturnController : MonoBehaviour
             return;
         }
 
-        // Only accept documents inside the window zone
+        // Check document overlap percentage.
         if (!IsInsideReturnZone(document))
             return;
 
-        // Passport must be stamped before returning documents
         if (requireStampedPassport)
         {
             if (passportStampTarget == null ||
@@ -175,6 +183,10 @@ public class DocumentReturnController : MonoBehaviour
         return false;
     }
 
+    // =====================================
+    // RETURN ZONE + OVERLAP PERCENTAGE
+    // =====================================
+
     private bool IsInsideReturnZone(DraggableItem document)
     {
         if (windowReturnZone == null)
@@ -186,7 +198,6 @@ public class DocumentReturnController : MonoBehaviour
         if (renderer == null)
             return false;
 
-        // Get the document's world-space boundaries
         Bounds documentBounds = renderer.bounds;
 
         Vector3 zoneCenter =
@@ -210,7 +221,6 @@ public class DocumentReturnController : MonoBehaviour
         float zoneMaxY =
             zoneCenter.y + halfHeight;
 
-        // Calculate how much of the document overlaps
         float overlapX = Mathf.Max(
             0f,
             Mathf.Min(
@@ -235,20 +245,52 @@ public class DocumentReturnController : MonoBehaviour
             )
         );
 
-        // Accept even when only part of the document
-        // has entered the return window
-        return
-            overlapX >= minimumOverlap.x &&
-            overlapY >= minimumOverlap.y;
+        // Keep existing minimum overlap requirement.
+        if (overlapX < minimumOverlap.x ||
+            overlapY < minimumOverlap.y)
+        {
+            return false;
+        }
+
+        // =================================
+        // NEW - CALCULATE OVERLAP PERCENTAGE
+        // =================================
+
+        float documentArea =
+            documentBounds.size.x *
+            documentBounds.size.y;
+
+        if (documentArea <= 0f)
+            return false;
+
+        float overlapArea =
+            overlapX * overlapY;
+
+        float overlapPercentage =
+            overlapArea / documentArea;
+
+        if (logOverlapPercentage)
+        {
+            Debug.Log(
+                "DOCUMENT RETURN: " + document.name +
+                " | Overlap: " +
+                (overlapPercentage * 100f).ToString("F1") +
+                "%" +
+                " | Required: " +
+                (requiredDocumentOverlap * 100f).ToString("F1") +
+                "%",
+                this
+            );
+        }
+
+        return overlapPercentage >= requiredDocumentOverlap;
     }
 
     private IEnumerator ReturnDocumentAnimation(
         DraggableItem document)
     {
-        // Lock dragging during the return animation
         document.enabled = false;
 
-        // Change sorting order when returning the document
         SpriteRenderer[] renderers =
             document.GetComponentsInChildren<SpriteRenderer>(true);
 
@@ -262,7 +304,6 @@ public class DocumentReturnController : MonoBehaviour
         Vector3 start = item.position;
         Vector3 destination = returnPoint.position;
 
-        // Preserve original depth
         destination.z = start.z;
 
         float elapsed = 0f;
@@ -299,7 +340,6 @@ public class DocumentReturnController : MonoBehaviour
 
         item.position = destination;
 
-        // Hide the returned document
         document.gameObject.SetActive(false);
 
         returning.Remove(document);
@@ -343,7 +383,6 @@ public class DocumentReturnController : MonoBehaviour
             this
         );
 
-        // Ready for departure and decision branching
         onAllDocumentsReturned.Invoke();
     }
 
@@ -363,7 +402,6 @@ public class DocumentReturnController : MonoBehaviour
         return position;
     }
 
-    // For reuse when loading a different traveler
     public void ResetReturnState()
     {
         StopAllCoroutines();
@@ -384,7 +422,6 @@ public class DocumentReturnController : MonoBehaviour
         FinalDecision = StampDecision.None;
     }
 
-    // Visualize the valid return zone in Scene View
     private void OnDrawGizmosSelected()
     {
         if (windowReturnZone == null)
