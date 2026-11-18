@@ -153,16 +153,22 @@ public class AyuDeleteDeparture : MonoBehaviour
         HideExitObjects();
 
         // Bird's Eye radio warning.
+
         if (dialogueManager != null &&
             radioDialogue != null &&
             radioDialogue.Length > 0)
         {
+            // BIRD'S EYE: Radio sound once per line.
+            DialogueVoiceSFX.Instance?.BeginBirdsEye();
+
             yield return StartCoroutine(
-                dialogueManager.PlayDialogue(
-                    radioDialogue
-                )
+                dialogueManager.PlayDialogue(radioDialogue)
             );
+
+            // Restore normal character typing sound.
+            DialogueVoiceSFX.Instance?.EndBirdsEye();
         }
+
 
         // NEW - Add warning AFTER radio dialogue finishes.
         onWarningFinished?.Invoke();

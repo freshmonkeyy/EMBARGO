@@ -189,6 +189,7 @@ public class EncounterEndingSequence : MonoBehaviour
     // MAIN ENDING SEQUENCE
     // =====================================
 
+
     private IEnumerator RunEnding(
         EncounterEndingBranch branch,
         EncounterResult result)
@@ -200,14 +201,16 @@ public class EncounterEndingSequence : MonoBehaviour
                 characterInteraction.enabled;
 
             interactionStateSaved = true;
-
             characterInteraction.enabled = false;
         }
 
-        // Optional animation before dialogue.
+        // Trigger facial animation / optional events.
         branch.onBeforeDialogue?.Invoke();
 
-        // The detained branch can use a reusable blackout/animation sequence.
+        // =================================
+        // DETAIN ANIMATION
+        // =================================
+
         if (result == EncounterResult.Detained &&
             detainVisualSequence != null)
         {
@@ -216,6 +219,7 @@ public class EncounterEndingSequence : MonoBehaviour
 
         // =================================
         // 1. CHARACTER DIALOGUE
+        // NORMAL TALKING SFX PER LETTER
         // =================================
 
         yield return StartCoroutine(
@@ -226,17 +230,15 @@ public class EncounterEndingSequence : MonoBehaviour
         // 2. BEFORE DEPARTURE EVENTS
         // =================================
 
-        // Example: Hide documents.
         branch.onBeforeDeparture?.Invoke();
 
         // =================================
-        // 3. MOVE CHARACTER + VEHICLE
+        // 3. MOVE CHARACTER / DETAIN
         // =================================
 
         if (result == EncounterResult.Detained &&
             detainVisualSequence != null)
         {
-            // Finish BLACKOUT before onEncounterFinished/NextTraveler.
             yield return StartCoroutine(
                 detainVisualSequence.FadeOutHideAndRestore()
             );
@@ -252,10 +254,8 @@ public class EncounterEndingSequence : MonoBehaviour
         // 4. AFTER DEPARTURE EVENTS
         // =================================
 
-        // Example: Hide Sedan and DigiCam.
         branch.onAfterDeparture?.Invoke();
 
-        // Hide character automatically.
         if (branch.moveToExit &&
             hideCharacterAtEnd &&
             !(result == EncounterResult.Detained &&
@@ -266,11 +266,22 @@ public class EncounterEndingSequence : MonoBehaviour
 
         // =================================
         // 5. BIRD'S EYE DIALOGUE
+        // RADIO SFX ONCE PER DIALOGUE BOX
         // =================================
 
-        yield return StartCoroutine(
-            PlayLines(branch.afterDeparture)
-        );
+        if (branch.afterDeparture != null &&
+            branch.afterDeparture.Length > 0)
+        {
+            // NEW: Enable Bird's Eye audio.
+            DialogueVoiceSFX.Instance?.BeginBirdsEye();
+
+            yield return StartCoroutine(
+                PlayLines(branch.afterDeparture)
+            );
+
+            // NEW: Restore normal character audio.
+            DialogueVoiceSFX.Instance?.EndBirdsEye();
+        }
 
         // =================================
         // 6. WARNING SYSTEM
@@ -282,6 +293,10 @@ public class EncounterEndingSequence : MonoBehaviour
             onWarningRequired?.Invoke();
         }
 
+        // =================================
+        // 7. FINISH ENCOUNTER
+        // =================================
+
         IsRunning = false;
         HasFinished = true;
 
@@ -290,12 +305,9 @@ public class EncounterEndingSequence : MonoBehaviour
             this
         );
 
-        // =================================
-        // 7. ENCOUNTER COMPLETED
-        // =================================
-
         onEncounterFinished?.Invoke();
     }
+
 
     // =====================================
     // DIALOGUE SYSTEM

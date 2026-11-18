@@ -387,16 +387,20 @@ public class CargoDamageAlternateEnding : MonoBehaviour
         HideExitObjects();
 
         // BIRD'S EYE warning after departure.
+
         if (dialogueManager != null &&
             radioDialogue != null &&
             radioDialogue.Length > 0)
         {
+            DialogueVoiceSFX.Instance?.BeginBirdsEye();
+
             yield return StartCoroutine(
-                dialogueManager.PlayDialogue(
-                    radioDialogue
-                )
+                dialogueManager.PlayDialogue(radioDialogue)
             );
+
+            DialogueVoiceSFX.Instance?.EndBirdsEye();
         }
+
 
         onWarningFinished?.Invoke();
 

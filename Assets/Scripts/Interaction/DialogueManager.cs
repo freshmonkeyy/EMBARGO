@@ -1,13 +1,16 @@
 
 using System;
 using System.Collections;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 [Serializable]
 public class DialogueLine
 {
+    // Kept for compatibility with existing dialogue data.
+    // You do NOT need to assign a speaker.
+    [HideInInspector]
     public string speaker;
 
     [TextArea(2, 5)]
@@ -16,34 +19,129 @@ public class DialogueLine
 
 public class DialogueManager : MonoBehaviour
 {
-    [Header("UI References")]
+    [Header("Dialogue UI")]
     public GameObject dialoguePanel;
     public TMP_Text dialogueText;
-    public Image nextIndicator;
+    public GameObject nextIndicator;
 
-    [Header("Text Animation")]
-    public float characterDelay = 0.035f;
+    [Header("Optional Next Button")]
+    public Button nextButton;
 
+    [Header("Typewriter Settings")]
+    [Min(0.001f)]
+    public float typingSpeed = 0.035f;
+
+    [Header("Input")]
+    public bool clickDialoguePanelToAdvance = true;
+    public bool spaceToAdvance = true;
+
+    [Min(0f)]
+    public float minimumClickInterval = 0.08f;
+
+    [Header("Runtime")]
     public bool IsPlaying { get; private set; }
+    public bool IsTyping { get; private set; }
 
+    // Used by DialogueVoiceSFX.
     public event Action<string, string> OnLineDisplayed;
 
     private DialogueLine[] currentLines;
-    private int currentIndex;
+    private int currentLineIndex;
 
-    private Coroutine typingRoutine;
-    private bool textFinished;
+    private Coroutine typingCoroutine;
 
-    void Awake()
+    private int lineStartedFrame;
+    private int lastAdvanceFrame = -1;
+    private float lastAdvanceTime = -999f;
+
+    // =====================================
+    // AWAKE
+    // =====================================
+
+    private void Awake()
     {
-        // Hide the indicator at the beginning
-        if (nextIndicator != null)
-            nextIndicator.gameObject.SetActive(false);
+        IsPlaying = false;
+        IsTyping = false;
 
-        // Hide the dialogue panel initially
         if (dialoguePanel != null)
             dialoguePanel.SetActive(false);
+
+        if (nextIndicator != null)
+            nextIndicator.SetActive(false);
+
+        if (dialogueText != null)
+        {
+            dialogueText.text = "";
+            dialogueText.maxVisibleCharacters = int.MaxValue;
+        }
+
+        if (nextButton != null)
+            nextButton.onClick.AddListener(NextLine);
     }
+
+    // =====================================
+    // INPUT
+    // =====================================
+
+    private void Update()
+    {
+        if (!IsPlaying)
+            return;
+
+        if (spaceToAdvance &&
+            Input.GetKeyDown(KeyCode.Space))
+        {
+            NextLine();
+            return;
+        }
+
+        // Mouse release is used to prevent
+        // conflicts with UI Button.onClick.
+        if (clickDialoguePanelToAdvance &&
+            Input.GetMouseButtonUp(0) &&
+            IsMouseOverDialoguePanel())
+        {
+            NextLine();
+        }
+    }
+
+    // =====================================
+    // CHECK DIALOGUE PANEL
+    // =====================================
+
+    private bool IsMouseOverDialoguePanel()
+    {
+        if (dialoguePanel == null)
+            return false;
+
+        RectTransform rect =
+            dialoguePanel.GetComponent<RectTransform>();
+
+        if (rect == null)
+            return false;
+
+        Canvas canvas =
+            dialoguePanel.GetComponentInParent<Canvas>();
+
+        Camera uiCamera = null;
+
+        if (canvas != null &&
+            canvas.renderMode != RenderMode.ScreenSpaceOverlay)
+        {
+            uiCamera = canvas.worldCamera;
+        }
+
+        return RectTransformUtility
+            .RectangleContainsScreenPoint(
+                rect,
+                Input.mousePosition,
+                uiCamera
+            );
+    }
+
+    // =====================================
+    // PLAY DIALOGUE
+    // =====================================
 
     public IEnumerator PlayDialogue(DialogueLine[] lines)
     {
@@ -51,103 +149,171 @@ public class DialogueManager : MonoBehaviour
             yield break;
 
         if (dialoguePanel == null ||
-            dialogueText == null ||
-            nextIndicator == null)
+            dialogueText == null)
         {
             Debug.LogError(
-                "DialogueManager is missing UI references",
+                "DialogueManager: Dialogue UI is missing!",
                 this
             );
 
             yield break;
         }
 
-        // Wait for any previous dialogue to finish
-        yield return new WaitUntil(() => !IsPlaying);
+        // Wait for previous dialogue to finish.
+        while (IsPlaying)
+            yield return null;
 
         currentLines = lines;
-        currentIndex = 0;
+        currentLineIndex = 0;
 
         IsPlaying = true;
         dialoguePanel.SetActive(true);
 
         ShowCurrentLine();
 
-        // Wait until all dialogue lines are completed
-        yield return new WaitUntil(() => !IsPlaying);
+        while (IsPlaying)
+            yield return null;
     }
+
+    // =====================================
+    // SHOW CURRENT LINE
+    // =====================================
 
     private void ShowCurrentLine()
     {
-        if (typingRoutine != null)
+        if (currentLines == null ||
+            currentLineIndex >= currentLines.Length)
         {
-            StopCoroutine(typingRoutine);
-            typingRoutine = null;
+            EndDialogue();
+            return;
         }
 
-        DialogueLine line = currentLines[currentIndex];
+        if (typingCoroutine != null)
+        {
+            StopCoroutine(typingCoroutine);
+            typingCoroutine = null;
+        }
 
-        // Display dialogue without the speaker's name
-        dialogueText.text = line.text;
-        dialogueText.color = Color.white;
+        DialogueLine line =
+            currentLines[currentLineIndex];
+
+        string content =
+            line != null ? line.text ?? "" : "";
+
+        string speaker =
+            line != null ? line.speaker ?? "" : "";
+
+        dialogueText.text = content;
+
+        // Hide all text before typewriter starts.
         dialogueText.maxVisibleCharacters = 0;
+        dialogueText.ForceMeshUpdate();
 
-        textFinished = false;
+        if (nextIndicator != null)
+            nextIndicator.SetActive(false);
 
-        // Hide indicator while the text is typing
-        nextIndicator.gameObject.SetActive(false);
+        IsTyping = true;
+        lineStartedFrame = Time.frameCount;
 
-        // Save the line for the future audio transcript
-        OnLineDisplayed?.Invoke(line.speaker, line.text);
+        // Tell DialogueVoiceSFX a new line started.
+        OnLineDisplayed?.Invoke(speaker, content);
 
-        typingRoutine = StartCoroutine(TypeCurrentLine());
+        typingCoroutine =
+            StartCoroutine(TypeDialogue());
     }
 
-    private IEnumerator TypeCurrentLine()
+    // =====================================
+    // TYPEWRITER
+    // =====================================
+
+    private IEnumerator TypeDialogue()
     {
         dialogueText.ForceMeshUpdate();
 
         int totalCharacters =
             dialogueText.textInfo.characterCount;
 
-        // Reveal characters one by one
-        for (int i = 1; i <= totalCharacters; i++)
+        for (int i = 0; i < totalCharacters; i++)
         {
-            dialogueText.maxVisibleCharacters = i;
+            yield return new WaitForSecondsRealtime(
+                typingSpeed
+            );
 
-            if (characterDelay > 0f)
-            {
-                yield return new WaitForSecondsRealtime(
-                    characterDelay
-                );
-            }
-            else
-            {
-                yield return null;
-            }
+            if (!IsTyping)
+                yield break;
+
+            dialogueText.maxVisibleCharacters = i + 1;
         }
 
-        // Show the complete dialogue text
+        typingCoroutine = null;
+        CompleteCurrentLine();
+    }
+
+    // =====================================
+    // FINISH TYPEWRITER
+    // =====================================
+
+    private void CompleteCurrentLine()
+    {
+        if (!IsTyping)
+            return;
+
+        IsTyping = false;
+
+        // Reveal the FULL current line.
         dialogueText.maxVisibleCharacters = int.MaxValue;
 
-        textFinished = true;
-        typingRoutine = null;
-
-        // Show indicator only after typing finishes
-        nextIndicator.gameObject.SetActive(true);
+        if (nextIndicator != null)
+            nextIndicator.SetActive(true);
     }
+
+    // =====================================
+    // NEXT LINE / SKIP TYPEWRITER
+    // =====================================
 
     public void NextLine()
     {
-        // Do not continue until the text has finished typing
-        if (!IsPlaying || !textFinished)
+        if (!IsPlaying)
             return;
 
-        nextIndicator.gameObject.SetActive(false);
+        // Prevent two input sources from
+        // advancing in the same frame.
+        if (lastAdvanceFrame == Time.frameCount)
+            return;
 
-        currentIndex++;
+        // Prevent duplicate UI/mouse events.
+        if (Time.unscaledTime - lastAdvanceTime <
+            minimumClickInterval)
+            return;
 
-        if (currentIndex >= currentLines.Length)
+        // Don't skip on the same frame
+        // the dialogue was opened.
+        if (lineStartedFrame == Time.frameCount)
+            return;
+
+        lastAdvanceFrame = Time.frameCount;
+        lastAdvanceTime = Time.unscaledTime;
+
+        // FIRST CLICK WHILE TYPING:
+        // Complete the current line only.
+        if (IsTyping)
+        {
+            if (typingCoroutine != null)
+            {
+                StopCoroutine(typingCoroutine);
+                typingCoroutine = null;
+            }
+
+            CompleteCurrentLine();
+            return;
+        }
+
+        // SECOND CLICK:
+        // Continue to the next line.
+        currentLineIndex++;
+
+        if (currentLines == null ||
+            currentLineIndex >= currentLines.Length)
         {
             EndDialogue();
             return;
@@ -156,19 +322,44 @@ public class DialogueManager : MonoBehaviour
         ShowCurrentLine();
     }
 
+    // =====================================
+    // END DIALOGUE
+    // =====================================
+
     private void EndDialogue()
     {
-        if (typingRoutine != null)
+        if (typingCoroutine != null)
         {
-            StopCoroutine(typingRoutine);
-            typingRoutine = null;
+            StopCoroutine(typingCoroutine);
+            typingCoroutine = null;
         }
 
         IsPlaying = false;
-        textFinished = false;
-        currentLines = null;
+        IsTyping = false;
 
-        nextIndicator.gameObject.SetActive(false);
-        dialoguePanel.SetActive(false);
+        currentLines = null;
+        currentLineIndex = 0;
+
+        if (nextIndicator != null)
+            nextIndicator.SetActive(false);
+
+        if (dialoguePanel != null)
+            dialoguePanel.SetActive(false);
+
+        if (dialogueText != null)
+        {
+            dialogueText.text = "";
+            dialogueText.maxVisibleCharacters = int.MaxValue;
+        }
+    }
+
+    // =====================================
+    // CLEANUP
+    // =====================================
+
+    private void OnDestroy()
+    {
+        if (nextButton != null)
+            nextButton.onClick.RemoveListener(NextLine);
     }
 }

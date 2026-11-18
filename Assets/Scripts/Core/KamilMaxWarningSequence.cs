@@ -129,15 +129,24 @@ public class KamilMaxWarningSequence : MonoBehaviour
     private IEnumerator KamilSequence()
     {
         // 1. Bird's Eye speaks first.
+
+        // 1. BIRD'S EYE speaks first.
         if (birdsEyeDialogue != null &&
             birdsEyeDialogue.Length > 0)
         {
+            DialogueVoiceSFX.Instance?.BeginBirdsEye();
+
             yield return StartCoroutine(
-                dialogueManager.PlayDialogue(
-                    birdsEyeDialogue
-                )
+                dialogueManager.PlayDialogue(birdsEyeDialogue)
             );
+
+            DialogueVoiceSFX.Instance?.EndBirdsEye();
         }
+
+        // 2. Kamil arrives.
+        // Keep the existing KamilArrival code below.
+        yield return StartCoroutine(KamilArrival());
+
 
         // 2. Kamil arrives.
         yield return StartCoroutine(KamilArrival());
