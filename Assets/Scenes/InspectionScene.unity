@@ -735,7 +735,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 31
+  m_SortingOrder: 40
   m_MaskInteraction: 1
   m_Sprite: {fileID: -6252950364751914936, guid: 110d7bb0ff0465a429d448e199cfe36a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -812,15 +812,15 @@ MonoBehaviour:
   - {fileID: 1513428241}
   passportStampTarget: {fileID: 76362815}
   requireStampedPassport: 1
-  windowReturnZone: {fileID: 273424841}
-  returnZoneSize: {x: 20, y: 12}
+  windowReturnZone: {fileID: 388419589}
+  returnZoneSize: {x: 20, y: 15}
   minimumOverlap: {x: 0.3, y: 0.2}
-  requiredDocumentOverlap: 0.78
+  requiredDocumentOverlap: 0.45
   logOverlapPercentage: 1
   returnPoint: {fileID: 734792696}
   returnDuration: 0.45
   pixelsPerUnit: 16
-  returnSortingOrder: 5
+  returnSortingOrder: 11
   viewSwitcher: {fileID: 1569719153}
   onAllDocumentsReturned:
     m_PersistentCalls:
@@ -1930,15 +1930,15 @@ MonoBehaviour:
   - {fileID: 1200253128}
   passportStampTarget: {fileID: 2042397071}
   requireStampedPassport: 1
-  windowReturnZone: {fileID: 273424841}
-  returnZoneSize: {x: 20, y: 12}
+  windowReturnZone: {fileID: 388419589}
+  returnZoneSize: {x: 20, y: 15}
   minimumOverlap: {x: 0.3, y: 0.2}
-  requiredDocumentOverlap: 0.78
+  requiredDocumentOverlap: 0.45
   logOverlapPercentage: 1
   returnPoint: {fileID: 734792696}
   returnDuration: 0.45
   pixelsPerUnit: 16
-  returnSortingOrder: 5
+  returnSortingOrder: 11
   viewSwitcher: {fileID: 1569719153}
   onAllDocumentsReturned:
     m_PersistentCalls:
@@ -2149,7 +2149,7 @@ MonoBehaviour:
   areaSize: {x: 8, y: 4.8}
   imprintScale: 1
   imprintRotation: 0
-  imprintSortingOrder: 40
+  imprintSortingOrder: 41
   imprintOffset: {x: 0, y: -0.7}
   savedDecision: 0
 --- !u!1 &80179268
@@ -2730,7 +2730,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 31
+  m_SortingOrder: 40
   m_MaskInteraction: 1
   m_Sprite: {fileID: 7089449870581198693, guid: 86cac262e3a49d94c98c33f59bbd88f5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2907,7 +2907,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 30
+  m_SortingOrder: 40
   m_MaskInteraction: 2
   m_Sprite: {fileID: -2759667051641717331, guid: fa3ec8d42ee0305498c149926e569b08, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4602,7 +4602,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 31
+  m_SortingOrder: 40
   m_MaskInteraction: 1
   m_Sprite: {fileID: 7089449870581198693, guid: 86cac262e3a49d94c98c33f59bbd88f5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4713,7 +4713,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 31
+  m_SortingOrder: 40
   m_MaskInteraction: 1
   m_Sprite: {fileID: 7089449870581198693, guid: 86cac262e3a49d94c98c33f59bbd88f5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -5457,7 +5457,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 29
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2548506519745345385, guid: 6ad1814ae01146f4d86121e8eed6000f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -6020,7 +6020,7 @@ MonoBehaviour:
   areaSize: {x: 8, y: 4.8}
   imprintScale: 1
   imprintRotation: 0
-  imprintSortingOrder: 40
+  imprintSortingOrder: 41
   imprintOffset: {x: 0, y: -0.7}
   savedDecision: 0
 --- !u!4 &321255432 stripped
@@ -7010,7 +7010,7 @@ Transform:
   m_GameObject: {fileID: 371176366}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.36, y: 5.43, z: 0}
+  m_LocalPosition: {x: -5.65, y: 6.44, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7131,7 +7131,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 101
+  m_SortingOrder: 31
   m_MaskInteraction: 2
   m_Sprite: {fileID: 7204050452693774044, guid: e63292ecdeadb5242afb1d98c62ff493, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -7658,7 +7658,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 30
+  m_SortingOrder: 40
   m_MaskInteraction: 2
   m_Sprite: {fileID: -4351450860467930504, guid: 080166da4efd28e4185df5913283629b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -8522,7 +8522,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8162178047399072812, guid: 3249c87738f472b47b8ee84e74d08dad, type: 3}
       propertyPath: m_SortingOrder
-      value: 100
+      value: 20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9679,10 +9679,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: -0.020833334
+    x: 0.125
     y: 0
-    width: 0.37500003
-    height: 0.44444445
+    width: 0.75000006
+    height: 1
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -10093,7 +10093,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 31
+  m_SortingOrder: 40
   m_MaskInteraction: 1
   m_Sprite: {fileID: 7089449870581198693, guid: 86cac262e3a49d94c98c33f59bbd88f5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -10653,7 +10653,7 @@ MonoBehaviour:
   areaSize: {x: 8, y: 4.8}
   imprintScale: 1
   imprintRotation: 0
-  imprintSortingOrder: 40
+  imprintSortingOrder: 41
   imprintOffset: {x: 0, y: -0.7}
   savedDecision: 0
 --- !u!1001 &580746298
@@ -10822,7 +10822,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8162178047399072812, guid: 3249c87738f472b47b8ee84e74d08dad, type: 3}
       propertyPath: m_SortingOrder
-      value: 100
+      value: 20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12492,7 +12492,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 30
+  m_SortingOrder: 40
   m_MaskInteraction: 2
   m_Sprite: {fileID: 6765661449415789514, guid: 960810fc2afb4794c9ca4354ca88008c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -12613,7 +12613,7 @@ Transform:
   m_GameObject: {fileID: 692541372}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.63, y: 15.7, z: 0}
+  m_LocalPosition: {x: 5.66, y: 14.89, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -12735,7 +12735,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 30
+  m_SortingOrder: 40
   m_MaskInteraction: 2
   m_Sprite: {fileID: -5982988439924744010, guid: bf7d1110bc4e4564fbb8cf91151c5fe4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -14411,7 +14411,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 30
+  m_SortingOrder: 40
   m_MaskInteraction: 2
   m_Sprite: {fileID: 3678102108150634762, guid: 94526aa1da5b188469d967093c9f80b6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -14842,7 +14842,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 30
+  m_SortingOrder: 40
   m_MaskInteraction: 2
   m_Sprite: {fileID: -6267865718437454916, guid: b1558d2e4501bad4ea637a5ccfd10e57, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -15849,7 +15849,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 31
+  m_SortingOrder: 40
   m_MaskInteraction: 1
   m_Sprite: {fileID: -6252950364751914936, guid: 110d7bb0ff0465a429d448e199cfe36a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -16198,7 +16198,7 @@ Transform:
   m_GameObject: {fileID: 894014694}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.88, y: -4.63, z: 0}
+  m_LocalPosition: {x: 0.14, y: -4.65, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 0.8333333}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -16251,7 +16251,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 31
+  m_SortingOrder: 40
   m_MaskInteraction: 1
   m_Sprite: {fileID: 7089449870581198693, guid: 86cac262e3a49d94c98c33f59bbd88f5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -16772,7 +16772,7 @@ Transform:
   m_GameObject: {fileID: 947190560}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.71, y: 14.1, z: 0}
+  m_LocalPosition: {x: -3.73, y: 14.4, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -16895,7 +16895,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 30
+  m_SortingOrder: 40
   m_MaskInteraction: 2
   m_Sprite: {fileID: -3044502872830610803, guid: 308c47f38d3c28f44ad7afb31286d5df, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -17670,7 +17670,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8162178047399072812, guid: 3249c87738f472b47b8ee84e74d08dad, type: 3}
       propertyPath: m_SortingOrder
-      value: 100
+      value: 20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19276,7 +19276,7 @@ MonoBehaviour:
   areaSize: {x: 8, y: 4.8}
   imprintScale: 1
   imprintRotation: 0
-  imprintSortingOrder: 40
+  imprintSortingOrder: 41
   imprintOffset: {x: 0, y: -0.7}
   savedDecision: 0
 --- !u!1 &1117734683
@@ -19358,7 +19358,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 31
+  m_SortingOrder: 40
   m_MaskInteraction: 1
   m_Sprite: {fileID: 2583491002869317897, guid: b9b63aabae6d06c4aa481a2aad57b745, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -19708,7 +19708,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 31
+  m_SortingOrder: 40
   m_MaskInteraction: 1
   m_Sprite: {fileID: -6252950364751914936, guid: 110d7bb0ff0465a429d448e199cfe36a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -20221,7 +20221,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 30
+  m_SortingOrder: 40
   m_MaskInteraction: 2
   m_Sprite: {fileID: 1770303413166648846, guid: 224087530ce606a45aa080b81d62d2a1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -20803,7 +20803,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 30
+  m_SortingOrder: 40
   m_MaskInteraction: 2
   m_Sprite: {fileID: 8502761618831286673, guid: 3ed99061d1cd6f445b15be08091396e1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -21431,7 +21431,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 30
+  m_SortingOrder: 40
   m_MaskInteraction: 2
   m_Sprite: {fileID: 1920279837951899827, guid: 1f28a0175257d9943b2053b550d46658, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -21779,7 +21779,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 30
+  m_SortingOrder: 40
   m_MaskInteraction: 2
   m_Sprite: {fileID: -1567187456347563369, guid: 0e3498752eafb5a42bbc0eb9ad02d479, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -22241,7 +22241,7 @@ Transform:
   m_GameObject: {fileID: 1334142312}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 9.39, y: -5.62, z: 0}
+  m_LocalPosition: {x: 3.4, y: -7.9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -22554,59 +22554,6 @@ MonoBehaviour:
     afterHandoverDialogue: []
   - dialogue:
     - speaker: 
-      text: But times change, don't they? Rules get written, borders get drawn, and
-        suddenly a man needs permission to cross a piece of land.
-    - speaker: 
-      text: Funny thing, borders. I've watched men draw plenty of 'em.
-    playAnimationOnStart: 0
-    handOverObject: 0
-    animationParameterOverride: 
-    animationParameterType: 0
-    animationBoolValue: 0
-    afterHandoverDialogue: []
-  - dialogue:
-    - speaker: 
-      text: Thirty years, son. Thirty years watching men decide the fate of nations.
-    - speaker: 
-      text: All it takes is a handful of chaps, a map, and a stroke of a pen.
-    - speaker: 
-      text: And the people living there never get a say.
-    playAnimationOnStart: 0
-    handOverObject: 0
-    animationParameterOverride: 
-    animationParameterType: 0
-    animationBoolValue: 0
-    afterHandoverDialogue: []
-  - dialogue:
-    - speaker: 
-      text: Now, don't misunderstand me. I believe in order. Spent a good portion
-        of me life defending it.
-    - speaker: 
-      text: But there's a difference between protecting a nation... and merely preserving
-        the authority of those who govern it.
-    playAnimationOnStart: 0
-    handOverObject: 0
-    animationParameterOverride: 
-    animationParameterType: 0
-    animationBoolValue: 0
-    afterHandoverDialogue: []
-  - dialogue:
-    - speaker: 
-      text: And authority, well... it has a peculiar way of measuring peace.
-    - speaker: 
-      text: But silence isn't always a sign of contentment, son.
-    - speaker: 
-      text: Sometimes, it simply means nobody dares to speak.
-    playAnimationOnStart: 0
-    handOverObject: 0
-    animationParameterOverride: 
-    animationParameterType: 0
-    animationBoolValue: 0
-    afterHandoverDialogue: []
-  - dialogue:
-    - speaker: 
-      text: Ah, listen to me. Rambling like some old fool.
-    - speaker: 
       text: You're new here, I reckon. Still got that look about ya.
     - speaker: 
       text: Tell me something, son. Do you believe in what you're doing?
@@ -22620,7 +22567,8 @@ MonoBehaviour:
     - speaker: 
       text: No need to answer. Wouldn't expect you to.
     - speaker: 
-      text: Took me a good ten years to understand what I believed in.
+      text: 'It took me years to pick what I believed in, but only a day to understand
+        why. '
     - speaker: 
       text: And I might never have figured it out if it weren't for an old friend
         of mine.
@@ -22632,12 +22580,12 @@ MonoBehaviour:
     afterHandoverDialogue: []
   - dialogue:
     - speaker: 
-      text: Good man, he was. Finest I've ever known.
+      text: You see I had this friend, well known for keeping our community together.
     - speaker: 
-      text: Gave me this years ago. Said it belonged to someone before him, and someone
-        before that.
+      text: Big talker, likes to be all gandhi, it was nice to see such a saint in
+        todays world.
     - speaker: 
-      text: Never told me how many. Just that each of 'em had something worth remembering.
+      text: But, nothing good lasts forever. Only lasted until that day...
     playAnimationOnStart: 0
     handOverObject: 0
     animationParameterOverride: 
@@ -22646,13 +22594,22 @@ MonoBehaviour:
     afterHandoverDialogue: []
   - dialogue:
     - speaker: 
-      text: I thought it was sentimental rubbish at first.
+      text: I was blacked out from yesterdays, too much grog.
     - speaker: 
-      text: But then he told me something I've carried ever since.
+      text: I was supposed to be on duty, protecting him for a big speech just outside
+        of the trailer I was parked in.
     - speaker: 
-      text: '"We Inherit the struggle, but we choose how it unfolds"'
+      text: Then, it happened... A gunshot.
     - speaker: 
-      text: We buried him that day, my face being the last he ever saw.
+      text: I rushed out to see my friend, bleeding all over the stage while others
+        care for themselves and scurry.
+    - speaker: 
+      text: 'Took him to the nearest care, the bullet was stuck in his Pulmonary
+        Artery. '
+    - speaker: 
+      text: The only thing giving him some time was a machine.
+    - speaker: 
+      text: And some miracle, he said his words.
     playAnimationOnStart: 0
     handOverObject: 0
     animationParameterOverride: 
@@ -22661,22 +22618,17 @@ MonoBehaviour:
     afterHandoverDialogue: []
   - dialogue:
     - speaker: 
-      text: Promised him I wouldn't let everything he'd fought for disappear with
-        him.
+      text: '"We inherit the struggle, we choose how it unfolds. My friend, take
+        good care of my heritage".'
     - speaker: 
-      text: And for years, this little thing reminded me of that promise.
+      text: Those words as he goes into a coma, it made me understand why I wanted
+        to believe in a good world.
     - speaker: 
-      text: I've done what I set out to do. So you see, I reckon I don't need this
-        anymore.
-    playAnimationOnStart: 0
-    handOverObject: 0
-    animationParameterOverride: 
-    animationParameterType: 0
-    animationBoolValue: 0
-    afterHandoverDialogue: []
-  - dialogue:
+      text: That pin, made me realize it's importance and how it's a sign for me
+        to do right, even if it means doing wrongs to get said result.
     - speaker: 
-      text: You can have it.
+      text: Well, I've been doing that but I feel as if I don't need it anymore,
+        it has encouraged me enough, so... you can have it.
     playAnimationOnStart: 0
     handOverObject: 1
     animationParameterOverride: 
@@ -22684,26 +22636,14 @@ MonoBehaviour:
     animationBoolValue: 0
     afterHandoverDialogue:
     - speaker: 
-      text: Wear it, or keep it on your desk. Makes no difference to me.
+      text: Wear it, or keep it on your desk.
     - speaker: 
-      text: After all, it's not the pin that matters.
+      text: The pin matters my friend, trust me.
     - speaker: 
-      text: It's what you decide it means.
-  - dialogue: []
-    playAnimationOnStart: 0
-    handOverObject: 1
-    animationParameterOverride: 
-    animationParameterType: 0
-    animationBoolValue: 0
-    afterHandoverDialogue:
+      text: Well, I best be going now... oh and don't mind answering my previous
+        questions.
     - speaker: 
-      text: Well, I reckon I've overstayed me welcome.
-    - speaker: 
-      text: Much obliged for lending an old man an ear.
-    - speaker: 
-      text: And don't worry about answering that question of mine.
-    - speaker: 
-      text: I reckon you'll know when the time comes.
+      text: I'll reckon you'll answer when the time comes.
   handoverObject: {fileID: 371176366}
   handoverStartPoint: {fileID: 1335628093}
   handoverLandingPoint: {fileID: 371176367}
@@ -23172,7 +23112,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 20
+  m_SortingOrder: 40
   m_MaskInteraction: 1
   m_Sprite: {fileID: -6252950364751914936, guid: 110d7bb0ff0465a429d448e199cfe36a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -23464,7 +23404,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 31
+  m_SortingOrder: 40
   m_MaskInteraction: 1
   m_Sprite: {fileID: -1266262207565671155, guid: 65114ff60afe7b74d93aab0602f4683d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -23843,15 +23783,15 @@ MonoBehaviour:
   - {fileID: 801739472}
   passportStampTarget: {fileID: 564391429}
   requireStampedPassport: 1
-  windowReturnZone: {fileID: 273424841}
-  returnZoneSize: {x: 20, y: 12}
+  windowReturnZone: {fileID: 388419589}
+  returnZoneSize: {x: 20, y: 15}
   minimumOverlap: {x: 0.3, y: 0.2}
-  requiredDocumentOverlap: 0.78
+  requiredDocumentOverlap: 0.45
   logOverlapPercentage: 1
   returnPoint: {fileID: 734792696}
   returnDuration: 0.45
   pixelsPerUnit: 16
-  returnSortingOrder: 5
+  returnSortingOrder: 11
   viewSwitcher: {fileID: 1569719153}
   onAllDocumentsReturned:
     m_PersistentCalls:
@@ -24034,7 +23974,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 30
+  m_SortingOrder: 40
   m_MaskInteraction: 2
   m_Sprite: {fileID: -2434970933255018160, guid: 43ef8e9d144a8aa4baa148a1583d1f19, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -24589,7 +24529,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 30
+  m_SortingOrder: 40
   m_MaskInteraction: 2
   m_Sprite: {fileID: 6498521361613499626, guid: b92f34cf6707dd240b3bbd0e704b0273, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -26639,7 +26579,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 10
+  m_SortingOrder: 12
   m_MaskInteraction: 0
   m_Sprite: {fileID: 326277287, guid: 4d9af46ec2bdd0340a562d4cffef49cf, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -27255,7 +27195,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 31
+  m_SortingOrder: 32
   m_MaskInteraction: 1
   m_Sprite: {fileID: 3701984996707984396, guid: be0b414c23ac96d4b8affeaf1358c4ad, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -27788,7 +27728,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 31
+  m_SortingOrder: 40
   m_MaskInteraction: 1
   m_Sprite: {fileID: -7435569508451572803, guid: eb96a92d397b6204c8d1f0f023143992, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -28549,11 +28489,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8162178047399072812, guid: 3249c87738f472b47b8ee84e74d08dad, type: 3}
       propertyPath: m_Color.a
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8162178047399072812, guid: 3249c87738f472b47b8ee84e74d08dad, type: 3}
       propertyPath: m_SortingOrder
-      value: 100
+      value: 20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -28894,15 +28834,15 @@ MonoBehaviour:
   - {fileID: 2126712206}
   passportStampTarget: {fileID: 1102482364}
   requireStampedPassport: 1
-  windowReturnZone: {fileID: 273424841}
-  returnZoneSize: {x: 20, y: 12}
+  windowReturnZone: {fileID: 388419589}
+  returnZoneSize: {x: 20, y: 15}
   minimumOverlap: {x: 0.3, y: 0.2}
-  requiredDocumentOverlap: 0.78
+  requiredDocumentOverlap: 0.45
   logOverlapPercentage: 1
   returnPoint: {fileID: 734792696}
   returnDuration: 0.45
   pixelsPerUnit: 16
-  returnSortingOrder: 5
+  returnSortingOrder: 11
   viewSwitcher: {fileID: 1569719153}
   onAllDocumentsReturned:
     m_PersistentCalls:
@@ -31192,7 +31132,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8162178047399072812, guid: 3249c87738f472b47b8ee84e74d08dad, type: 3}
       propertyPath: m_SortingOrder
-      value: 100
+      value: 20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -31675,7 +31615,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 31
+  m_SortingOrder: 40
   m_MaskInteraction: 1
   m_Sprite: {fileID: -1266262207565671155, guid: 65114ff60afe7b74d93aab0602f4683d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -33232,14 +33172,14 @@ MonoBehaviour:
   passportStampTarget: {fileID: 317762755}
   requireStampedPassport: 1
   windowReturnZone: {fileID: 388419589}
-  returnZoneSize: {x: 20, y: 12}
+  returnZoneSize: {x: 20, y: 15}
   minimumOverlap: {x: 0.3, y: 0.2}
-  requiredDocumentOverlap: 0.78
+  requiredDocumentOverlap: 0.45
   logOverlapPercentage: 1
   returnPoint: {fileID: 2066247864}
   returnDuration: 0.45
   pixelsPerUnit: 16
-  returnSortingOrder: 6
+  returnSortingOrder: 11
   viewSwitcher: {fileID: 1569719153}
   onAllDocumentsReturned:
     m_PersistentCalls:
@@ -33595,7 +33535,7 @@ MonoBehaviour:
   areaSize: {x: 8, y: 4.8}
   imprintScale: 1
   imprintRotation: 0
-  imprintSortingOrder: 40
+  imprintSortingOrder: 41
   imprintOffset: {x: 0, y: -0.7}
   savedDecision: 0
 --- !u!1001 &2053936750
@@ -34674,7 +34614,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 30
+  m_SortingOrder: 40
   m_MaskInteraction: 2
   m_Sprite: {fileID: -6302922503867134640, guid: a7fefb4c8c34d6b44a473c2af7a4a093, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -34765,7 +34705,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 31
+  m_SortingOrder: 40
   m_MaskInteraction: 1
   m_Sprite: {fileID: -7435569508451572803, guid: eb96a92d397b6204c8d1f0f023143992, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

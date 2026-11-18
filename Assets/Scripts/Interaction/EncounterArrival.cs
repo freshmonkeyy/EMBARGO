@@ -104,7 +104,9 @@ public class EncounterArrival : MonoBehaviour
 
     private bool hasStarted;
     private bool interactionsLocked;
+
     public bool IsRunning { get; private set; }
+
     private class DocumentInteractionState
     {
         public Collider2D[] colliders;
@@ -117,6 +119,10 @@ public class EncounterArrival : MonoBehaviour
     private DocumentInteractionState firstLock;
     private DocumentInteractionState secondLock;
     private DocumentInteractionState thirdLock;
+
+    // =====================================
+    // START
+    // =====================================
 
     private void Start()
     {
@@ -142,7 +148,6 @@ public class EncounterArrival : MonoBehaviour
             return;
         }
 
-        // Save original character colors.
         characterRenderers =
             character.GetComponentsInChildren<SpriteRenderer>(true);
 
@@ -155,22 +160,22 @@ public class EncounterArrival : MonoBehaviour
                 characterRenderers[i].color;
         }
 
-        // Save character's final position.
         characterFinalPosition = character.position;
 
         documentGroup.SetActive(true);
 
-        // Save document landing positions.
         firstFinalPosition = firstDocument.position;
         secondFinalPosition = secondDocument.position;
 
         firstFinalRotation = firstDocument.rotation;
         secondFinalRotation = secondDocument.rotation;
 
-        firstDrag = firstDocument.GetComponent<DraggableItem>();
-        secondDrag = secondDocument.GetComponent<DraggableItem>();
+        firstDrag =
+            firstDocument.GetComponent<DraggableItem>();
 
-        // Third document is optional.
+        secondDrag =
+            secondDocument.GetComponent<DraggableItem>();
+
         if (thirdDocument != null)
         {
             thirdFinalPosition = thirdDocument.position;
@@ -180,7 +185,6 @@ public class EncounterArrival : MonoBehaviour
                 thirdDocument.GetComponent<DraggableItem>();
         }
 
-        // Disable dragging before handover.
         if (firstDrag != null)
             firstDrag.enabled = false;
 
@@ -190,7 +194,6 @@ public class EncounterArrival : MonoBehaviour
         if (thirdDrag != null)
             thirdDrag.enabled = false;
 
-        // Lock all document interactions.
         firstLock = LockDocument(firstDocument);
         secondLock = LockDocument(secondDocument);
 
@@ -199,7 +202,6 @@ public class EncounterArrival : MonoBehaviour
 
         interactionsLocked = true;
 
-        // Hide documents before arrival.
         firstDocument.gameObject.SetActive(false);
         secondDocument.gameObject.SetActive(false);
 
@@ -208,8 +210,8 @@ public class EncounterArrival : MonoBehaviour
 
         SetTableOrder(normalTableOrder);
 
-        // Character starts at entrance.
-        character.position = SnapToPixel(startPoint.position);
+        character.position =
+            SnapToPixel(startPoint.position);
 
         ApplyDarkTone(0f);
 
@@ -217,12 +219,15 @@ public class EncounterArrival : MonoBehaviour
             BeginArrival();
     }
 
+    // =====================================
+    // KEEP INTERACTIONS LOCKED
+    // =====================================
+
     private void LateUpdate()
     {
         if (!interactionsLocked)
             return;
 
-        // Keep documents locked throughout arrival.
         if (firstDrag != null)
             firstDrag.enabled = false;
 
@@ -237,6 +242,10 @@ public class EncounterArrival : MonoBehaviour
         EnforceDocumentLock(thirdLock);
     }
 
+    // =====================================
+    // BEGIN ARRIVAL
+    // =====================================
+
     public void BeginArrival()
     {
         if (hasStarted || !enabled)
@@ -248,23 +257,32 @@ public class EncounterArrival : MonoBehaviour
         StartCoroutine(ArrivalSequence());
     }
 
+    // =====================================
+    // ARRIVAL SEQUENCE
+    // =====================================
+
     private IEnumerator ArrivalSequence()
     {
         Vector3 start = character.position;
 
         float elapsed = 0f;
-        float duration = Mathf.Max(0.01f, arrivalDuration);
+        float duration =
+            Mathf.Max(0.01f, arrivalDuration);
 
-        // =====================================
+        // =================================
         // CHARACTER ARRIVAL
-        // =====================================
+        // =================================
 
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
 
-            float t = Mathf.Clamp01(elapsed / duration);
-            float eased = Mathf.SmoothStep(0f, 1f, t);
+            float t = Mathf.Clamp01(
+                elapsed / duration
+            );
+
+            float eased =
+                Mathf.SmoothStep(0f, 1f, t);
 
             character.position = SnapToPixel(
                 Vector3.Lerp(
@@ -282,16 +300,18 @@ public class EncounterArrival : MonoBehaviour
         character.position = characterFinalPosition;
         ApplyDarkTone(1f);
 
-        // =====================================
+        // =================================
         // OPENING DIALOGUE
-        // =====================================
+        // =================================
 
         if (dialogueManager != null &&
             openingDialogue != null &&
             openingDialogue.Length > 0)
         {
             yield return StartCoroutine(
-                dialogueManager.PlayDialogue(openingDialogue)
+                dialogueManager.PlayDialogue(
+                    openingDialogue
+                )
             );
         }
         else
@@ -304,12 +324,12 @@ public class EncounterArrival : MonoBehaviour
 
         yield return new WaitForSeconds(documentDelay);
 
-        // Raise the table during handover.
+        // Raise table during handover.
         SetTableOrder(animationTableOrder);
 
-        // =====================================
+        // =================================
         // FIRST DOCUMENT
-        // =====================================
+        // =================================
 
         yield return StartCoroutine(
             ThrowDocument(
@@ -325,9 +345,9 @@ public class EncounterArrival : MonoBehaviour
             secondDocumentDelay
         );
 
-        // =====================================
+        // =================================
         // SECOND DOCUMENT
-        // =====================================
+        // =================================
 
         yield return StartCoroutine(
             ThrowDocument(
@@ -339,9 +359,9 @@ public class EncounterArrival : MonoBehaviour
             )
         );
 
-        // =====================================
+        // =================================
         // OPTIONAL THIRD DOCUMENT
-        // =====================================
+        // =================================
 
         if (thirdDocument != null)
         {
@@ -360,13 +380,12 @@ public class EncounterArrival : MonoBehaviour
             );
         }
 
-        // =====================================
+        // =================================
         // FINISH HANDOVER
-        // =====================================
+        // =================================
 
         SetTableOrder(normalTableOrder);
 
-        // Unlock all documents together.
         UnlockDocument(firstLock);
         UnlockDocument(secondLock);
         UnlockDocument(thirdLock);
@@ -394,14 +413,6 @@ public class EncounterArrival : MonoBehaviour
             "EncounterArrival: All documents handed over.",
             this
         );
-
-        if (interaction != null)
-            interaction.UnlockInteraction();
-
-        Debug.Log(
-            "EncounterArrival: All documents handed over.",
-            this
-        );
     }
 
     // =====================================
@@ -422,7 +433,11 @@ public class EncounterArrival : MonoBehaviour
             arrivalProgress
         );
 
-        reveal = Mathf.SmoothStep(0f, 1f, reveal);
+        reveal = Mathf.SmoothStep(
+            0f,
+            1f,
+            reveal
+        );
 
         if (arrivalProgress >= 1f)
             reveal = 1f;
@@ -432,7 +447,8 @@ public class EncounterArrival : MonoBehaviour
             if (characterRenderers[i] == null)
                 continue;
 
-            Color original = originalCharacterColors[i];
+            Color original =
+                originalCharacterColors[i];
 
             Color dark = new Color(
                 original.r * startingBrightness,
@@ -457,13 +473,16 @@ public class EncounterArrival : MonoBehaviour
         Quaternion targetRotation,
         float arcHeight)
     {
+        // REAL DOCUMENT SPRITE RENDERER.
         SpriteRenderer mainRenderer =
             document.GetComponent<SpriteRenderer>();
 
+        // EXISTING TOP VIEW VISUAL.
         SpriteRenderer topRenderer =
             topVisual.GetComponent<SpriteRenderer>();
 
-        if (mainRenderer == null || topRenderer == null)
+        if (mainRenderer == null ||
+            topRenderer == null)
         {
             Debug.LogError(
                 "Document SpriteRenderer is missing.",
@@ -473,47 +492,75 @@ public class EncounterArrival : MonoBehaviour
             yield break;
         }
 
-        // Save original sorting orders.
-        int originalMainOrder = mainRenderer.sortingOrder;
-        int originalTopOrder = topRenderer.sortingOrder;
+        // Save BOTH original sorting orders.
+        int originalMainOrder =
+            mainRenderer.sortingOrder;
 
-        // Document begins at the character's hand.
+        int originalTopOrder =
+            topRenderer.sortingOrder;
+
+        // =================================
+        // POSITION AT CHARACTER HAND
+        // =================================
+
         Vector3 start = handPoint.position;
         start.z = target.z;
 
         Quaternion startRotation =
-            Quaternion.Euler(0f, 0f, throwStartAngle);
+            Quaternion.Euler(
+                0f,
+                0f,
+                throwStartAngle
+            );
 
         document.position = SnapToPixel(start);
         document.rotation = startRotation;
 
         document.gameObject.SetActive(true);
 
-        // Hide main document during initial throw.
+        // Existing visual behavior:
+        // Main sprite becomes visible
+        // once it reaches the desk.
         mainRenderer.enabled = false;
 
         topVisual.SetActive(true);
         topRenderer.enabled = true;
 
-        // Initially behind the window and table.
+        // =================================
+        // INITIAL SORTING ORDER
+        // BEHIND WINDOW / TABLE
+        // =================================
+
         int backOrder = Mathf.Min(
             windowForeground.sortingOrder,
             tableRenderer.sortingOrder
         ) - 1;
 
+        // NEW:
+        // Apply to the actual document,
+        // not only its TopViewVisual.
+        mainRenderer.sortingOrder = backOrder;
         topRenderer.sortingOrder = backOrder;
 
         float elapsed = 0f;
-        float duration = Mathf.Max(0.01f, throwDuration);
+
+        float duration =
+            Mathf.Max(0.01f, throwDuration);
 
         bool movedToFront = false;
         bool mainVisible = false;
+
+        // =================================
+        // DOCUMENT MOVEMENT
+        // =================================
 
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
 
-            float t = Mathf.Clamp01(elapsed / duration);
+            float t = Mathf.Clamp01(
+                elapsed / duration
+            );
 
             Vector3 position = Vector3.Lerp(
                 start,
@@ -524,7 +571,8 @@ public class EncounterArrival : MonoBehaviour
             position.y +=
                 4f * arcHeight * t * (1f - t);
 
-            document.position = SnapToPixel(position);
+            document.position =
+                SnapToPixel(position);
 
             document.rotation = Quaternion.Lerp(
                 startRotation,
@@ -532,7 +580,10 @@ public class EncounterArrival : MonoBehaviour
                 t
             );
 
-            // Move the visual in front of the window.
+            // =================================
+            // MOVE DOCUMENT TO FRONT
+            // =================================
+
             if (!movedToFront &&
                 t >= frontAtThrowProgress)
             {
@@ -541,33 +592,68 @@ public class EncounterArrival : MonoBehaviour
                     tableRenderer.sortingOrder
                 ) + 1;
 
-                topRenderer.sortingOrder = frontOrder;
+                // NEW:
+                // Actual Passport/Visa/CargoDec
+                // SpriteRenderer changes order too.
+                mainRenderer.sortingOrder =
+                    frontOrder;
+
+                // Keep TopVisual synchronized.
+                topRenderer.sortingOrder =
+                    frontOrder;
 
                 movedToFront = true;
+
+                Debug.Log(
+                    "ARRIVAL: " + document.name +
+                    " moved to front. Order: " +
+                    frontOrder,
+                    this
+                );
             }
 
-            // Reveal the real document at the desk.
+            // =================================
+            // REVEAL DOCUMENT AT DESK
+            // =================================
+
             if (!mainVisible &&
                 IsEnteringDesk(mainRenderer))
             {
                 mainRenderer.enabled = true;
+
                 mainVisible = true;
             }
 
             yield return null;
         }
 
+        // =================================
+        // DOCUMENT REACHES TABLE
+        // =================================
+
         document.position = target;
         document.rotation = targetRotation;
 
         mainRenderer.enabled = true;
 
-        // Restore sorting orders.
-        mainRenderer.sortingOrder = originalMainOrder;
-        topRenderer.sortingOrder = originalTopOrder;
+        // =================================
+        // RESTORE ORIGINAL SORTING ORDER
+        // =================================
 
-        // Preserve visual for Sprite Mask.
+        mainRenderer.sortingOrder =
+            originalMainOrder;
+
+        topRenderer.sortingOrder =
+            originalTopOrder;
+
+        // Preserve TopVisual for Sprite Mask.
         topVisual.SetActive(true);
+
+        Debug.Log(
+            "ARRIVAL: " + document.name +
+            " landed. Original Sorting Order restored.",
+            this
+        );
     }
 
     // =====================================
@@ -581,12 +667,15 @@ public class EncounterArrival : MonoBehaviour
             new DocumentInteractionState();
 
         state.colliders =
-            document.GetComponentsInChildren<Collider2D>(true);
+            document.GetComponentsInChildren<
+                Collider2D>(true);
 
         state.colliderStates =
             new bool[state.colliders.Length];
 
-        for (int i = 0; i < state.colliders.Length; i++)
+        for (int i = 0;
+             i < state.colliders.Length;
+             i++)
         {
             state.colliderStates[i] =
                 state.colliders[i].enabled;
@@ -595,12 +684,15 @@ public class EncounterArrival : MonoBehaviour
         }
 
         state.fields =
-            document.GetComponentsInChildren<InspectionField>(true);
+            document.GetComponentsInChildren<
+                InspectionField>(true);
 
         state.fieldStates =
             new bool[state.fields.Length];
 
-        for (int i = 0; i < state.fields.Length; i++)
+        for (int i = 0;
+             i < state.fields.Length;
+             i++)
         {
             state.fieldStates[i] =
                 state.fields[i].enabled;
@@ -611,24 +703,34 @@ public class EncounterArrival : MonoBehaviour
         return state;
     }
 
+    // =====================================
+    // ENFORCE DOCUMENT LOCK
+    // =====================================
+
     private void EnforceDocumentLock(
         DocumentInteractionState state)
     {
         if (state == null)
             return;
 
-        foreach (Collider2D collider in state.colliders)
+        foreach (Collider2D collider
+            in state.colliders)
         {
             if (collider != null)
                 collider.enabled = false;
         }
 
-        foreach (InspectionField field in state.fields)
+        foreach (InspectionField field
+            in state.fields)
         {
             if (field != null)
                 field.enabled = false;
         }
     }
+
+    // =====================================
+    // UNLOCK DOCUMENT
+    // =====================================
 
     private void UnlockDocument(
         DocumentInteractionState state)
@@ -637,7 +739,9 @@ public class EncounterArrival : MonoBehaviour
             return;
 
         // Restore inspection fields.
-        for (int i = 0; i < state.fields.Length; i++)
+        for (int i = 0;
+             i < state.fields.Length;
+             i++)
         {
             if (state.fields[i] != null)
             {
@@ -647,19 +751,23 @@ public class EncounterArrival : MonoBehaviour
         }
 
         // Restore collider states.
-        for (int i = 0; i < state.colliders.Length; i++)
+        for (int i = 0;
+             i < state.colliders.Length;
+             i++)
         {
-            Collider2D collider = state.colliders[i];
+            Collider2D collider =
+                state.colliders[i];
 
             if (collider == null)
                 continue;
 
-            bool shouldEnable = state.colliderStates[i];
+            bool shouldEnable =
+                state.colliderStates[i];
 
-            // Keep undiscovered evidence disabled.
             InspectionField field =
                 collider.GetComponent<InspectionField>();
 
+            // Keep undiscovered evidence disabled.
             if (field != null &&
                 field.role == FieldRole.Evidence &&
                 !field.evidenceFound)
@@ -675,12 +783,14 @@ public class EncounterArrival : MonoBehaviour
     // DESK POSITION CHECK
     // =====================================
 
-    private bool IsEnteringDesk(SpriteRenderer renderer)
+    private bool IsEnteringDesk(
+        SpriteRenderer renderer)
     {
         if (renderer.sprite == null)
             return true;
 
-        Bounds bounds = renderer.sprite.bounds;
+        Bounds bounds =
+            renderer.sprite.bounds;
 
         Vector3 min = bounds.min;
         Vector3 max = bounds.max;
@@ -689,12 +799,15 @@ public class EncounterArrival : MonoBehaviour
             renderer.transform.TransformPoint(
                 new Vector3(min.x, min.y, 0f)
             ).y,
+
             renderer.transform.TransformPoint(
                 new Vector3(min.x, max.y, 0f)
             ).y,
+
             renderer.transform.TransformPoint(
                 new Vector3(max.x, min.y, 0f)
             ).y,
+
             renderer.transform.TransformPoint(
                 new Vector3(max.x, max.y, 0f)
             ).y
@@ -703,32 +816,50 @@ public class EncounterArrival : MonoBehaviour
         return bottom <= deskBoundaryY;
     }
 
+    // =====================================
+    // TABLE SORTING ORDER
+    // =====================================
+
     private void SetTableOrder(int order)
     {
         if (tableRenderer != null)
             tableRenderer.sortingOrder = order;
     }
 
-    private Vector3 SnapToPixel(Vector3 position)
-    {
-        float ppu = Mathf.Max(1, pixelsPerUnit);
+    // =====================================
+    // PIXEL SNAP
+    // =====================================
 
-        position.x = Mathf.Round(position.x * ppu) / ppu;
-        position.y = Mathf.Round(position.y * ppu) / ppu;
+    private Vector3 SnapToPixel(
+        Vector3 position)
+    {
+        float ppu =
+            Mathf.Max(1, pixelsPerUnit);
+
+        position.x =
+            Mathf.Round(position.x * ppu) / ppu;
+
+        position.y =
+            Mathf.Round(position.y * ppu) / ppu;
 
         return position;
     }
 
+    // =====================================
+    // ON DISABLE
+    // =====================================
+
     private void OnDisable()
     {
         IsRunning = false;
-        // Restore table sorting order.
+
         SetTableOrder(normalTableOrder);
 
-        // Restore original character colors.
         if (characterRenderers != null)
         {
-            for (int i = 0; i < characterRenderers.Length; i++)
+            for (int i = 0;
+                 i < characterRenderers.Length;
+                 i++)
             {
                 if (characterRenderers[i] != null)
                 {

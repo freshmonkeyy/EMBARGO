@@ -114,7 +114,6 @@ public class InspectionField : MonoBehaviour, IPointerClickHandler
         hitbox = GetComponent<BoxCollider2D>();
         highlight = GetComponent<SpriteRenderer>();
 
-        highlight.sortingOrder = 30;
         SetHighlight(false);
     }
 
@@ -123,15 +122,14 @@ public class InspectionField : MonoBehaviour, IPointerClickHandler
         if (role == FieldRole.Evidence)
             hitbox.enabled = evidenceFound;
     }
-
     public void SetHighlight(bool selected)
     {
         if (highlight == null)
             return;
 
-        highlight.color = selected
-            ? new Color(1f, 1f, 1f, 0.35f)
-            : new Color(1f, 1f, 1f, 0f);
+        Color color = highlight.color;
+        color.a = 0f;
+        highlight.color = color;
     }
 
     // Check whether two fields share a DataKey
