@@ -201,6 +201,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Credit
   videoPlayer: {fileID: 1067330484}
+  menuScene: Main Menu
+  holdDuration: 1.5
+  fadeOut: 0.2
+  skipFont: {fileID: 11400000, guid: a53d336d90cb65e499569f6f75f64ade, type: 2}
+  fontSize: 13
+  margin: {x: 10, y: 10}
 --- !u!1 &2020027794
 GameObject:
   m_ObjectHideFlags: 0

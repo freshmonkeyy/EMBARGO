@@ -6312,7 +6312,7 @@ MonoBehaviour:
     - speaker: 
       text: Oh lovely, thank you dear!
     - speaker: 
-      text: Assalamualaikum.
+      text: 'Take care! '
     moveToExit: 1
     exitPoint: {fileID: 1270498567}
     onBeforeDeparture:
@@ -9708,10 +9708,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: -0.020833334
+    x: 0.125
     y: 0
-    width: 0.37500003
-    height: 0.44444445
+    width: 0.75000006
+    height: 1
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -28889,6 +28889,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1792558559}
   - component: {fileID: 1792558558}
+  - component: {fileID: 1792558560}
   m_Layer: 0
   m_Name: EncounterManager
   m_TagString: Untagged
@@ -28953,17 +28954,6 @@ MonoBehaviour:
     documentReturnController: {fileID: 0}
     endingSequence: {fileID: 0}
     passportStampTarget: {fileID: 0}
-  - travelerName: Rahmat Hidayat
-    boothCharacter: {fileID: 1631857573}
-    documentSet: {fileID: 126740917}
-    cargoVehicle: {fileID: 720097598}
-    cargoSet: {fileID: 348965099}
-    encounterArrival: {fileID: 1592867226}
-    daveyArrival: {fileID: 0}
-    encounterOutcome: {fileID: 1631857575}
-    documentReturnController: {fileID: 1799616758}
-    endingSequence: {fileID: 623779656}
-    passportStampTarget: {fileID: 1102482364}
   - travelerName: Mara Kila
     boothCharacter: {fileID: 898064140}
     documentSet: {fileID: 1336389220}
@@ -28975,6 +28965,17 @@ MonoBehaviour:
     documentReturnController: {fileID: 1475637507}
     endingSequence: {fileID: 341346273}
     passportStampTarget: {fileID: 564391429}
+  - travelerName: Rahmat Hidayat
+    boothCharacter: {fileID: 1631857573}
+    documentSet: {fileID: 126740917}
+    cargoVehicle: {fileID: 720097598}
+    cargoSet: {fileID: 348965099}
+    encounterArrival: {fileID: 1592867226}
+    daveyArrival: {fileID: 0}
+    encounterOutcome: {fileID: 1631857575}
+    documentReturnController: {fileID: 1799616758}
+    endingSequence: {fileID: 623779656}
+    passportStampTarget: {fileID: 1102482364}
   - travelerName: Andre
     boothCharacter: {fileID: 882538444}
     documentSet: {fileID: 0}
@@ -28990,6 +28991,7 @@ MonoBehaviour:
   inspectController: {fileID: 1492683350}
   decisionController: {fileID: 10205470}
   startingIndex: 0
+  playIntro: 1
 --- !u!4 &1792558559
 Transform:
   m_ObjectHideFlags: 0
@@ -29005,6 +29007,73 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1882224458}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1792558560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1792558557}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 132850be423e98e4fbee47e0b37dc3f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InspectionIntroSequence
+  dialogue: {fileID: 2115788050}
+  radio: {fileID: 587839016}
+  toCargo: {fileID: 146588936}
+  toBooth: {fileID: 1787879184}
+  kamil: {fileID: 0}
+  guidebook: {fileID: 0}
+  greenLight: {fileID: 0}
+  knock: {fileID: 0}
+  radioClick: {fileID: 0}
+  explosion: {fileID: 0}
+  onExplosion:
+    m_PersistentCalls:
+      m_Calls: []
+  lockDuringIntro: []
+  guardLines:
+  - speaker: 
+    text: Oy! Turn on the radio. We're all ready except for you!
+  radioLines:
+  - speaker: 
+    text: New kid, you there? Bird's Eye here. Welcome to Scarrow.
+  - speaker: 
+    text: Wait. Nobody trained you?
+  - speaker: 
+    text: Check the passport against the visa cover letter.
+  - speaker: 
+    text: If something doesn't match, question the traveler.
+  - speaker: 
+    text: Truckers need a customs declaration, too.
+  - speaker: 
+    text: Hold on. Dispatch, this is Bird's Eye. Bearing zero-four-fi-
+  kamilLines:
+  - speaker: 
+    text: Everybody down!
+  - speaker: 
+    text: Copy that, Bird's Eye. I'll show the kid around.
+  - speaker: 
+    text: Private Kamil. Come on, Fish. Head left to the cargo stand.
+  cargoLines:
+  - speaker: 
+    text: Check the weight against the customs declaration.
+  - speaker: 
+    text: If it doesn't match, question the driver.
+  - speaker: 
+    text: Careful with that knife. Damage the goods and it's on you.
+  - speaker: 
+    text: Back to the booth. Head right, Fish.
+  finalLines:
+  - speaker: 
+    text: Stamp the passport, then return every document through the window.
+  - speaker: 
+    text: Find contraband? Call the guard.
+  - speaker: 
+    text: Three warnings and Security comes for you.
+  - speaker: 
+    text: Keep the guidebook close. First car's coming.
 --- !u!1 &1799616756
 GameObject:
   m_ObjectHideFlags: 0

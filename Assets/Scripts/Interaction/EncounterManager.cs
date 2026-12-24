@@ -1,4 +1,3 @@
-
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -26,10 +25,6 @@ public class TravelerEntry
     [Header("Special Arrival Without Documents (Davey)")]
     public DaveyArrival daveyArrival;
 
-    // =====================================
-    // ENCOUNTER DECISION REFERENCES
-    // =====================================
-
     [Header("Encounter Decision")]
     public EncounterOutcome encounterOutcome;
 
@@ -51,20 +46,32 @@ public class EncounterManager : MonoBehaviour
     public ViewSwitcher viewSwitcher;
     public InspectController inspectController;
 
-    // =====================================
-    // SHARED DECISION CONTROLLER
-    // =====================================
-
     [Header("Decision System")]
     public EncounterDecisionController decisionController;
 
     [Header("Settings")]
     public int startingIndex = 0;
 
+    // =====================================
+    // NEW - OPENING TUTORIAL
+    // =====================================
+
+    [Header("Opening Tutorial")]
+    public bool playIntro = true;
+
+    public bool IsIntroPlaying { get; private set; }
+
+    private InspectionIntroSequence intro;
+
+    // =====================================
+    // RUNTIME
+    // =====================================
+
     public int CurrentIndex { get; private set; } = -1;
 
-    private Dictionary<Transform, Vector3> savedPositions =
-        new Dictionary<Transform, Vector3>();
+    private readonly Dictionary<Transform, Vector3>
+        savedPositions =
+            new Dictionary<Transform, Vector3>();
 
     private Coroutine pendingArrival;
     private bool preparingArrival;
@@ -75,6 +82,24 @@ public class EncounterManager : MonoBehaviour
 
     private void Awake()
     {
+        // Automatically find the intro script.
+        intro = GetComponent<InspectionIntroSequence>();
+
+        // Check whether opening should play.
+        IsIntroPlaying =
+            playIntro &&
+            intro != null &&
+            intro.isActiveAndEnabled;
+
+        if (playIntro && !IsIntroPlaying)
+        {
+            Debug.LogWarning(
+                "InspectionIntroSequence missing or disabled. " +
+                "Skipping intro.",
+                this
+            );
+        }
+
         if (travelers == null)
             return;
 
@@ -83,12 +108,24 @@ public class EncounterManager : MonoBehaviour
             if (traveler == null)
                 continue;
 
+            // Save original positions.
             SavePositions(traveler.documentSet);
             SavePositions(traveler.cargoSet);
 
+            // Prevent automatic arrivals.
             if (traveler.encounterArrival != null)
             {
                 traveler.encounterArrival.playOnStart = false;
+            }
+
+            // NEW:
+            // Hide all travelers during the intro.
+            if (IsIntroPlaying)
+            {
+                SetTravelerActive(
+                    traveler,
+                    false
+                );
             }
         }
     }
@@ -97,8 +134,27 @@ public class EncounterManager : MonoBehaviour
     // START
     // =====================================
 
-    private void Start()
+    private IEnumerator Start()
     {
+        // Play the entire opening tutorial first.
+        if (IsIntroPlaying)
+        {
+            Debug.Log(
+                "EncounterManager: Starting opening tutorial.",
+                this
+            );
+
+            yield return intro.Play(viewSwitcher);
+
+            IsIntroPlaying = false;
+
+            Debug.Log(
+                "EncounterManager: Opening tutorial finished.",
+                this
+            );
+        }
+
+        // Start normal gameplay.
         LoadTraveler(startingIndex);
     }
 
@@ -108,13 +164,19 @@ public class EncounterManager : MonoBehaviour
 
     public void LoadTraveler(int index)
     {
+        // Prevent loading during the opening.
+        if (IsIntroPlaying)
+            return;
+
         if (travelers == null ||
             index < 0 ||
             index >= travelers.Length)
         {
             Debug.LogWarning(
-                "EncounterManager: Invalid traveler index."
+                "EncounterManager: Invalid traveler index.",
+                this
             );
+
             return;
         }
 
@@ -123,8 +185,10 @@ public class EncounterManager : MonoBehaviour
         if (current == null)
         {
             Debug.LogWarning(
-                "EncounterManager: Traveler entry is null."
+                "EncounterManager: Traveler entry is null.",
+                this
             );
+
             return;
         }
 
@@ -133,8 +197,10 @@ public class EncounterManager : MonoBehaviour
              viewSwitcher.IsCargo))
         {
             Debug.LogWarning(
-                "EncounterManager: Return to Booth first."
+                "EncounterManager: Return to Booth first.",
+                this
             );
+
             return;
         }
 
@@ -178,7 +244,8 @@ public class EncounterManager : MonoBehaviour
 
         Debug.Log(
             "EncounterManager: Current traveler is " +
-            current.travelerName
+            current.travelerName,
+            this
         );
 
         // =================================
@@ -213,7 +280,8 @@ public class EncounterManager : MonoBehaviour
             Debug.LogWarning(
                 "EncounterManager: No EncounterArrival " +
                 "assigned for " +
-                current.travelerName
+                current.travelerName,
+                this
             );
         }
     }
@@ -226,7 +294,7 @@ public class EncounterManager : MonoBehaviour
         TravelerEntry traveler)
     {
         // Davey has no passport, stamps,
-        // document return, or standard decision ending.
+        // document return or standard ending.
         if (traveler.daveyArrival != null)
         {
             if (decisionController != null)
@@ -249,6 +317,7 @@ public class EncounterManager : MonoBehaviour
                 "Decision Controller is not assigned!",
                 this
             );
+
             return;
         }
 
@@ -259,10 +328,7 @@ public class EncounterManager : MonoBehaviour
             Debug.LogError(
                 "EncounterManager: Missing decision " +
                 "references for " +
-                traveler.travelerName +
-                ". Check EncounterOutcome, " +
-                "DocumentReturnController and " +
-                "EncounterEndingSequence.",
+                traveler.travelerName,
                 this
             );
         }
@@ -291,36 +357,34 @@ public class EncounterManager : MonoBehaviour
         // Allow EncounterArrival.Start() to run.
         yield return null;
 
-        if (traveler == null ||
-            traveler.encounterArrival == null ||
-            CurrentIndex < 0 ||
-            CurrentIndex >= travelers.Length ||
-            travelers[CurrentIndex] != traveler)
+        if (traveler != null &&
+            traveler.encounterArrival != null &&
+            travelers != null &&
+            CurrentIndex >= 0 &&
+            CurrentIndex < travelers.Length &&
+            travelers[CurrentIndex] == traveler)
         {
-            preparingArrival = false;
-            pendingArrival = null;
+            EncounterArrival arrival =
+                traveler.encounterArrival;
 
-            yield break;
-        }
+            if (arrival.isActiveAndEnabled)
+            {
+                arrival.BeginArrival();
 
-        EncounterArrival arrival =
-            traveler.encounterArrival;
-
-        if (arrival.isActiveAndEnabled)
-        {
-            arrival.BeginArrival();
-
-            Debug.Log(
-                "EncounterManager: Starting arrival for " +
-                traveler.travelerName
-            );
-        }
-        else
-        {
-            Debug.LogWarning(
-                "EncounterManager: Arrival inactive for " +
-                traveler.travelerName
-            );
+                Debug.Log(
+                    "EncounterManager: Starting arrival for " +
+                    traveler.travelerName,
+                    this
+                );
+            }
+            else
+            {
+                Debug.LogWarning(
+                    "EncounterManager: Arrival inactive for " +
+                    traveler.travelerName,
+                    this
+                );
+            }
         }
 
         preparingArrival = false;
@@ -333,6 +397,10 @@ public class EncounterManager : MonoBehaviour
 
     public void NextTraveler()
     {
+        // Prevent advancing during opening.
+        if (IsIntroPlaying)
+            return;
+
         if (travelers == null ||
             travelers.Length == 0)
         {
@@ -342,8 +410,10 @@ public class EncounterManager : MonoBehaviour
         if (preparingArrival)
         {
             Debug.LogWarning(
-                "EncounterManager: Preparing arrival."
+                "EncounterManager: Preparing arrival.",
+                this
             );
+
             return;
         }
 
@@ -353,27 +423,31 @@ public class EncounterManager : MonoBehaviour
             TravelerEntry current =
                 travelers[CurrentIndex];
 
-            // Wait until Davey has finished arriving.
+            // Wait until Davey finishes arriving.
             if (current != null &&
                 current.daveyArrival != null &&
                 current.daveyArrival.IsRunning)
             {
                 Debug.LogWarning(
-                    "EncounterManager: Wait until Davey arrival is finished.",
+                    "EncounterManager: Wait until " +
+                    "Davey arrival is finished.",
                     this
                 );
+
                 return;
             }
 
-            // Wait until normal arrival has finished.
+            // Wait until normal arrival finishes.
             if (current != null &&
                 current.encounterArrival != null &&
                 current.encounterArrival.IsRunning)
             {
                 Debug.LogWarning(
                     "EncounterManager: Wait until " +
-                    "arrival is finished."
+                    "arrival is finished.",
+                    this
                 );
+
                 return;
             }
         }
@@ -383,8 +457,10 @@ public class EncounterManager : MonoBehaviour
         if (nextIndex >= travelers.Length)
         {
             Debug.Log(
-                "EncounterManager: No more travelers."
+                "EncounterManager: No more travelers.",
+                this
             );
+
             return;
         }
 
