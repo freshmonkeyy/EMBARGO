@@ -166,7 +166,9 @@ MonoBehaviour:
   playReceivedOnFinalFrame: 1
   choicePanel: {fileID: 1769743706}
   titleScreen: {fileID: 1693719615}
+  titleAppearDelay: 0.2
   titleDuration: 8
+  titleFadeDuration: 1
   waitForFullTitleSound: 0
   fadeOverlay: {fileID: 1060046819}
   quoteAudioSource: {fileID: 59131167}

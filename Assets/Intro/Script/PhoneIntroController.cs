@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,6 +7,7 @@ public class PhoneIntroController : MonoBehaviour
 {
     [Header("Opening Quote")]
     public CanvasGroup quoteScreen;
+
     public float quoteFadeDuration = 7f;
 
     [Header("Phone Animation")]
@@ -25,7 +25,16 @@ public class PhoneIntroController : MonoBehaviour
 
     [Header("Title")]
     public GameObject titleScreen;
+
+    [Min(0f)]
+    public float titleAppearDelay = 0.5f;
+
+    [Min(0f)]
     public float titleDuration = 5f;
+
+    [Min(0f)]
+    public float titleFadeDuration = 1f;
+
     public bool waitForFullTitleSound = false;
 
     [Header("Fade Overlay")]
@@ -53,26 +62,31 @@ public class PhoneIntroController : MonoBehaviour
     private bool canChoose;
     private bool hasChosen;
 
-    void Awake()
+    // =====================================
+    // INITIALIZATION
+    // =====================================
+
+    private void Awake()
     {
-        // prepare the opening quote
+        // Prepare opening quote.
         quoteScreen.gameObject.SetActive(true);
+
         quoteScreen.alpha = 0f;
         quoteScreen.blocksRaycasts = false;
 
-        // hide the chat and choices
+        // Hide phone and choices.
         phoneScreen.gameObject.SetActive(false);
         choicePanel.SetActive(false);
         titleScreen.SetActive(false);
 
-        // keep the fade overlay invisible
+        // Prepare fade overlay.
         if (fadeOverlay != null)
         {
             fadeOverlay.alpha = 0f;
             fadeOverlay.blocksRaycasts = false;
         }
 
-        // prepare quote audio
+        // Prepare quote audio.
         if (quoteAudioSource != null)
         {
             quoteAudioSource.playOnAwake = false;
@@ -80,7 +94,14 @@ public class PhoneIntroController : MonoBehaviour
             quoteAudioSource.volume = 0f;
         }
 
-        // prepare room ambience
+        // Prepare SFX audio.
+        if (sfxAudioSource != null)
+        {
+            sfxAudioSource.playOnAwake = false;
+            sfxAudioSource.loop = false;
+        }
+
+        // Prepare room ambience.
         if (roomAudioSource != null)
         {
             roomAudioSource.playOnAwake = false;
@@ -88,176 +109,345 @@ public class PhoneIntroController : MonoBehaviour
             roomAudioSource.volume = roomVolume;
             roomAudioSource.clip = roomAmbienceClip;
         }
-
-        canChoose = false;
-        hasChosen = false;
     }
 
-    void Start()
+    // =====================================
+    // START
+    // =====================================
+
+    private void Start()
     {
         StartCoroutine(OpeningSequence());
     }
 
+    // =====================================
+    // OPENING QUOTE
+    // =====================================
+
     private IEnumerator OpeningSequence()
     {
-        // start the quote audio quietly
-        if (quoteAudioSource != null && quoteClip != null)
+        // Start quote audio quietly.
+        if (quoteAudioSource != null &&
+            quoteClip != null)
         {
             quoteAudioSource.clip = quoteClip;
-            quoteAudioSource.volume = 0f;
             quoteAudioSource.Play();
         }
 
         float elapsed = 0f;
-        float duration = Mathf.Max(0.01f, quoteFadeDuration);
 
-        // gradually reveal the quote and increase its volume
+        float duration = Mathf.Max(
+            0.01f,
+            quoteFadeDuration
+        );
+
+        // Gradually reveal quote and audio.
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
 
-            float progress = Mathf.Clamp01(elapsed / duration);
+            float progress = Mathf.Clamp01(
+                elapsed / duration
+            );
 
             quoteScreen.alpha = progress;
 
             if (quoteAudioSource != null)
-                quoteAudioSource.volume = progress * quoteMaxVolume;
+            {
+                quoteAudioSource.volume =
+                    progress * quoteMaxVolume;
+            }
 
             yield return null;
         }
 
         quoteScreen.alpha = 1f;
 
-        // stop quote audio immediately
+        // Immediately stop quote audio.
         if (quoteAudioSource != null)
             quoteAudioSource.Stop();
 
-        // snap to the first phone frame
-        if (introFrames != null && introFrames.Length > 0)
+        // Display first phone frame.
+        if (introFrames != null &&
+            introFrames.Length > 0)
+        {
             phoneScreen.sprite = introFrames[0];
+        }
 
         phoneScreen.gameObject.SetActive(true);
+
         quoteScreen.gameObject.SetActive(false);
 
-        // begin the room ambience
-        StartRoomAmbience();
+        // Start room ambience.
+        if (roomAudioSource != null &&
+            roomAmbienceClip != null)
+        {
+            roomAudioSource.Play();
+        }
 
-        // begin the conversation
-        yield return StartCoroutine(PlayIntro());
+        // Begin conversation.
+        yield return PlayIntro();
     }
+
+    // =====================================
+    // PHONE CONVERSATION
+    // =====================================
 
     private IEnumerator PlayIntro()
     {
         canChoose = false;
 
-        if (introFrames == null)
-            yield break;
-
-        // display each chat frame with its sound
-        for (int i = 0; i < introFrames.Length; i++)
+        if (introFrames != null)
         {
-            if (introFrames[i] == null)
-                continue;
+            for (int i = 0; i < introFrames.Length; i++)
+            {
+                if (introFrames[i] == null)
+                    continue;
 
-            phoneScreen.sprite = introFrames[i];
+                phoneScreen.sprite = introFrames[i];
 
-            if (i == sentMessageFrameIndex)
-                PlaySound(sendClip);
-            else
-                PlaySound(receivedClip);
+                // Player sends a message.
+                if (i == sentMessageFrameIndex)
+                {
+                    PlaySound(sendClip);
+                }
+                else
+                {
+                    // Player receives a message.
+                    PlaySound(receivedClip);
+                }
 
-            yield return new WaitForSeconds(messageDuration);
+                yield return new WaitForSeconds(
+                    messageDuration
+                );
+            }
         }
 
-        // display the final message
+        // Display final conversation frame.
         if (finalFrame != null)
             phoneScreen.sprite = finalFrame;
 
         if (playReceivedOnFinalFrame)
             PlaySound(receivedClip);
 
-        // enable yes and no immediately
+        // Enable YES and NO.
         choicePanel.SetActive(true);
+
         canChoose = true;
     }
 
-    private void StartRoomAmbience()
-    {
-        if (roomAudioSource == null || roomAmbienceClip == null)
-            return;
+    // =====================================
+    // CONFIRM CHOICE
+    // =====================================
 
-        // loop the ambience while the chat is active
-        roomAudioSource.clip = roomAmbienceClip;
-        roomAudioSource.volume = roomVolume;
-        roomAudioSource.loop = true;
-        roomAudioSource.Play();
-    }
-
-    private void StopRoomAmbience()
+    private bool ConfirmChoice()
     {
+        if (!canChoose || hasChosen)
+            return false;
+
+        hasChosen = true;
+        canChoose = false;
+
+        // Hide choice buttons immediately.
+        choicePanel.SetActive(false);
+
+        // Stop room ambience.
         if (roomAudioSource != null)
             roomAudioSource.Stop();
+
+        // Stop remaining notification sounds.
+        if (sfxAudioSource != null)
+            sfxAudioSource.Stop();
+
+        return true;
     }
+
+    // =====================================
+    // PLAYER CHOOSES YES
+    // =====================================
 
     public void ChooseYes()
     {
-        if (!canChoose || hasChosen)
-            return;
-
-        hasChosen = true;
-        canChoose = false;
-
-        // stop ambience without a fade
-        StopRoomAmbience();
-
-        // instantly reveal the title
-        choicePanel.SetActive(false);
-        titleScreen.SetActive(true);
-
-        // clear any remaining notification sound
-        if (sfxAudioSource != null)
-            sfxAudioSource.Stop();
-
-        PlaySound(titleCardClip);
-
-        StartCoroutine(LoadInspection());
+        if (ConfirmChoice())
+        {
+            StartCoroutine(LoadInspection());
+        }
     }
+
+    // =====================================
+    // PLAYER CHOOSES NO
+    // =====================================
 
     public void ChooseNo()
     {
-        if (!canChoose || hasChosen)
-            return;
-
-        hasChosen = true;
-        canChoose = false;
-
-        // stop ambience immediately
-        StopRoomAmbience();
-
-        // stop any remaining notification sound
-        if (sfxAudioSource != null)
-            sfxAudioSource.Stop();
-
-        // instantly load the credits
-        SceneManager.LoadScene("Credits");
+        if (ConfirmChoice())
+        {
+            SceneManager.LoadScene("Credits");
+        }
     }
+
+    // =====================================
+    // TITLE CARD SEQUENCE
+    // =====================================
 
     private IEnumerator LoadInspection()
     {
-        float duration = titleDuration;
+        // =================================
+        // 01. PLAY TITLE SOUND IMMEDIATELY
+        // =================================
 
-        if (waitForFullTitleSound && titleCardClip != null)
-            duration = titleCardClip.length;
+        bool hasSound =
+            sfxAudioSource != null &&
+            titleCardClip != null;
 
-        yield return new WaitForSeconds(duration);
+        if (hasSound)
+        {
+            sfxAudioSource.clip = titleCardClip;
+            sfxAudioSource.Play();
+        }
+
+        // =================================
+        // 02. WAIT 0.5 SECONDS
+        // =================================
+
+        // Keep the final phone message visible
+        // while the title sound begins.
+
+        if (titleAppearDelay > 0f)
+        {
+            yield return new WaitForSecondsRealtime(
+                titleAppearDelay
+            );
+        }
+
+        // =================================
+        // 03. INSTANT TITLE REVEAL
+        // =================================
+
+        phoneScreen.enabled = false;
+
+        titleScreen.SetActive(true);
+
+        // =================================
+        // 04. HOLD TITLE SCREEN
+        // =================================
+
+        if (waitForFullTitleSound && hasSound)
+        {
+            // Wait until the remaining
+            // title audio finishes.
+
+            while (sfxAudioSource.isPlaying)
+            {
+                yield return null;
+            }
+        }
+        else if (titleDuration > 0f)
+        {
+            // Use custom title duration.
+            yield return new WaitForSecondsRealtime(
+                titleDuration
+            );
+        }
+
+        // =================================
+        // 05. FADE TITLE TO BLACK
+        // =================================
+
+        yield return FadeToBlack();
+
+        // =================================
+        // 06. LOAD INSPECTION SCENE
+        // =================================
 
         SceneManager.LoadScene("InspectionScene");
     }
 
+    // =====================================
+    // CINEMATIC FADE TO BLACK
+    // =====================================
+
+    private IEnumerator FadeToBlack()
+    {
+        // Automatically create a black overlay
+        // if none is assigned.
+
+        if (fadeOverlay == null)
+        {
+            GameObject obj = new GameObject(
+                "TitleFade",
+                typeof(RectTransform)
+            );
+
+            RectTransform rect =
+                obj.GetComponent<RectTransform>();
+
+            rect.SetParent(
+                titleScreen.transform.parent,
+                false
+            );
+
+            // Stretch fullscreen.
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+
+            Image blackImage =
+                obj.AddComponent<Image>();
+
+            blackImage.color = Color.black;
+
+            fadeOverlay =
+                obj.AddComponent<CanvasGroup>();
+        }
+
+        // Prepare overlay.
+        fadeOverlay.alpha = 0f;
+
+        fadeOverlay.transform.SetAsLastSibling();
+
+        fadeOverlay.gameObject.SetActive(true);
+
+        fadeOverlay.blocksRaycasts = true;
+
+        float duration = titleFadeDuration;
+
+        // Smooth cinematic fade.
+        for (
+            float t = 0f;
+            t < duration;
+            t += Time.unscaledDeltaTime
+        )
+        {
+            fadeOverlay.alpha = Mathf.SmoothStep(
+                0f,
+                1f,
+                t / duration
+            );
+
+            yield return null;
+        }
+
+        fadeOverlay.alpha = 1f;
+
+        // Render one fully black frame
+        // before changing scenes.
+        yield return null;
+    }
+
+    // =====================================
+    // PLAY NOTIFICATION SOUND
+    // =====================================
+
     private void PlaySound(AudioClip clip)
     {
-        if (sfxAudioSource == null || clip == null)
+        if (sfxAudioSource == null ||
+            clip == null)
+        {
             return;
+        }
 
         sfxAudioSource.PlayOneShot(clip);
     }
