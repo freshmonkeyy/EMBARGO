@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -17,11 +16,40 @@ public class GuardHover : MonoBehaviour,
     [Header("Current Encounter")]
     public EncounterDecisionController decisionController;
 
+    [Header("Click Sound")]
+    [Tooltip("Created automatically if empty.")]
+    public AudioSource audioSource;
+    public AudioClip clickSound;
+
+    [Range(0f, 1f)]
+    public float clickVolume = 1f;
+
+    [Tooltip("Seconds to wait after clicking the guard.")]
+    [Min(0f)]
+    public float clickDelay = 0.4f;
+
     private bool hoverUnlocked = false;
     private bool isHovering = false;
     private EncounterOutcome lastEncounter;
 
     private Collider2D guardCollider;
+
+    // =====================================
+    // PREPARE AUDIO
+    // =====================================
+
+    private void Awake()
+    {
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
+
+        if (audioSource == null)
+            audioSource = gameObject.AddComponent<AudioSource>();
+
+        audioSource.playOnAwake = false;
+        audioSource.loop = false;
+        audioSource.spatialBlend = 0f;
+    }
 
     private void Start()
     {
@@ -89,7 +117,7 @@ public class GuardHover : MonoBehaviour,
     }
 
     // =====================================
-    // NEW - LOCK AFTER CLICKING GUARD
+    // CLICK GUARD
     // =====================================
 
     public void OnPointerClick(PointerEventData eventData)
@@ -101,6 +129,9 @@ public class GuardHover : MonoBehaviour,
         if (!hoverUnlocked)
             return;
 
+        // Play the sound after the delay.
+        PlayClickSound();
+
         // After clicking Guard once,
         // hide indicator and lock future hover.
         LockHover();
@@ -109,6 +140,18 @@ public class GuardHover : MonoBehaviour,
             "GUARD HOVER: Locked after clicking Guard.",
             this
         );
+    }
+
+    private void PlayClickSound()
+    {
+        if (audioSource == null || clickSound == null)
+            return;
+
+        audioSource.Stop();
+
+        audioSource.clip = clickSound;
+        audioSource.volume = clickVolume;
+        audioSource.PlayDelayed(clickDelay);
     }
 
     // =====================================

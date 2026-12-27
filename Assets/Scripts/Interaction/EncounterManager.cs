@@ -53,7 +53,7 @@ public class EncounterManager : MonoBehaviour
     public int startingIndex = 0;
 
     // =====================================
-    // NEW - OPENING TUTORIAL
+    // OPENING TUTORIAL
     // =====================================
 
     [Header("Opening Tutorial")]
@@ -62,6 +62,7 @@ public class EncounterManager : MonoBehaviour
     public bool IsIntroPlaying { get; private set; }
 
     private InspectionIntroSequence intro;
+    private bool fadeAfterRetry;
 
     // =====================================
     // RUNTIME
@@ -84,6 +85,22 @@ public class EncounterManager : MonoBehaviour
     {
         // Automatically find the intro script.
         intro = GetComponent<InspectionIntroSequence>();
+
+        // RETRY from Game Over skips the opening,
+        // but keeps the same slow fade in.
+        if (EmbargoGameOver.RetryRequested)
+        {
+            EmbargoGameOver.RetryRequested = false;
+            playIntro = false;
+            startingIndex = 0;
+
+            fadeAfterRetry =
+                intro != null &&
+                intro.isActiveAndEnabled;
+
+            if (intro != null && intro.greenLight != null)
+                intro.greenLight.SetActive(true);
+        }
 
         // Check whether opening should play.
         IsIntroPlaying =
@@ -118,9 +135,8 @@ public class EncounterManager : MonoBehaviour
                 traveler.encounterArrival.playOnStart = false;
             }
 
-            // NEW:
-            // Hide all travelers during the intro.
-            if (IsIntroPlaying)
+            // Hide all travelers during the intro or retry fade.
+            if (IsIntroPlaying || fadeAfterRetry)
             {
                 SetTravelerActive(
                     traveler,
@@ -152,6 +168,16 @@ public class EncounterManager : MonoBehaviour
                 "EncounterManager: Opening tutorial finished.",
                 this
             );
+        }
+        else if (fadeAfterRetry)
+        {
+            // Blocks travelers until the fade is done.
+            IsIntroPlaying = true;
+
+            yield return intro.PlayRetryFade();
+
+            IsIntroPlaying = false;
+            fadeAfterRetry = false;
         }
 
         // Start normal gameplay.

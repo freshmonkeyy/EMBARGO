@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -19,6 +18,15 @@ public class GuidebookPager : MonoBehaviour, IPointerClickHandler
 
     [Range(0.1f, 0.5f)]
     public float pageTurnEdgeFraction = 0.25f;
+
+    [Header("Page Sound")]
+    [Tooltip("ONE single page turn.")]
+    public AudioClip pageSound;
+
+    [Range(0f, 1f)]
+    public float pageVolume = 1f;
+
+    private AudioSource pageSource;
 
     public int CurrentPageIndex { get; private set; }
 
@@ -161,7 +169,7 @@ public class GuidebookPager : MonoBehaviour, IPointerClickHandler
         if (CurrentPageIndex >= PageCount - 1)
             return;
 
-        ShowPage(CurrentPageIndex + 1);
+        TurnTo(CurrentPageIndex + 1);
     }
 
     public void PreviousPage()
@@ -169,7 +177,28 @@ public class GuidebookPager : MonoBehaviour, IPointerClickHandler
         if (CurrentPageIndex <= 0)
             return;
 
-        ShowPage(CurrentPageIndex - 1);
+        TurnTo(CurrentPageIndex - 1);
+    }
+
+    // Changes the page and plays the paper sound.
+    private void TurnTo(int index)
+    {
+        ShowPage(index);
+
+        // No sound if the page didn't really change.
+        if (CurrentPageIndex != index || pageSound == null)
+            return;
+
+        if (pageSource == null)
+        {
+            pageSource = gameObject.AddComponent<AudioSource>();
+            pageSource.playOnAwake = false;
+            pageSource.spatialBlend = 0f;
+        }
+
+        // Cut the last page sound, like the stamps.
+        pageSource.Stop();
+        pageSource.PlayOneShot(pageSound, pageVolume);
     }
 
     public void ShowPage(int index)

@@ -1,8 +1,8 @@
-
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 // Add to DaveyPin alongside its EXISTING DraggableItem.
@@ -40,6 +40,13 @@ public class WearPinDragDrop : MonoBehaviour,
     public ViewSwitcher viewSwitcher;
     public bool lockDuringInspection = true;
 
+    [Header("Top View - Found Automatically If Empty")]
+    [Tooltip("The small pin shown in the top view.")]
+    public SpriteRenderer smallPinRenderer;
+
+    [Tooltip("The mask that covers the top view.")]
+    public SpriteMask topMask;
+
     [Header("When Pin Is Worn")]
     public UnityEvent onPinWorn = new UnityEvent();
 
@@ -59,11 +66,13 @@ public class WearPinDragDrop : MonoBehaviour,
     private bool dragStarted;
     private bool isInserting;
 
-    // Temporary UI pin displayed above the Fabric.
+    // UI copy of the pin. Only used while the pin
+    // is over the Fabric, so it can be drawn on top.
     private GameObject dragGhost;
     private RectTransform dragGhostRect;
     private Image dragGhostImage;
-    private Vector2 dragGhostPointerOffset;
+
+    private readonly Vector3[] fabricCorners = new Vector3[4];
 
     // =====================================
     // RESET SESSION
@@ -74,6 +83,25 @@ public class WearPinDragDrop : MonoBehaviour,
     private static void ResetSessionState()
     {
         WearingPin = false;
+
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    // Takes the pin off every time the game scene starts again,
+    // like after RETRY or from the main menu.
+    // Works even if the pin object is still hidden.
+    private static void OnSceneLoaded(
+        Scene scene,
+        LoadSceneMode mode)
+    {
+        WearPinDragDrop pin =
+            FindFirstObjectByType<WearPinDragDrop>(
+                FindObjectsInactive.Include
+            );
+
+        if (pin != null)
+            WearingPin = false;
     }
 
     // =====================================
@@ -91,6 +119,8 @@ public class WearPinDragDrop : MonoBehaviour,
             pinRenderer =
                 GetComponentInChildren<SpriteRenderer>(true);
         }
+
+        FindTopViewParts();
 
         if (fabricDropArea != null)
         {
@@ -110,6 +140,38 @@ public class WearPinDragDrop : MonoBehaviour,
         }
 
         HideFabricImmediately();
+    }
+
+    private void FindTopViewParts()
+    {
+        // The small pin is the child that only
+        // shows up inside the top view mask.
+        if (smallPinRenderer == null)
+        {
+            foreach (SpriteRenderer child in
+                     GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                if (child != pinRenderer &&
+                    child.maskInteraction ==
+                    SpriteMaskInteraction.VisibleInsideMask)
+                {
+                    smallPinRenderer = child;
+                    break;
+                }
+            }
+        }
+
+        if (topMask == null)
+        {
+            foreach (SpriteMask mask in
+                     FindObjectsByType<SpriteMask>(
+                         FindObjectsInactive.Include,
+                         FindObjectsSortMode.None))
+            {
+                if (topMask == null || mask.name == "TopMask")
+                    topMask = mask;
+            }
+        }
     }
 
     private void OnEnable()
@@ -133,13 +195,146 @@ public class WearPinDragDrop : MonoBehaviour,
             UpdateFabricPosition();
         }
 
-        // Follow the cursor with the UI copy of the pin.
-        if (dragStarted && dragGhostRect != null)
+        if (dragStarted)
         {
-            dragGhostRect.anchoredPosition =
-                ScreenToCanvas(Input.mousePosition)
-                + dragGhostPointerOffset;
+            // The real pin is what you see and drag.
+            KeepPinInside();
+
+            // The UI copy only appears over the Fabric.
+            if (IsPinOverFabric())
+                ShowGhost();
+            else
+                HideGhost();
         }
+    }
+
+    // =====================================
+    // KEEP PIN INSIDE
+    // The WHOLE visible pin stays inside the border,
+    // big on the table or small in the top view.
+    // =====================================
+
+    private bool IsInTopView()
+    {
+        return smallPinRenderer != null &&
+               topMask != null &&
+               pinRenderer != null &&
+               pinRenderer.bounds.center.y >
+               topMask.bounds.min.y;
+    }
+
+    private void KeepPinInside()
+    {
+        if (draggableItem == null ||
+            draggableItem.dragBounds == null ||
+            pinRenderer == null)
+        {
+            return;
+        }
+
+        Bounds area = draggableItem.dragBounds.bounds;
+
+        Bounds pin = IsInTopView()
+            ? smallPinRenderer.bounds
+            : pinRenderer.bounds;
+
+        float ppu = Mathf.Max(1, draggableItem.pixelsPerUnit);
+
+        Vector3 position = transform.position;
+
+        position.x += PushInside(
+            pin.min.x, pin.max.x,
+            area.min.x, area.max.x, ppu);
+
+        position.y += PushInside(
+            pin.min.y, pin.max.y,
+            area.min.y, area.max.y, ppu);
+
+        transform.position = position;
+    }
+
+    // Moves in whole pixels, so the pin stays sharp.
+    private float PushInside(
+        float pinMin, float pinMax,
+        float areaMin, float areaMax,
+        float ppu)
+    {
+        const float tiny = 0.001f;
+
+        if (pinMin < areaMin - tiny)
+        {
+            return Mathf.Ceil(
+                (areaMin - pinMin) * ppu - tiny) / ppu;
+        }
+
+        if (pinMax > areaMax + tiny)
+        {
+            return -Mathf.Ceil(
+                (pinMax - areaMax) * ppu - tiny) / ppu;
+        }
+
+        return 0f;
+    }
+
+    private bool IsPinOverFabric()
+    {
+        if (fabricDropArea == null ||
+            !fabricDropArea.gameObject.activeSelf ||
+            !GetPinOnCanvas(out Rect pin))
+        {
+            return false;
+        }
+
+        Camera uiCamera = GetUICamera();
+
+        fabricDropArea.GetWorldCorners(fabricCorners);
+
+        Vector2 a = ScreenToCanvas(
+            RectTransformUtility.WorldToScreenPoint(
+                uiCamera, fabricCorners[0]));
+
+        Vector2 b = ScreenToCanvas(
+            RectTransformUtility.WorldToScreenPoint(
+                uiCamera, fabricCorners[2]));
+
+        return pin.Overlaps(
+            Rect.MinMaxRect(a.x, a.y, b.x, b.y));
+    }
+
+    // Exact place and size of the visible pin on the Canvas.
+    private bool GetPinOnCanvas(out Rect rect)
+    {
+        rect = new Rect();
+
+        Camera cam =
+            worldCamera != null
+                ? worldCamera
+                : Camera.main;
+
+        if (cam == null || pinRenderer == null)
+            return false;
+
+        Bounds bounds = IsInTopView()
+            ? smallPinRenderer.bounds
+            : pinRenderer.bounds;
+
+        Vector2 min = ScreenToCanvas(
+            cam.WorldToScreenPoint(bounds.min));
+
+        Vector2 max = ScreenToCanvas(
+            cam.WorldToScreenPoint(bounds.max));
+
+        rect = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+        return true;
+    }
+
+    private Camera GetUICamera()
+    {
+        return wearPinCanvas == null ||
+               wearPinCanvas.renderMode ==
+               RenderMode.ScreenSpaceOverlay
+            ? null
+            : wearPinCanvas.worldCamera;
     }
 
     // =====================================
@@ -213,10 +408,6 @@ public class WearPinDragDrop : MonoBehaviour,
         dragStarted = true;
 
         AnimateFabric(true);
-
-        // Create a temporary UI image of the pin
-        // above the Fabric.
-        CreateDragGhost(eventData.position);
     }
 
     // =====================================
@@ -259,18 +450,14 @@ public class WearPinDragDrop : MonoBehaviour,
 
         dragStarted = false;
 
-        Camera uiCamera =
-            wearPinCanvas.renderMode ==
-            RenderMode.ScreenSpaceOverlay
-                ? null
-                : wearPinCanvas.worldCamera;
+        KeepPinInside();
 
         // Detect the mouse over Fabric in screen space.
         bool droppedInside =
             RectTransformUtility.RectangleContainsScreenPoint(
                 fabricDropArea,
                 eventData.position,
-                uiCamera
+                GetUICamera()
             );
 
         // =================================
@@ -288,28 +475,20 @@ public class WearPinDragDrop : MonoBehaviour,
         // DROP INSIDE FABRIC
         // =================================
 
-        if (dragGhostRect != null)
-        {
-            dragGhostRect.anchoredPosition =
-                ScreenToCanvas(eventData.position)
-                + dragGhostPointerOffset;
-        }
+        ShowGhost();
 
         isWearingPin = true;
         WearingPin = true;
         isInserting = true;
 
-        StartCoroutine(
-            InsertPinAnimation(eventData.position)
-        );
+        StartCoroutine(InsertPinAnimation());
     }
 
     // =====================================
     // PIN INSERT ANIMATION
     // =====================================
 
-    private IEnumerator InsertPinAnimation(
-        Vector2 pointerScreenPosition)
+    private IEnumerator InsertPinAnimation()
     {
         // Let the existing DraggableItem finish its drag.
         yield return null;
@@ -328,17 +507,14 @@ public class WearPinDragDrop : MonoBehaviour,
         // Ensure the UI pin is visible.
         if (dragGhostRect == null)
         {
-            CreateDragGhost(pointerScreenPosition);
+            ShowGhost();
         }
 
         RectTransform ghostRect = dragGhostRect;
         Image ghostImage = dragGhostImage;
 
         // Hide original world pin.
-        if (pinRenderer != null)
-        {
-            pinRenderer.enabled = false;
-        }
+        SetWorldPinVisible(false);
 
         foreach (Collider2D col in
                  GetComponentsInChildren<Collider2D>(true))
@@ -353,16 +529,10 @@ public class WearPinDragDrop : MonoBehaviour,
             Vector2 start =
                 ghostRect.anchoredPosition;
 
-            Camera uiCamera =
-                wearPinCanvas.renderMode ==
-                RenderMode.ScreenSpaceOverlay
-                    ? null
-                    : wearPinCanvas.worldCamera;
-
             // Target: center of Fabric.
             Vector2 targetScreen =
                 RectTransformUtility.WorldToScreenPoint(
-                    uiCamera,
+                    GetUICamera(),
                     fabricDropArea.TransformPoint(
                         fabricDropArea.rect.center
                     )
@@ -437,104 +607,83 @@ public class WearPinDragDrop : MonoBehaviour,
     }
 
     // =====================================
-    // CREATE UI PIN ABOVE FABRIC
+    // UI PIN ABOVE FABRIC
+    // Always the same size and place as the real pin,
+    // so you can't see the switch.
     // =====================================
 
-    private void CreateDragGhost(
-        Vector2 pointerScreenPosition)
+    private void ShowGhost()
     {
-        if (dragGhost != null ||
-            wearPinCanvas == null ||
+        if (wearPinCanvas == null ||
             pinRenderer == null ||
-            pinRenderer.sprite == null)
+            pinRenderer.sprite == null ||
+            !GetPinOnCanvas(out Rect rect))
         {
             return;
         }
 
-        Camera cam =
-            worldCamera != null
-                ? worldCamera
-                : Camera.main;
-
-        Vector2 startScreen =
-            cam != null
-                ? (Vector2)cam.WorldToScreenPoint(
-                    pinRenderer.bounds.center
-                )
-                : pointerScreenPosition;
-
-        // Calculate the pin size on the Canvas.
-        Vector2 size = new Vector2(32f, 32f);
-
-        if (cam != null)
+        if (dragGhost == null)
         {
-            Vector2 min = ScreenToCanvas(
-                cam.WorldToScreenPoint(
-                    pinRenderer.bounds.min
-                )
+            // Create an Image in the SAME Canvas as Fabric.
+            dragGhost = new GameObject(
+                "DaveyPinUI",
+                typeof(RectTransform),
+                typeof(CanvasRenderer),
+                typeof(Image)
             );
 
-            Vector2 max = ScreenToCanvas(
-                cam.WorldToScreenPoint(
-                    pinRenderer.bounds.max
-                )
+            dragGhost.transform.SetParent(
+                wearPinCanvas.transform,
+                false
             );
 
-            size = new Vector2(
-                Mathf.Abs(max.x - min.x),
-                Mathf.Abs(max.y - min.y)
-            );
+            dragGhostRect =
+                dragGhost.GetComponent<RectTransform>();
+
+            dragGhostRect.anchorMin = Vector2.zero;
+            dragGhostRect.anchorMax = Vector2.zero;
+            dragGhostRect.pivot =
+                new Vector2(0.5f, 0.5f);
+
+            dragGhostImage =
+                dragGhost.GetComponent<Image>();
+
+            // Do not block pointer events.
+            dragGhostImage.raycastTarget = false;
         }
 
-        // Create an Image in the SAME Canvas as Fabric.
-        dragGhost = new GameObject(
-            "DaveyPinUI",
-            typeof(RectTransform),
-            typeof(CanvasRenderer),
-            typeof(Image)
-        );
+        SpriteRenderer visible = IsInTopView()
+            ? smallPinRenderer
+            : pinRenderer;
 
-        dragGhost.transform.SetParent(
-            wearPinCanvas.transform,
-            false
-        );
+        dragGhostImage.sprite = visible.sprite;
+        dragGhostImage.color = visible.color;
+
+        dragGhostRect.anchoredPosition = rect.center;
+        dragGhostRect.sizeDelta = rect.size;
 
         // Last sibling renders above Fabric.
         dragGhost.transform.SetAsLastSibling();
+        dragGhost.SetActive(true);
 
-        dragGhostRect =
-            dragGhost.GetComponent<RectTransform>();
+        SetWorldPinVisible(false);
+    }
 
-        dragGhostRect.anchorMin = Vector2.zero;
-        dragGhostRect.anchorMax = Vector2.zero;
-        dragGhostRect.pivot =
-            new Vector2(0.5f, 0.5f);
+    private void HideGhost()
+    {
+        if (dragGhost != null)
+            dragGhost.SetActive(false);
 
-        dragGhostRect.anchoredPosition =
-            ScreenToCanvas(startScreen);
+        SetWorldPinVisible(true);
+    }
 
-        dragGhostRect.sizeDelta = new Vector2(
-            Mathf.Clamp(size.x, 12f, 128f),
-            Mathf.Clamp(size.y, 12f, 128f)
-        );
+    private void SetWorldPinVisible(bool visible)
+    {
+        if (pinRenderer != null)
+            pinRenderer.enabled = visible;
 
-        dragGhostImage =
-            dragGhost.GetComponent<Image>();
-
-        dragGhostImage.sprite = pinRenderer.sprite;
-        dragGhostImage.preserveAspect = true;
-
-        // Do not block pointer events.
-        dragGhostImage.raycastTarget = false;
-
-        dragGhostImage.color = pinRenderer.color;
-
-        dragGhostPointerOffset =
-            dragGhostRect.anchoredPosition -
-            ScreenToCanvas(pointerScreenPosition);
-
-        // Hide world pin during drag.
-        pinRenderer.enabled = false;
+        if (smallPinRenderer != null)
+            smallPinRenderer.enabled = visible;
     }
 
     // =====================================
@@ -543,10 +692,8 @@ public class WearPinDragDrop : MonoBehaviour,
 
     private void RestoreWorldPin()
     {
-        if (!isWearingPin && pinRenderer != null)
-        {
-            pinRenderer.enabled = true;
-        }
+        if (!isWearingPin)
+            SetWorldPinVisible(true);
 
         if (dragGhost != null)
         {
@@ -791,17 +938,11 @@ public class WearPinDragDrop : MonoBehaviour,
         if (canvasRect == null)
             return screenPoint;
 
-        Camera uiCamera =
-            wearPinCanvas.renderMode ==
-            RenderMode.ScreenSpaceOverlay
-                ? null
-                : wearPinCanvas.worldCamera;
-
         RectTransformUtility
             .ScreenPointToLocalPointInRectangle(
                 canvasRect,
                 screenPoint,
-                uiCamera,
+                GetUICamera(),
                 out Vector2 localPoint
             );
 

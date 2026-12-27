@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 
@@ -286,25 +285,29 @@ public class ViewSwitcher : MonoBehaviour
             dialoguePanel.activeInHierarchy)
             return true;
 
-        // Lock during departure and ending sequences.
-        if (endingSequence != null &&
-            endingSequence.IsRunning)
+        // Lock while ANY traveler is
+        // leaving or being arrested.
+        if (IsAnyEndingRunning())
+            return true;
+
+        // NEW: Lock for Davey's whole visit.
+        if (IsDaveyHere())
             return true;
 
         return false;
     }
 
     // =====================================
-    // CHECK ALL ENCOUNTER ARRIVALS
+    // CHECK ALL ARRIVALS
     // =====================================
 
     private bool IsAnyArrivalRunning()
     {
         EncounterArrival[] arrivals =
-    FindObjectsByType<EncounterArrival>(
-        FindObjectsInactive.Include,
-        FindObjectsSortMode.None
-    );
+            FindObjectsByType<EncounterArrival>(
+                FindObjectsInactive.Include,
+                FindObjectsSortMode.None
+            );
 
         foreach (EncounterArrival arrival in arrivals)
         {
@@ -317,6 +320,85 @@ public class ViewSwitcher : MonoBehaviour
 
             // Lock if any active arrival is running.
             if (arrival.IsRunning)
+                return true;
+        }
+
+        // NEW: Davey and Andre use DaveyArrival,
+        // so check their slow approach too.
+        foreach (DaveyArrival arrival in
+            FindObjectsByType<DaveyArrival>(
+                FindObjectsSortMode.None))
+        {
+            if (arrival.IsRunning)
+                return true;
+        }
+
+        return false;
+    }
+
+    // =====================================
+    // NEW - DAVEY IS AT THE WINDOW
+    // =====================================
+
+    private bool IsDaveyHere()
+    {
+        // Only Davey has DaveyEnding.
+        // Andre is NOT locked here, because the
+        // player must go to cargo for him.
+        foreach (DaveyEnding ending in
+            FindObjectsByType<DaveyEnding>(
+                FindObjectsSortMode.None))
+        {
+            if (ending.davey != null &&
+                ending.davey.gameObject.activeInHierarchy &&
+                !ending.HasFinished)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // =====================================
+    // CHECK ALL DEPARTURES
+    // =====================================
+
+    private bool IsAnyEndingRunning()
+    {
+        // Approved, denied and arrested.
+        foreach (EncounterEndingSequence ending in
+            FindObjectsByType<EncounterEndingSequence>(
+                FindObjectsSortMode.None))
+        {
+            if (ending.IsRunning)
+                return true;
+        }
+
+        // Ayu leaving after her photos are deleted.
+        foreach (AyuDeleteDeparture departure in
+            FindObjectsByType<AyuDeleteDeparture>(
+                FindObjectsSortMode.None))
+        {
+            if (departure.IsRunning)
+                return true;
+        }
+
+        // Rahmat leaving after his cargo is damaged.
+        foreach (CargoDamageAlternateEnding damage in
+            FindObjectsByType<CargoDamageAlternateEnding>(
+                FindObjectsSortMode.None))
+        {
+            if (damage.IsRunning)
+                return true;
+        }
+
+        // Colonel Davey driving away.
+        foreach (DaveyEnding davey in
+            FindObjectsByType<DaveyEnding>(
+                FindObjectsSortMode.None))
+        {
+            if (davey.IsRunning)
                 return true;
         }
 

@@ -1,4 +1,4 @@
-
+using System.Collections;
 using UnityEngine;
 
 public class FrancoCargoAssembly : MonoBehaviour
@@ -20,6 +20,14 @@ public class FrancoCargoAssembly : MonoBehaviour
     [Min(0.01f)]
     public float snapDistance = 0.15f;
 
+    [Header("Assembly Sound")]
+    [Tooltip("Created automatically if empty.")]
+    public AudioSource audioSource;
+    public AudioClip assembleSound;
+
+    [Range(0f, 1f)]
+    public float assembleVolume = 1f;
+
     [Header("Completed Gun")]
     public GameObject combinedEvidence;
     public InspectionField evidenceField;
@@ -34,13 +42,17 @@ public class FrancoCargoAssembly : MonoBehaviour
     [Min(0f)]
     public float colliderPadding = 0.05f;
 
-    [Header("Franco Documents")]
+    [Header("Franco Documents - Hidden During Arrest Fade")]
     public GameObject francoDocsRoot;
     public GameObject[] additionalDocuments;
+
+    [Tooltip("Found automatically if empty.")]
+    public EncounterEndingSequence francoEnding;
 
     public bool IsAssembled { get; private set; }
 
     private bool documentsHidden;
+    private Coroutine arrestRoutine;
 
     // =====================================
     // INITIALIZATION
@@ -64,10 +76,60 @@ public class FrancoCargoAssembly : MonoBehaviour
             if (hitbox != null)
                 hitbox.enabled = false;
         }
+
+        PrepareAudio();
+        FindFrancoEnding();
+    }
+
+    private void PrepareAudio()
+    {
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
+
+        if (audioSource == null)
+            audioSource = gameObject.AddComponent<AudioSource>();
+
+        audioSource.playOnAwake = false;
+        audioSource.loop = false;
+        audioSource.spatialBlend = 0f;
+    }
+
+    // Find the traveler that owns FrancoDocs.
+    private void FindFrancoEnding()
+    {
+        if (francoEnding != null)
+            return;
+
+        EncounterManager manager =
+            FindFirstObjectByType<EncounterManager>();
+
+        if (manager != null &&
+            manager.travelers != null &&
+            francoDocsRoot != null)
+        {
+            foreach (TravelerEntry traveler in manager.travelers)
+            {
+                if (traveler != null &&
+                    traveler.documentSet == francoDocsRoot)
+                {
+                    francoEnding = traveler.endingSequence;
+                    break;
+                }
+            }
+        }
+
+        if (francoEnding == null)
+        {
+            Debug.LogWarning(
+                "FRANCO: Assign Franco Ending so his " +
+                "documents and gun can disappear.",
+                this
+            );
+        }
     }
 
     // =====================================
-    // DRAG EVENTS
+    // EVENTS
     // =====================================
 
     private void OnEnable()
@@ -75,6 +137,17 @@ public class FrancoCargoAssembly : MonoBehaviour
         Subscribe(metalPart1);
         Subscribe(metalPart2);
         Subscribe(metalPart3);
+
+        if (francoEnding != null)
+        {
+            // Arrest starts: wait for the black screen.
+            francoEnding.detained.onBeforeDialogue
+                .AddListener(OnArrestStarted);
+
+            // Backup, after the fade has finished.
+            francoEnding.detained.onAfterDeparture
+                .AddListener(RemoveDocumentsAndGun);
+        }
     }
 
     private void OnDisable()
@@ -82,6 +155,17 @@ public class FrancoCargoAssembly : MonoBehaviour
         Unsubscribe(metalPart1);
         Unsubscribe(metalPart2);
         Unsubscribe(metalPart3);
+
+        if (francoEnding != null)
+        {
+            francoEnding.detained.onBeforeDialogue
+                .RemoveListener(OnArrestStarted);
+
+            francoEnding.detained.onAfterDeparture
+                .RemoveListener(RemoveDocumentsAndGun);
+        }
+
+        arrestRoutine = null;
     }
 
     private void Subscribe(DraggableItemCargo item)
@@ -110,6 +194,51 @@ public class FrancoCargoAssembly : MonoBehaviour
     }
 
     // =====================================
+    // ARREST - WAIT FOR THE BLACK SCREEN
+    // =====================================
+
+    private void OnArrestStarted()
+    {
+        if (arrestRoutine == null)
+        {
+            arrestRoutine =
+                StartCoroutine(RemoveWhenScreenIsBlack());
+        }
+    }
+
+    private IEnumerator RemoveWhenScreenIsBlack()
+    {
+        CanvasGroup overlay =
+            francoEnding != null &&
+            francoEnding.detainVisualSequence != null
+                ? francoEnding.detainVisualSequence.blackOverlay
+                : null;
+
+        // No overlay: the backup event handles it.
+        if (overlay == null)
+            yield break;
+
+        // Franco finishes talking and the screen fades.
+        while (overlay.alpha < 0.99f)
+            yield return null;
+
+        RemoveDocumentsAndGun();
+    }
+
+    private void RemoveDocumentsAndGun()
+    {
+        HideFrancoDocuments();
+
+        if (combinedEvidence != null)
+            combinedEvidence.SetActive(false);
+
+        Debug.Log(
+            "FRANCO: Arrested. Documents and gun removed.",
+            this
+        );
+    }
+
+    // =====================================
     // CHECK ASSEMBLY
     // =====================================
 
@@ -123,6 +252,7 @@ public class FrancoCargoAssembly : MonoBehaviour
                 "FRANCO: Missing metal parts.",
                 this
             );
+
             return;
         }
 
@@ -143,6 +273,7 @@ public class FrancoCargoAssembly : MonoBehaviour
                 "FRANCO: Missing part colliders.",
                 this
             );
+
             return;
         }
 
@@ -207,6 +338,7 @@ public class FrancoCargoAssembly : MonoBehaviour
                 "EvidenceField missing!",
                 this
             );
+
             return;
         }
 
@@ -221,6 +353,7 @@ public class FrancoCargoAssembly : MonoBehaviour
                 "separate object from Metal Parts.",
                 this
             );
+
             return;
         }
 
@@ -276,7 +409,6 @@ public class FrancoCargoAssembly : MonoBehaviour
             !field.IsChildOf(gun))
         {
             field.SetParent(gun, false);
-
             field.localPosition = Vector3.zero;
             field.localRotation = Quaternion.identity;
         }
@@ -287,8 +419,7 @@ public class FrancoCargoAssembly : MonoBehaviour
         // 4. PREPARE ONE VISIBLE GUN SPRITE
         // =================================
 
-        SpriteRenderer gunVisual =
-            PrepareGunVisual();
+        SpriteRenderer gunVisual = PrepareGunVisual();
 
         if (gunVisual == null)
         {
@@ -323,8 +454,6 @@ public class FrancoCargoAssembly : MonoBehaviour
         // 6. HIDE THE ORIGINAL THREE PARTS
         // =================================
 
-        // They are no longer needed:
-        // the finished gun replaces all three.
         HideOriginalPart(metalPart1);
         HideOriginalPart(metalPart2);
         HideOriginalPart(metalPart3);
@@ -336,10 +465,17 @@ public class FrancoCargoAssembly : MonoBehaviour
         evidenceField.RevealEvidence();
 
         // =================================
-        // 8. HIDE FRANCO DOCUMENTS
+        // 8. ASSEMBLE SOUND
+        // Documents and gun STAY until arrest.
         // =================================
 
-        HideFrancoDocuments();
+        if (audioSource != null && assembleSound != null)
+        {
+            audioSource.PlayOneShot(
+                assembleSound,
+                assembleVolume
+            );
+        }
 
         IsAssembled = true;
 
@@ -347,8 +483,7 @@ public class FrancoCargoAssembly : MonoBehaviour
 
         Debug.Log(
             "FRANCO: Assembly completed! " +
-            "Three parts replaced with " +
-            "ONE full gun image and ONE collider.",
+            "Documents stay until the arrest fade.",
             this
         );
     }
@@ -397,9 +532,7 @@ public class FrancoCargoAssembly : MonoBehaviour
         }
 
         // Third preference:
-        // Generate a separate visual automatically
-        // using Full Gun Sprite, or the sprite
-        // already assigned to EvidenceField.
+        // Create a separate visual automatically.
         if (gunRenderer == null)
         {
             Sprite sourceSprite = fullGunSprite;
@@ -507,10 +640,7 @@ public class FrancoCargoAssembly : MonoBehaviour
                 col.enabled = false;
         }
 
-        // =================================
-        // CALCULATE FULL GUN BOUNDS
-        // =================================
-
+        // Calculate full gun bounds.
         Bounds bounds = gunRenderer.sprite.bounds;
 
         Vector3 min = bounds.min;
@@ -537,24 +667,14 @@ public class FrancoCargoAssembly : MonoBehaviour
         foreach (Vector3 corner in corners)
         {
             Vector3 worldPoint =
-                gunRenderer.transform.TransformPoint(
-                    corner
-                );
+                gunRenderer.transform.TransformPoint(corner);
 
             Vector3 localPoint =
-                evidenceField.transform.InverseTransformPoint(
-                    worldPoint
-                );
+                evidenceField.transform
+                    .InverseTransformPoint(worldPoint);
 
-            localMin = Vector2.Min(
-                localMin,
-                localPoint
-            );
-
-            localMax = Vector2.Max(
-                localMax,
-                localPoint
-            );
+            localMin = Vector2.Min(localMin, localPoint);
+            localMax = Vector2.Max(localMax, localPoint);
         }
 
         // Center the hitbox on the gun artwork.
@@ -574,13 +694,8 @@ public class FrancoCargoAssembly : MonoBehaviour
             )
         );
 
-        // =================================
-        // RELIABLE INSPECTION RAYCAST
-        // =================================
-
-        // The InspectionField SpriteRenderer is
-        // transparent, but it determines the
-        // field collider's sorting priority.
+        // The transparent InspectionField renderer
+        // decides the collider's sorting priority.
         fieldRenderer.sortingLayerID =
             gunRenderer.sortingLayerID;
 
@@ -590,8 +705,7 @@ public class FrancoCargoAssembly : MonoBehaviour
             32767
         );
 
-        // Keep the inspection overlay invisible
-        // until InspectController selects it.
+        // Keep the inspection overlay invisible.
         evidenceField.SetHighlight(false);
 
         gunHitbox.enabled = true;

@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using TMPro;
 
@@ -156,7 +155,18 @@ public class DialogueVoiceSFX : MonoBehaviour
         }
 
         // NORMAL CHARACTERS:
-        // Sound plays as letters become visible.
+        // Play the first sound immediately.
+        // The rest plays as letters become visible.
+        if (talkingSound != null)
+        {
+            audioSource.PlayOneShot(
+                talkingSound,
+                talkingVolume
+            );
+
+            nextSoundTime =
+                Time.unscaledTime + soundInterval;
+        }
     }
 
     // =====================================

@@ -1,4 +1,4 @@
-
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -34,6 +34,25 @@ public class StampTool : MonoBehaviour,
             )
             : 0f;
 
+    // NEW
+    [Header("Press Animation")]
+    [Tooltip("How many pixels the stamp moves down.")]
+    [Min(0)]
+    public int pressPixels = 3;
+
+    [Tooltip("1 = no squash.")]
+    [Range(0.5f, 1f)]
+    public float pressSquash = 0.9f;
+
+    [Min(0.01f)]
+    public float pressDownTime = 0.05f;
+
+    [Min(0f)]
+    public float pressHoldTime = 0.04f;
+
+    [Min(0.01f)]
+    public float pressUpTime = 0.1f;
+
     [Header("Existing Systems")]
     public ViewSwitcher viewSwitcher;
     public StampManager stampManager;
@@ -41,6 +60,13 @@ public class StampTool : MonoBehaviour,
     [Header("Movement")]
     public int pixelsPerUnit = 16;
     public bool keepInsideCamera = true;
+
+    [Header("Desk Limits - Found Automatically")]
+    [Tooltip("Same DragBounds as the guidebook.")]
+    public Collider2D dragBounds;
+
+    [Tooltip("Same top limit as the guidebook.")]
+    public Transform topLimit;
 
     [Header("Return Home")]
     public bool rightClickReturnsHome = true;
@@ -54,8 +80,16 @@ public class StampTool : MonoBehaviour,
     private bool isDragging;
     private bool hasBeenPlaced;
 
+    // The passport this stamp was last used on
+    private StampTarget lastPassport;
+
     // Avoid accidental stamping on drag release
     private int lastDragEndFrame = -100;
+
+    // NEW
+    private Coroutine pressRoutine;
+    private Vector3 restLocalPosition;
+    private Vector3 restLocalScale;
 
     void Awake()
     {
@@ -65,9 +99,39 @@ public class StampTool : MonoBehaviour,
             GetComponent<SpriteRenderer>();
 
         homePosition = transform.position;
+        restLocalScale = transform.localScale;
 
         usedCount = 0;
         hasBeenPlaced = false;
+
+        FindDeskLimits();
+    }
+
+    // Copies the limits already set on the guidebook.
+    private void FindDeskLimits()
+    {
+        if (dragBounds != null && topLimit != null)
+            return;
+
+        DraggableItem[] items =
+            FindObjectsByType<DraggableItem>(
+                FindObjectsInactive.Include,
+                FindObjectsSortMode.None
+            );
+
+        foreach (DraggableItem item in items)
+        {
+            if (!item.isGuidebook)
+                continue;
+
+            if (dragBounds == null)
+                dragBounds = item.dragBounds;
+
+            if (topLimit == null)
+                topLimit = item.guidebookTopLimit;
+
+            return;
+        }
     }
 
     private bool CanInteract()
@@ -92,6 +156,10 @@ public class StampTool : MonoBehaviour,
         return true;
     }
 
+    // =====================================
+    // DRAG
+    // =====================================
+
     public void OnBeginDrag(
         PointerEventData eventData)
     {
@@ -103,6 +171,9 @@ public class StampTool : MonoBehaviour,
 
         if (!CanInteract())
             return;
+
+        // NEW: Dragging cancels the animation.
+        StopPressAnimation();
 
         isDragging = true;
 
@@ -123,10 +194,9 @@ public class StampTool : MonoBehaviour,
 
         next.z = transform.position.z;
 
-        if (keepInsideCamera)
-            next = ClampToCamera(next);
+        next = SnapToPixel(KeepOnDesk(next));
 
-        transform.position = SnapToPixel(next);
+        transform.position = StayUnderTopLimit(next);
     }
 
     public void OnEndDrag(
@@ -143,6 +213,10 @@ public class StampTool : MonoBehaviour,
         // Do not count release as a stamp click
         lastDragEndFrame = Time.frameCount;
     }
+
+    // =====================================
+    // CLICK
+    // =====================================
 
     public void OnPointerClick(
         PointerEventData eventData)
@@ -174,16 +248,16 @@ public class StampTool : MonoBehaviour,
         if (!hasBeenPlaced)
             return;
 
-        if (RemainingUses <= 0)
-        {
-            Debug.Log(
-                gameObject.name + " has no ink left."
-            );
-            return;
-        }
+        // NEW: Cut the previous animation first,
+        // so the mark lands in the right place.
+        StopPressAnimation();
 
         TryStamp();
     }
+
+    // =====================================
+    // STAMP
+    // =====================================
 
     private void TryStamp()
     {
@@ -194,6 +268,7 @@ public class StampTool : MonoBehaviour,
                 gameObject.name,
                 this
             );
+
             return;
         }
 
@@ -211,6 +286,23 @@ public class StampTool : MonoBehaviour,
             // Stamp center must be inside the area
             if (!target.ContainsPoint(transform.position))
                 continue;
+
+            // A new passport gets full ink again.
+            if (target != lastPassport)
+            {
+                lastPassport = target;
+                RefillInk();
+            }
+
+            // Spamming one passport still dries it up.
+            if (RemainingUses <= 0)
+            {
+                Debug.Log(
+                    gameObject.name + " has no ink left."
+                );
+
+                return;
+            }
 
             float opacity = NextOpacity;
 
@@ -233,6 +325,9 @@ public class StampTool : MonoBehaviour,
                 stampManager.RegisterStamp(target);
             }
 
+            // NEW: Play the press animation.
+            PlayPressAnimation();
+
             Debug.Log(
                 gameObject.name +
                 " | Remaining ink: " +
@@ -252,21 +347,122 @@ public class StampTool : MonoBehaviour,
         );
     }
 
+    // =====================================
+    // NEW - PRESS ANIMATION
+    // =====================================
+
+    private void PlayPressAnimation()
+    {
+        StopPressAnimation();
+
+        restLocalPosition = transform.localPosition;
+
+        pressRoutine =
+            StartCoroutine(PressAnimation());
+    }
+
+    private void StopPressAnimation()
+    {
+        if (pressRoutine == null)
+            return;
+
+        StopCoroutine(pressRoutine);
+        pressRoutine = null;
+
+        // Return to the normal position and size.
+        transform.localPosition = restLocalPosition;
+        transform.localScale = restLocalScale;
+    }
+
+    private IEnumerator PressAnimation()
+    {
+        float down = Mathf.Max(0.01f, pressDownTime);
+        float hold = Mathf.Max(0f, pressHoldTime);
+        float up = Mathf.Max(0.01f, pressUpTime);
+
+        float total = down + hold + up;
+        float elapsed = 0f;
+
+        while (elapsed < total)
+        {
+            elapsed += Time.deltaTime;
+
+            float amount;
+
+            if (elapsed < down)
+                amount = elapsed / down;
+            else if (elapsed < down + hold)
+                amount = 1f;
+            else
+                amount = 1f - (elapsed - down - hold) / up;
+
+            ApplyPress(Mathf.Clamp01(amount));
+
+            yield return null;
+        }
+
+        transform.localPosition = restLocalPosition;
+        transform.localScale = restLocalScale;
+
+        pressRoutine = null;
+    }
+
+    private void ApplyPress(float amount)
+    {
+        float ppu = Mathf.Max(1, pixelsPerUnit);
+
+        // Move down in whole pixels.
+        float offset =
+            Mathf.Round(pressPixels * amount) / ppu;
+
+        transform.localPosition =
+            restLocalPosition +
+            Vector3.down * offset;
+
+        // Shorter and slightly wider.
+        float height = Mathf.Lerp(
+            1f,
+            pressSquash,
+            amount
+        );
+
+        float width = Mathf.Lerp(
+            1f,
+            1f + (1f - pressSquash) * 0.5f,
+            amount
+        );
+
+        transform.localScale = new Vector3(
+            restLocalScale.x * width,
+            restLocalScale.y * height,
+            restLocalScale.z
+        );
+    }
+
+    // =====================================
+    // RETURN HOME
+    // =====================================
+
     public void ReturnHome()
     {
         if (isDragging)
             return;
 
-        transform.position = homePosition;
+        StopPressAnimation();
 
+        transform.position = homePosition;
         hasBeenPlaced = false;
     }
 
-    // Optional refill for later gameplay
+    // Called automatically for every new passport
     public void RefillInk()
     {
         usedCount = 0;
     }
+
+    // =====================================
+    // POSITION HELPERS
+    // =====================================
 
     private Vector3 MouseWorld(
         Vector2 screenPosition)
@@ -284,65 +480,88 @@ public class StampTool : MonoBehaviour,
         );
     }
 
-    private Vector3 ClampToCamera(Vector3 next)
+    // The WHOLE stamp stays on the desk,
+    // so it can never get lost off-screen.
+    private Vector3 KeepOnDesk(Vector3 next)
     {
-        if (mainCamera == null ||
-            !mainCamera.orthographic ||
-            spriteRenderer == null)
-        {
+        if (spriteRenderer == null)
             return next;
-        }
 
-        float cameraHeight =
-            mainCamera.orthographicSize;
-
-        float cameraWidth =
-            cameraHeight * mainCamera.aspect;
-
-        Vector3 cameraPosition =
-            mainCamera.transform.position;
-
-        Bounds spriteBounds =
-            spriteRenderer.bounds;
+        Bounds stamp = spriteRenderer.bounds;
 
         Vector3 centerOffset =
-            spriteBounds.center - transform.position;
+            stamp.center - transform.position;
 
-        Vector3 center =
-            next + centerOffset;
+        float minX = float.NegativeInfinity;
+        float maxX = float.PositiveInfinity;
+        float minY = float.NegativeInfinity;
+        float maxY = float.PositiveInfinity;
 
-        float minX =
-            cameraPosition.x -
-            cameraWidth +
-            spriteBounds.extents.x;
+        // Camera edges
+        if (keepInsideCamera && mainCamera.orthographic)
+        {
+            Vector3 cam = mainCamera.transform.position;
 
-        float maxX =
-            cameraPosition.x +
-            cameraWidth -
-            spriteBounds.extents.x;
+            float height = mainCamera.orthographicSize;
+            float width = height * mainCamera.aspect;
 
-        float minY =
-            cameraPosition.y -
-            cameraHeight +
-            spriteBounds.extents.y;
+            minX = cam.x - width;
+            maxX = cam.x + width;
+            minY = cam.y - height;
+            maxY = cam.y + height;
+        }
 
-        float maxY =
-            cameraPosition.y +
-            cameraHeight -
-            spriteBounds.extents.y;
+        // Desk edges
+        if (dragBounds != null &&
+            dragBounds.isActiveAndEnabled)
+        {
+            Bounds desk = dragBounds.bounds;
+
+            minX = Mathf.Max(minX, desk.min.x);
+            maxX = Mathf.Min(maxX, desk.max.x);
+            minY = Mathf.Max(minY, desk.min.y);
+            maxY = Mathf.Min(maxY, desk.max.y);
+        }
+
+        // Guidebook top limit
+        if (topLimit != null)
+            maxY = Mathf.Min(maxY, topLimit.position.y);
+
+        // Leave room for the full size of the stamp.
+        minX += stamp.extents.x;
+        maxX -= stamp.extents.x;
+        minY += stamp.extents.y;
+        maxY -= stamp.extents.y;
+
+        Vector3 center = next + centerOffset;
 
         if (minX <= maxX)
-            center.x = Mathf.Clamp(
-                center.x, minX, maxX
-            );
+            center.x = Mathf.Clamp(center.x, minX, maxX);
 
         if (minY <= maxY)
-            center.y = Mathf.Clamp(
-                center.y, minY, maxY
-            );
+            center.y = Mathf.Clamp(center.y, minY, maxY);
 
         next.x = center.x - centerOffset.x;
         next.y = center.y - centerOffset.y;
+
+        return next;
+    }
+
+    // Stops pixel snapping from pushing it 1 pixel too high.
+    private Vector3 StayUnderTopLimit(Vector3 next)
+    {
+        if (topLimit == null || spriteRenderer == null)
+            return next;
+
+        float topOffset =
+            spriteRenderer.bounds.max.y -
+            transform.position.y;
+
+        if (next.y + topOffset >
+            topLimit.position.y + 0.001f)
+        {
+            next.y -= 1f / Mathf.Max(1, pixelsPerUnit);
+        }
 
         return next;
     }
@@ -365,6 +584,7 @@ public class StampTool : MonoBehaviour,
 
     void OnDisable()
     {
+        StopPressAnimation();
         isDragging = false;
     }
 }

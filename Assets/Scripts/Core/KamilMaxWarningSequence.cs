@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
@@ -19,6 +18,14 @@ public class KamilMaxWarningSequence : MonoBehaviour
 
     [Range(0f, 1f)]
     public float initialBrightness = 0.25f;
+
+    [Header("Wait For The Traveler To Leave")]
+    [Tooltip("Found automatically if empty.")]
+    public EncounterManager encounterManager;
+
+    [Tooltip("Short pause after the traveler has left.")]
+    [Min(0f)]
+    public float delayAfterTravelerLeaves = 0.5f;
 
     [Header("Dialogue System")]
     public DialogueManager dialogueManager;
@@ -56,6 +63,7 @@ public class KamilMaxWarningSequence : MonoBehaviour
         new UnityEvent();
 
     [Header("Runtime")]
+    [SerializeField] private bool waitingForTraveler;
     [SerializeField] private bool sequenceStarted;
     [SerializeField] private bool sequenceFinished;
 
@@ -70,6 +78,11 @@ public class KamilMaxWarningSequence : MonoBehaviour
     private SpriteRenderer[] kamilRenderers;
     private Color[] originalColors;
 
+    // NEW - Nobody else may enter.
+    private bool blockTravelers;
+    private bool lastTravelerLeft;
+    private int lastTravelerIndex = -1;
+
     // =====================================
     // AWAKE
     // =====================================
@@ -78,6 +91,12 @@ public class KamilMaxWarningSequence : MonoBehaviour
     {
         if (audioSource == null)
             audioSource = GetComponent<AudioSource>();
+
+        if (encounterManager == null)
+        {
+            encounterManager =
+                FindFirstObjectByType<EncounterManager>();
+        }
 
         if (kamilCharacter != null)
             kamilCharacter.gameObject.SetActive(false);
@@ -91,8 +110,12 @@ public class KamilMaxWarningSequence : MonoBehaviour
 
     public void BeginSequence()
     {
-        if (sequenceStarted || sequenceFinished)
+        if (waitingForTraveler ||
+            sequenceStarted ||
+            sequenceFinished)
+        {
             return;
+        }
 
         if (kamilCharacter == null ||
             kamilStartPoint == null ||
@@ -108,18 +131,164 @@ public class KamilMaxWarningSequence : MonoBehaviour
             return;
         }
 
+        // NEW: From now on, only the current
+        // traveler may stay until they leave.
+        lastTravelerIndex = encounterManager != null
+            ? encounterManager.CurrentIndex
+            : -1;
+
+        lastTravelerLeft = false;
+        blockTravelers = true;
+
+        StartCoroutine(BeginAfterTravelerLeaves());
+    }
+
+    // =====================================
+    // WAIT UNTIL THE TRAVELER HAS LEFT
+    // =====================================
+
+    private IEnumerator BeginAfterTravelerLeaves()
+    {
+        waitingForTraveler = true;
+
+        TravelerEntry traveler = GetLastTraveler();
+
+        Debug.Log(
+            "KAMIL: Maximum warnings reached. " +
+            "Waiting for the traveler to leave.",
+            this
+        );
+
+        // Let the current ending finish its last frame.
+        yield return null;
+
+        while (!TravelerHasLeft(traveler) ||
+               dialogueManager.IsPlaying ||
+               !IsAtBooth())
+        {
+            yield return null;
+        }
+
+        // NEW: Hide the last traveler too.
+        lastTravelerLeft = true;
+
+        if (delayAfterTravelerLeaves > 0f)
+        {
+            yield return new WaitForSeconds(
+                delayAfterTravelerLeaves
+            );
+        }
+
+        waitingForTraveler = false;
         sequenceStarted = true;
 
         // Lock left/right immediately.
         LockNavigation();
 
         Debug.Log(
-            "KAMIL: Maximum warnings reached. " +
+            "KAMIL: Traveler has left. " +
             "Investigation sequence started.",
             this
         );
 
-        StartCoroutine(KamilSequence());
+        yield return StartCoroutine(KamilSequence());
+    }
+
+    private TravelerEntry GetLastTraveler()
+    {
+        if (encounterManager == null ||
+            encounterManager.travelers == null ||
+            lastTravelerIndex < 0 ||
+            lastTravelerIndex >=
+                encounterManager.travelers.Length)
+        {
+            return null;
+        }
+
+        return encounterManager.travelers[lastTravelerIndex];
+    }
+
+    private bool TravelerHasLeft(TravelerEntry traveler)
+    {
+        if (traveler == null ||
+            traveler.boothCharacter == null)
+        {
+            return true;
+        }
+
+        EncounterEndingSequence ending =
+            traveler.endingSequence;
+
+        // Still talking or walking away.
+        if (ending != null && ending.IsRunning)
+            return false;
+
+        // Normal ending is completely done.
+        if (ending != null && ending.HasFinished)
+            return true;
+
+        // Special departures hide the character.
+        return !traveler.boothCharacter.activeInHierarchy;
+    }
+
+    private bool IsAtBooth()
+    {
+        if (encounterManager == null ||
+            encounterManager.viewSwitcher == null)
+        {
+            return true;
+        }
+
+        ViewSwitcher view = encounterManager.viewSwitcher;
+
+        return !view.IsCargo && !view.IsMoving;
+    }
+
+    // =====================================
+    // NEW - KEEP EVERYONE ELSE OUT
+    // =====================================
+
+    private void KeepTravelersOut()
+    {
+        if (encounterManager == null ||
+            encounterManager.travelers == null)
+        {
+            return;
+        }
+
+        for (int i = 0;
+             i < encounterManager.travelers.Length;
+             i++)
+        {
+            // Let the last traveler finish first.
+            if (i == lastTravelerIndex && !lastTravelerLeft)
+                continue;
+
+            HideTraveler(encounterManager.travelers[i]);
+        }
+    }
+
+    private void HideTraveler(TravelerEntry traveler)
+    {
+        if (traveler == null)
+            return;
+
+        Hide(traveler.boothCharacter);
+        Hide(traveler.documentSet);
+        Hide(traveler.cargoVehicle);
+        Hide(traveler.cargoSet);
+
+        if (traveler.encounterArrival != null)
+            Hide(traveler.encounterArrival.gameObject);
+
+        if (traveler.daveyArrival != null)
+            Hide(traveler.daveyArrival.gameObject);
+    }
+
+    private void Hide(GameObject obj)
+    {
+        if (obj != null && obj.activeSelf)
+            obj.SetActive(false);
     }
 
     // =====================================
@@ -128,8 +297,6 @@ public class KamilMaxWarningSequence : MonoBehaviour
 
     private IEnumerator KamilSequence()
     {
-        // 1. Bird's Eye speaks first.
-
         // 1. BIRD'S EYE speaks first.
         if (birdsEyeDialogue != null &&
             birdsEyeDialogue.Length > 0)
@@ -143,12 +310,7 @@ public class KamilMaxWarningSequence : MonoBehaviour
             DialogueVoiceSFX.Instance?.EndBirdsEye();
         }
 
-        // 2. Kamil arrives.
-        // Keep the existing KamilArrival code below.
-        yield return StartCoroutine(KamilArrival());
-
-
-        // 2. Kamil arrives.
+        // 2. Kamil arrives ONCE.
         yield return StartCoroutine(KamilArrival());
 
         // 3. Kamil announces investigation.
@@ -334,7 +496,7 @@ public class KamilMaxWarningSequence : MonoBehaviour
             script.enabled = false;
         }
 
-        // NEW: Lock actual BoxCollider2D
+        // Lock actual BoxCollider2D
         // used by Left and Right navigation.
         int colliderCount =
             navigationButtonColliders != null
@@ -365,11 +527,15 @@ public class KamilMaxWarningSequence : MonoBehaviour
     }
 
     // =====================================
-    // KEEP NAVIGATION LOCKED
+    // LATE UPDATE
     // =====================================
 
     private void LateUpdate()
     {
+        // NEW: Nobody else gets in.
+        if (blockTravelers)
+            KeepTravelersOut();
+
         if (!sequenceStarted)
             return;
 
@@ -386,7 +552,7 @@ public class KamilMaxWarningSequence : MonoBehaviour
             }
         }
 
-        // NEW: Keep Left/Right colliders disabled.
+        // Keep Left/Right colliders disabled.
         if (navigationButtonColliders != null)
         {
             foreach (BoxCollider2D collider
@@ -447,8 +613,13 @@ public class KamilMaxWarningSequence : MonoBehaviour
     {
         StopAllCoroutines();
 
+        waitingForTraveler = false;
         sequenceStarted = false;
         sequenceFinished = false;
+
+        blockTravelers = false;
+        lastTravelerLeft = false;
+        lastTravelerIndex = -1;
 
         if (navigationScripts != null &&
             originalNavigationStates != null)
